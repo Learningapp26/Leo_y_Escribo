@@ -55,9 +55,12 @@ test('all nine K illustrations exist and audio references have unambiguous recor
       assert.ok(existsSync(new URL(`../public${value.image}`, import.meta.url)), value.image)
     }
     if (value.src) {
-      assert.match(value.src, /^\/audio\/lecciones\/k\/[a-z0-9-]+\.mp3$/)
+      assert.match(value.src, /^\/audio\/lecciones\/k\/[^/]+\.mp3$/)
       assert.ok(value.text)
-      if (tracks.has(value.src)) assert.equal(tracks.get(value.src), value.text, value.src)
+      if (tracks.has(value.src)) {
+        const spoken = text => /\/(Ka|Ke|Ki|Ko)\.mp3$/.test(value.src) ? text.replace(/^c(?=[ao])/, 'k').replace(/^qu(?=[ei])/, 'k') : text
+        assert.equal(spoken(tracks.get(value.src)), spoken(value.text), value.src)
+      }
       tracks.set(value.src, value.text)
     }
     Object.values(value).forEach(visit)

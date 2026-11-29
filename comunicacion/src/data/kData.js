@@ -1,4 +1,5 @@
 import { createBookContent } from './bookLessonHelpers.js'
+import { connectLessonRecordings } from './recordedLessonHelpers.js'
 
 // Libro, páginas 223–226. Las actividades de lápiz se adaptaron a la pantalla.
 const { audio, word, syllable, instruction, present, select } = createBookContent('k')
@@ -13,7 +14,58 @@ const paragraphs = [
   'Con cariño, tu amiga,\nKarla',
 ]
 
-export const kLesson = {
+const recordings = [
+  "Carta-ordenada.mp3",
+  "Carta.mp3",
+  "Casa.mp3",
+  "Con-cari\u00f1o-tu-amiga-karla.mp3",
+  "Cuento.mp3",
+  "Espero-nos-escribas-pronto.mp3",
+  "Felicitaci\u00f3n-final.mp3",
+  "Intenta-otra-vez.mp3",
+  "Ka.mp3",
+  "Karateca.mp3",
+  "Karla.mp3",
+  "Kati.mp3",
+  "Kayac.mp3",
+  "Ke.mp3",
+  "Kermesse.mp3",
+  "Kevin.mp3",
+  "Ki.mp3",
+  "Kilo.mp3",
+  "Kilometro.mp3",
+  "Kimono.mp3",
+  "Kinder.mp3",
+  "Kiosko.mp3",
+  "Ko.mp3",
+  "Koala.mp3",
+  "Ku.mp3",
+  "Mis-primos-y-yo-te-extta\u00f1amos-mucho.mp3",
+  "Querido-kevin.mp3",
+  "Respuesta-correcta.mp3",
+  "Sonido-k.mp3",
+  "Tikal.mp3"
+]
+const recordingAliases = {
+  "espero-que-nos-escribas-pronto.mp3": "Espero-nos-escribas-pronto.mp3",
+  "kiosco.mp3": "Kiosko.mp3",
+  "kayak.mp3": "Kayac.mp3",
+  "kermes.mp3": "Kermesse.mp3",
+  "felicitacion-final.mp3": "Felicitaci\u00f3n-final.mp3",
+  "con-carinio-tu-amiga-karla.mp3": "Con-cari\u00f1o-tu-amiga-karla.mp3",
+  "mis-primos-y-yo-te-extraniamos-mucho.mp3": "Mis-primos-y-yo-te-extta\u00f1amos-mucho.mp3",
+  "silaba-ka.mp3": "Ka.mp3",
+  "silaba-ke.mp3": "Ke.mp3",
+  "silaba-ki.mp3": "Ki.mp3",
+  "silaba-ko.mp3": "Ko.mp3",
+  "silaba-ku.mp3": "Ku.mp3",
+  "silaba-ca.mp3": "Ka.mp3",
+  "silaba-co.mp3": "Ko.mp3",
+  "silaba-que.mp3": "Ke.mp3",
+  "silaba-qui.mp3": "Ki.mp3"
+}
+
+export const kLesson = connectLessonRecordings({
   id: 'k',
   letter: 'K',
   title: 'La letra K, k',
@@ -139,4 +191,4 @@ export const kLesson = {
       ],
     },
   ],
-}
+}, recordings, recordingAliases)
