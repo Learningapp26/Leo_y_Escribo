@@ -39,6 +39,8 @@ const completeSentence = (id, before, after, answer, sentence) => select(
 )
 
 const recordings = [
+  "Celia.mp3",
+  "Intenta-otra-vez.mp3",
   "Baja.mp3",
   "Camina.mp3",
   "Ce.mp3",

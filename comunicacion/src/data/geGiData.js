@@ -1,4 +1,5 @@
 import { createBookContent } from './bookLessonHelpers.js'
+import { connectLessonRecordings } from './recordedLessonHelpers.js'
 
 const { audio, word, syllable, instruction, select, present } = createBookContent('ge-gi')
 const words = (values) => values.map((text) => word(text))
@@ -32,7 +33,64 @@ const sentencePair = (id, pair, places) => ({
   ],
 })
 
-export const geGiLesson = {
+const recordings = [
+  "Agil.mp3",
+  "Angel.mp3",
+  "Bailaba.mp3",
+  "Colegio.mp3",
+  "Dibujo.mp3",
+  "En-el-circo.mp3",
+  "En-el-colegio.mp3",
+  "En-el-jardin.mp3",
+  "En-el-libro.mp3",
+  "En-el-parque.mp3",
+  "En-la-cueva.mp3",
+  "Energia.mp3",
+  "Felicitacion-final.mp3",
+  "Ge.mp3",
+  "Gemas.mp3",
+  "Gemela.mp3",
+  "Gemelos.mp3",
+  "Generoso.mp3",
+  "Genial.mp3",
+  "Gente.mp3",
+  "Gentil.mp3",
+  "Geografia.mp3",
+  "Geranio.mp3",
+  "Gi.mp3",
+  "Gigante.mp3",
+  "Gilda-y-regina.mp3",
+  "Gilda.mp3",
+  "Gimnasia.mp3",
+  "Girasol.mp3",
+  "Gitana.mp3",
+  "Gorro.mp3",
+  "Hermana.mp3",
+  "Imaginacion.mp3",
+  "Intenta-otra-vez.mp3",
+  "Jengibre.mp3",
+  "Letras.mp3",
+  "Ligero.mp3",
+  "Magia.mp3",
+  "Magico.mp3",
+  "Matem\u00e1ticas.mp3",
+  "Me-gusta-ver.mp3",
+  "Pagina.mp3",
+  "Recogedor.mp3",
+  "Regina.mp3",
+  "Respuesta-correcta.mp3",
+  "Silabas-gelatina.mp3",
+  "Veo.mp3",
+  "Vigilante.mp3",
+  "Virgen.mp3"
+]
+const recordingAliases = {
+  "silaba-ge.mp3": "Ge.mp3",
+  "silaba-gi.mp3": "Gi.mp3",
+  "matematicas.mp3": "Matem\u00e1ticas.mp3",
+}
+
+export const geGiLesson = connectLessonRecordings({
   id: 'ge-gi', letter: 'ge gi', unitId: 6, pages: '239–240', showReadingSource: false, centeredItems: true,
   completionTitle: '¡Terminaste la lección de ge y gi!',
   reading: {
@@ -77,4 +135,4 @@ export const geGiLesson = {
       sentencePair('magia-gemas', [['magia', 'magia'], ['gemas', 'gemas']], ['en el circo', 'en la cueva', 'en el libro']),
     ] },
   ],
-}
+}, recordings, recordingAliases)
