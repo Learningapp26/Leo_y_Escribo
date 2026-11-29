@@ -1,4 +1,5 @@
 import { createBookContent } from './bookLessonHelpers.js'
+import { connectLessonRecordings } from './recordedLessonHelpers.js'
 
 // MINEDUC, Leo y escribo, Paso 2, sexta edición (2026), pp. 235–238.
 // El libro autoriza reproducción no comercial con atribución; véase docs/leccion-fl.md.
@@ -67,9 +68,9 @@ export const flLesson = {
         ['flor', 'flecha', 'jirafa', 'inflador'].map(pic), ['flor', 'flecha', 'inflador'],
         { multiple: true, showOptionLabels: true }),
       ...[['flor', 'fl-o-r'], ['flaco', 'fl-a-c-o'], ['flota', 'fl-o-t-a']].map(([text, sounds]) =>
-        select(`descubrir-${text}`, 236, 'Escucha los sonidos con tu maestra. Selecciona la palabra que forman.',
+        select(`descubrir-${text}`, 236, 'Lee las letras separadas. Únelas y selecciona la palabra que forman.',
           words(['flor', 'flaco', 'flota']), [text], {
-            prompt: { id: `sonidos-${text}`, label: sounds, listenLabel: 'los sonidos', audio: audio(`sonidos-${text}`, sounds, 'Sonidos') },
+            prompt: { id: `letras-${text}`, label: sounds },
           })),
       present('trabalenguas', 236, 'Repite el trabalenguas con un compañero. Apréndelo y dilo cada vez más rápido.',
         [{ id: 'floridalma-flores', label: tongueTwister, image: '/images/lecciones/fl/floridalma.png',
@@ -106,11 +107,83 @@ export const flLesson = {
   ],
 }
 
-// No fl recordings were supplied. Use the existing pending-audio UI, with the
-// exact path + transcript ready for recording. Never request nonexistent files.
-function markPendingRecordings(value) {
-  if (!value || typeof value !== 'object') return
-  if (value.src) value.available = false
-  Object.values(value).forEach(markPendingRecordings)
-}
-markPendingRecordings(flLesson)
+connectLessonRecordings(flLesson, [
+  "Arreglo.mp3",
+  "Chiflido.mp3",
+  "Coliflor.mp3",
+  "Conflicto.mp3",
+  "Felicitacion-final.mp3",
+  "Fla.mp3",
+  "Flaca.mp3",
+  "Flaco.mp3",
+  "Flamenco.mp3",
+  "Flan.mp3",
+  "Flauta.mp3",
+  "Fle.mp3",
+  "Flecha.mp3",
+  "Fleco.mp3",
+  "Fli.mp3",
+  "Flo.mp3",
+  "Floja.mp3",
+  "Flojo.mp3",
+  "Flor.mp3",
+  "Floreada.mp3",
+  "Floreado.mp3",
+  "Florero.mp3",
+  "Florinda.mp3",
+  "Flory.mp3",
+  "Flota.mp3",
+  "Flotador.mp3",
+  "Flotante.mp3",
+  "Flotar.mp3",
+  "Flu.mp3",
+  "Inflador.mp3",
+  "Inflamado.mp3",
+  "Inflar.mp3",
+  "Influenza.mp3",
+  "Intenta-otra-vez.mp3",
+  "Jirafa.mp3",
+  "La-flauta-flotante.mp3",
+  "Linda.mp3",
+  "Lindo.mp3",
+  "Oracion completa estampado.mp3",
+  "Oracion-arreglo.mp3",
+  "Oracion-completa-arreglo.mp3",
+  "Oracion-completa-descripcion.mp3",
+  "Oracion-completa-final.mp3",
+  "Oracion-completa-nombre.mp3",
+  "Oracion-completa-probar.mp3",
+  "Oracion-completa-regalo.mp3",
+  "Oracion-completa-resultado.mp3",
+  "Oracion-completa-vestido.mp3",
+  "Oracion-descripcion.mp3",
+  "Oracion-estampado.mp3",
+  "Oracion-final.mp3",
+  "Oracion-nombre.mp3",
+  "Oracion-probar.mp3",
+  "Oracion-resultado.mp3",
+  "Oracion-vestido.mp3",
+  "Oraci\u00f3n-regalo.mp3",
+  "Pregunta-1.mp3",
+  "Pregunta-2.mp3",
+  "Pregunta-3.mp3",
+  "Pregunta-4.mp3",
+  "Pregunta-5.mp3",
+  "Probarselo.mp3",
+  "Quedo.mp3",
+  "Reflector.mp3",
+  "Regalaron.mp3",
+  "Relato-flory.mp3",
+  "Respuesta-correcta.mp3",
+  "Sonido-fl.mp3",
+  "Trabalenguas-floridalma.mp3",
+  "Yoli.mp3"
+], {
+  "oracion-regalo.mp3": "Oraci\u00f3n-regalo.mp3",
+  "oracion-completa-estampado.mp3": "Oracion completa estampado.mp3",
+  "silaba-fla.mp3": "Fla.mp3",
+  "silaba-fle.mp3": "Fle.mp3",
+  "silaba-fli.mp3": "Fli.mp3",
+  "silaba-flo.mp3": "Flo.mp3",
+  "silaba-flu.mp3": "Flu.mp3"
+})

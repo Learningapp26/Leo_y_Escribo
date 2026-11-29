@@ -81,7 +81,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
           ? <WordSound word={prompt.label} audio={prompt.audio} />
           : <>
             {!exercise.hideWord && <p className="text-word">{fillBlank(prompt.label, answerText)}</p>}
-            <LessonAudioButton audio={prompt.audio}>Escuchar {prompt.listenLabel ?? (exercise.hideWord ? 'la palabra' : prompt.label)}</LessonAudioButton>
+            {prompt.audio && <LessonAudioButton audio={prompt.audio}>Escuchar {prompt.listenLabel ?? (exercise.hideWord ? 'la palabra' : prompt.label)}</LessonAudioButton>}
           </>}
       </>}
       {exercise.reading && <StoryCard lessonId={lesson.id} title={exercise.reading.title}
