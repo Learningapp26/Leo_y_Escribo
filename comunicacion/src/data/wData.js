@@ -1,4 +1,5 @@
 import { createBookContent } from './bookLessonHelpers.js'
+import { connectLessonRecordings } from './recordedLessonHelpers.js'
 
 const { audio, word, syllable, instruction, select, present } = createBookContent('w')
 const words = (values) => values.map((text) => word(text))
@@ -54,7 +55,57 @@ const sentences = [
 // "wafle" (as printed in the sentence box) uses the waffle drawing.
 const optionPic = (text) => ({ ...pic(text), ...(text === 'wafle' ? { image: pic('waffle').image } : {}) })
 
-export const wLesson = {
+const recordings = [
+  "El-pequeno-vagon-solitario.mp3",
+  "Felicitaci\u00f3n-fina.mp3",
+  "Intenta-otra-vez.mp3",
+  "Kiwi.mp3",
+  "Oracion-completa-wantan.mp3",
+  "Oracion-completa-waterpolo.mp3",
+  "Oracion-conpleta-kiwi.mp3",
+  "Oracion-kiwi.mp3",
+  "Oracion-wantan.mp3",
+  "Oracion-waterpolo.mp3",
+  "Respuesta-correcta.mp3",
+  "Sandwich.mp3",
+  "Silabas-walter.mp3",
+  "Sonido-w.mp3",
+  "Va.mp3",
+  "Vi.mp3",
+  "Vo.mp3",
+  "Voz 261129_140404.mp3",
+  "Vu.mp3",
+  "Wa.mp3",
+  "Waffle.mp3",
+  "Walda.mp3",
+  "Walter.mp3",
+  "Wantan.mp3",
+  "Waterpolo.mp3",
+  "We.mp3",
+  "Web.mp3",
+  "Wendy.mp3",
+  "Wi.mp3",
+  "Wifi.mp3",
+  "Wilfredo.mp3",
+  "Wo.mp3",
+  "Wu.mp3"
+]
+const recordingAliases = {
+  "felicitacion-final.mp3": "Felicitaci\u00f3n-fina.mp3",
+  "oracion-completa-kiwi.mp3": "Oracion-conpleta-kiwi.mp3",
+  "wafle.mp3": "Waffle.mp3",
+  "silaba-wa.mp3": "Wa.mp3",
+  "silaba-we.mp3": "We.mp3",
+  "silaba-wi.mp3": "Wi.mp3",
+  "silaba-wo.mp3": "Wo.mp3",
+  "silaba-wu.mp3": "Wu.mp3",
+  "silaba-va.mp3": "Va.mp3",
+  "silaba-vi.mp3": "Vi.mp3",
+  "silaba-vo.mp3": "Vo.mp3",
+  "silaba-vu.mp3": "Vu.mp3"
+}
+
+export const wLesson = connectLessonRecordings({
   id: 'w', letter: 'Ww', title: 'La letra Ww', heading: 'La letra Ww',
   unitId: 6, pages: '227–230', showReadingSource: false, centeredItems: true,
   completionTitle: '¡Terminaste la lección de Ww!',
@@ -82,7 +133,7 @@ export const wLesson = {
         [], {
           prompt: { ...pic('Walter'), audio: audio('silabas-walter', 'Wal-ter. Walter.', 'Sílabas') },
           // Both sounds of w in one track: first gu, then b.
-          sound: audio('sonidos-w', 'gu… b', 'Sonidos'),
+          sound: audio('sonido-w', 'gu', 'Sonidos'),
         }),
       { id: 'palabras-w', page: 228, type: 'oral', practiceLabel: 'Ya dije mis palabras', record: true,
         instruction: instruction('palabras-w', 'En el idioma español o castellano hay pocas palabras que se escriben con w. En cambio, en otros idiomas, como los mayas y el inglés, hay varias. Di en voz alta las palabras con w que conozcas. Puedes grabarte y escucharte.'),
@@ -117,4 +168,4 @@ export const wLesson = {
         })),
     ] },
   ],
-}
+}, recordings, recordingAliases)
