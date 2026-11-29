@@ -71,7 +71,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
         <LessonAudioButton audio={exercise.instruction}>Escuchar instrucción</LessonAudioButton>
       </div>
       {exercise.letter && !exercise.sound && !syllablePresentation && <p className="text-letter">{exercise.letterForms ?? formatLetterGroup(exercise.letter.trim().split(/\s+/)[0])}</p>}
-      {(exercise.sound || syllablePresentation) && <LetterSound letter={lesson.letter} audio={exercise.sound}>
+      {(exercise.sound || syllablePresentation) && <LetterSound letter={lesson.letter} audio={exercise.letterAudio ?? exercise.sound}>
         {exercise.letter ? exercise.letterForms ?? formatLetterGroup(exercise.letter.trim().split(/\s+/)[0]) : undefined}
       </LetterSound>}
       {exercise.extraAudios?.map((audio) => <LessonAudioButton key={audio.src} audio={audio}>Escuchar los sonidos despacio</LessonAudioButton>)}
@@ -96,7 +96,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
         ? <SyllableCards items={exercise.items} {...syllablePractice} />
         : type === 'present' && !exercise.letter && !exercise.items.some((item) => item.definition)
         ? <ListeningWords key={exercise.id} items={exercise.items} letter={lesson.letter}
-          showInstruction={Boolean(exercise.sound)} instructionAudio={exercise.instruction} />
+          showInstruction={Boolean(exercise.sound)} instructionAudio={exercise.listeningInstructionAudio ?? exercise.instruction} />
         : <div className={`selection-options${(exercise.centeredItems ?? (lesson.centeredItems && exercise.items.length > 1)) ? ' selection-options--centered' : ''}`}>
         {exercise.items.map((item) => <Card key={item.id}>
           {item.image && <BookLessonImage key={item.image} src={item.image} alt={item.label} />}

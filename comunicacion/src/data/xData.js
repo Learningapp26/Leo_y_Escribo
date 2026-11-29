@@ -56,11 +56,13 @@ export const xLesson = {
         [{ ...word('Xiomara'), audio: audio('silabas-xiomara', 'Xio-ma-ra. Xiomara.', 'Sílabas') }], {
           prompt: { ...pic('xilófono'), audio: audio('silabas-xilofono', 'xi-ló-fo-no. Xilófono.', 'Sílabas') },
           sound: audio('sonido-x-inicial', 's', 'Sonidos'), centeredItems: true,
+          listeningInstructionAudio: instruction('palabras-x', 'Ahora escucha estas palabras con la letra Xx.'),
         }),
       present('sonido-ks', 214, 'Algunas veces, entre vocales o antes de una consonante, la equis suena ks. Escucha y repite las palabras.',
-        words(['taxi', 'extra', 'boxeo', 'Axel']), { sound: audio('sonido-x-ks', 'ks', 'Sonidos') }),
+        words(['taxi', 'extra', 'boxeo', 'Axel']), { sound: audio('sonido-x-ks', 'ks', 'Sonidos'),
+          listeningInstructionAudio: instruction('palabras-x', 'Ahora escucha estas palabras con la letra Xx.') }),
       present('trazo-y-silabas', 215, 'Observa la equis mayúscula y la equis minúscula. Traza las letras con tu dedo, como indique tu maestra. Escucha y repite las combinaciones con las vocales.',
-        ['xa', 'xe', 'xi', 'xo', 'xu'].map(syllable), { letter: 'Xx' }),
+        ['xa', 'xe', 'xi', 'xo', 'xu'].map(syllable), { letter: 'Xx', letterAudio: audio('letra-x', 'equis', 'Letras') }),
     ] },
     { id: 'silabas', title: 'Leemos sílabas y palabras', exercises: [
       { id: 'silabas-dibujos', page: 214, type: 'match',
