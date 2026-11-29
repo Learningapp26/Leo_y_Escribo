@@ -46,8 +46,8 @@ test('Y resources exist and pending recordings have unique complete transcripts'
     if (!value || typeof value !== 'object') return
     if (value.image) assert.ok(existsSync(new URL(`../public${value.image}`, import.meta.url)), value.image)
     if (value.src) {
-      assert.match(value.src, /^\/audio\/lecciones\/y-letra\/[a-z0-9-]+\.mp3$/)
-      assert.equal(value.available, false)
+      assert.match(value.src, /^\/audio\/lecciones\/y-letra\/[^/]+\.mp3$/)
+      assert.equal(value.available, existsSync(new URL(`../public${value.src}`, import.meta.url)))
       assert.ok(value.text)
       if (tracks.has(value.src)) assert.equal(value.text, tracks.get(value.src))
       tracks.set(value.src, value.text)

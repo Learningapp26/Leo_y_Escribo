@@ -3,8 +3,54 @@ import { createBookContent } from './bookLessonHelpers.js'
 // Adaptación original por objetivos de las páginas 217–222; no transcripción.
 // La página 220 (trazo) se omite. Nunca usar las claves de y-conjuncion.
 const content = createBookContent('y-letra')
-// Conserva rutas y guiones de grabación sin intentar reproducir archivos ausentes.
-const audio = (...args) => ({ ...content.audio(...args), available: false })
+const recordings = [
+  "Al final.mp3",
+  "Al-inicio.mp3",
+  "Buey.mp3",
+  "El-payaso-en-una-mesa.mp3",
+  "El-payaso-sonrie.mp3",
+  "El-payaso-tiene-un-rayo.mp3",
+  "El-yoyo-de-yoli.mp3",
+  "En-medio.mp3",
+  "Felicitacion-final.mp3",
+  "Mesa.mp3",
+  "Payaso.mp3",
+  "Rayo.mp3",
+  "Respuesta-correcta.mp3",
+  "Rey.mp3",
+  "Sol..mp3",
+  "Ya.mp3",
+  "Yayo.mp3",
+  "Ye.mp3",
+  "Yema.mp3",
+  "Yi.mp3",
+  "Yiguiro.mp3",
+  "Yo.mp3",
+  "Yoli-come-una-yema.mp3",
+  "Yoli-dibuja-un-payaso.mp3",
+  "Yoli-juega-con-su-yoyo.mp3",
+  "Yoyo.mp3",
+  "Yu.mp3",
+  "Yuca.mp3"
+]
+const aliases = {
+  "el-payaso-en-una-mesa.mp3": "El-payaso-en-una-mesa.mp3",
+  "al-final.mp3": "Al final.mp3",
+  "sol.mp3": "Sol..mp3",
+  "yiguirro.mp3": "Yiguiro.mp3",
+  "silaba-ya.mp3": "Ya.mp3",
+  "silaba-ye.mp3": "Ye.mp3",
+  "silaba-yi.mp3": "Yi.mp3",
+  "silaba-yo.mp3": "Yo.mp3",
+  "silaba-yu.mp3": "Yu.mp3"
+}
+const recordedFiles = new Map(recordings.map(file => [file.toLowerCase(), file]))
+const audio = (...args) => {
+  const value = content.audio(...args)
+  const expected = value.src.split('/').pop().toLowerCase()
+  const file = recordedFiles.get((aliases[expected] ?? expected).toLowerCase())
+  return { ...value, ...(file ? { src: `/audio/lecciones/y-letra/${file}` } : {}), available: Boolean(file) }
+}
 const word = (text) => ({ ...content.word(text), audio: audio(content.word(text).id, text, 'Palabras') })
 const syllable = (text) => ({ ...content.syllable(text), audio: audio(`silaba-${text}`, text, 'Sílabas') })
 const instruction = (id, text) => audio(`instruccion-${id}`, text)
@@ -88,7 +134,7 @@ export const yLetterLesson = {
         ['rayo', 'yema', 'yoyó'].map(pic), [word(text).id], { prompt: word(text) })),
       ...[
         ['yoyo', 'yoyó', ['Yoli juega con su yoyó.', 'Yoli come una yema.', 'Yoli dibuja un payaso.'], 0],
-        ['payaso', 'payaso', ['El payaso tiene un rayo.', 'El payaso sonríe.', 'El payaso es una mesa.'], 1],
+        ['payaso', 'payaso', ['El payaso tiene un rayo.', 'El payaso sonríe.', 'El payaso en una mesa.'], 1],
       ].map(([id, imageWord, options, answer]) => select(`oracion-${id}`, 222,
         'Observa el dibujo y lee las oraciones con tu maestra. Selecciona la oración que corresponde.',
         words(options), [word(options[answer]).id], { prompt: pic(imageWord) })),
