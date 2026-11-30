@@ -1,0 +1,1183 @@
+{
+  "assigned": [
+    {
+      "id": "U6-001",
+      "source": "/audio/pendientes-unidad-6/Araña.mp3",
+      "destination": "/audio/lecciones/abecedario/arania.mp3",
+      "text": "araña"
+    },
+    {
+      "id": "U6-010",
+      "source": "/audio/pendientes-unidad-6/Dedo.mp3",
+      "destination": "/audio/lecciones/abecedario/dedo.mp3",
+      "text": "dedo"
+    },
+    {
+      "id": "U6-011",
+      "source": "/audio/pendientes-unidad-6/D.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-d.mp3",
+      "text": "de"
+    },
+    {
+      "id": "U6-013",
+      "source": "/audio/pendientes-unidad-6/Elote.mp3",
+      "destination": "/audio/lecciones/abecedario/elote.mp3",
+      "text": "elote"
+    },
+    {
+      "id": "U6-016",
+      "source": "/audio/pendientes-unidad-6/Familia.mp3",
+      "destination": "/audio/lecciones/abecedario/familia.mp3",
+      "text": "familia"
+    },
+    {
+      "id": "U6-017",
+      "source": "/audio/pendientes-unidad-6/Efe.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-f.mp3",
+      "text": "efe"
+    },
+    {
+      "id": "U6-023",
+      "source": "/audio/pendientes-unidad-6/H.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-h.mp3",
+      "text": "hache"
+    },
+    {
+      "id": "U6-024",
+      "source": "/audio/pendientes-unidad-6/Sonido h.mp3",
+      "destination": "/audio/lecciones/abecedario/sonido-h.mp3",
+      "text": "La hache no tiene sonido. Encuentra la letra muda al inicio de hormiga."
+    },
+    {
+      "id": "U6-029",
+      "source": "/audio/pendientes-unidad-6/J.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-j.mp3",
+      "text": "jota"
+    },
+    {
+      "id": "U6-035",
+      "source": "/audio/pendientes-unidad-6/L..mp3",
+      "destination": "/audio/lecciones/abecedario/letra-l.mp3",
+      "text": "ele"
+    },
+    {
+      "id": "U6-038",
+      "source": "/audio/pendientes-unidad-6/M.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-m.mp3",
+      "text": "eme"
+    },
+    {
+      "id": "U6-040",
+      "source": "/audio/pendientes-unidad-6/Nariz.mp3",
+      "destination": "/audio/lecciones/abecedario/nariz.mp3",
+      "text": "nariz"
+    },
+    {
+      "id": "U6-041",
+      "source": "/audio/pendientes-unidad-6/N.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-n.mp3",
+      "text": "ene"
+    },
+    {
+      "id": "U6-043",
+      "source": "/audio/pendientes-unidad-6/Ñandu.mp3",
+      "destination": "/audio/lecciones/abecedario/niandu.mp3",
+      "text": "ñandú"
+    },
+    {
+      "id": "U6-044",
+      "source": "/audio/pendientes-unidad-6/Ñ.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-enie.mp3",
+      "text": "eñe"
+    },
+    {
+      "id": "U6-046",
+      "source": "/audio/pendientes-unidad-6/Ojo.mp3",
+      "destination": "/audio/lecciones/abecedario/ojo.mp3",
+      "text": "ojo"
+    },
+    {
+      "id": "U6-049",
+      "source": "/audio/pendientes-unidad-6/Papa.mp3",
+      "destination": "/audio/lecciones/abecedario/papa.mp3",
+      "text": "papá"
+    },
+    {
+      "id": "U6-056",
+      "source": "/audio/pendientes-unidad-6/R.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-r.mp3",
+      "text": "erre"
+    },
+    {
+      "id": "U6-058",
+      "source": "/audio/pendientes-unidad-6/Sapo.mp3",
+      "destination": "/audio/lecciones/abecedario/sapo.mp3",
+      "text": "sapo"
+    },
+    {
+      "id": "U6-059",
+      "source": "/audio/pendientes-unidad-6/S.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-s.mp3",
+      "text": "ese"
+    },
+    {
+      "id": "U6-061",
+      "source": "/audio/pendientes-unidad-6/Tamal.mp3",
+      "destination": "/audio/lecciones/abecedario/tamal.mp3",
+      "text": "tamal"
+    },
+    {
+      "id": "U6-064",
+      "source": "/audio/pendientes-unidad-6/Uña.mp3",
+      "destination": "/audio/lecciones/abecedario/unia.mp3",
+      "text": "uña"
+    },
+    {
+      "id": "U6-068",
+      "source": "/audio/pendientes-unidad-6/V.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-v.mp3",
+      "text": "uve"
+    },
+    {
+      "id": "U6-071",
+      "source": "/audio/pendientes-unidad-6/W.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-w.mp3",
+      "text": "doble uve"
+    },
+    {
+      "id": "U6-080",
+      "source": "/audio/pendientes-unidad-6/Z.mp3",
+      "destination": "/audio/lecciones/abecedario/letra-z.mp3",
+      "text": "zeta"
+    },
+    {
+      "id": "U6-082",
+      "source": "/audio/pendientes-unidad-6/Instruccion juego.mp3",
+      "destination": "/audio/lecciones/abecedario/instruccion-juego.mp3",
+      "text": "Juega con tu maestra. Tu selección será la prenda del tablero. Puedes practicar las letras o los sonidos. En cada modalidad hay tres retos. Puedes hacer unos hoy y otros después."
+    },
+    {
+      "id": "U6-086",
+      "source": "/audio/pendientes-unidad-6/Instruccion buscar letra.mp3",
+      "destination": "/audio/lecciones/abecedario/instruccion-buscar-letra.mp3",
+      "text": "Escucha la letra. Encuéntrala en el tablero y coloca tu prenda seleccionándola. Di a tu maestra cómo suena esa letra. Recuerda que la hache no tiene sonido."
+    },
+    {
+      "id": "U6-087",
+      "source": "/audio/pendientes-unidad-6/Instruccion buscar sonido.mp3",
+      "destination": "/audio/lecciones/abecedario/instruccion-buscar-sonido.mp3",
+      "text": "Escucha el sonido y el nombre del dibujo. Selecciona la primera letra de ese nombre y dile a tu maestra cómo se llama. Después, formarás la palabra del dibujo."
+    },
+    {
+      "id": "U6-088",
+      "source": "/audio/pendientes-unidad-6/Instruccion formar palabra.mp3",
+      "destination": "/audio/lecciones/abecedario/instruccion-formar-palabra.mp3",
+      "text": "Di el nombre de la letra que encontraste. Observa el dibujo y escucha su nombre. Selecciona las letras en orden para formar la palabra. Puedes quitar la última para corregir."
+    },
+    {
+      "id": "U6-089",
+      "source": "/audio/pendientes-unidad-6/Relato guicho.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/relato-guicho.mp3",
+      "text": "Güicho es un niño muy travieso. El otro día, Güicho estaba jugando con el ungüento de su tía. Por descuido, se le cayó en el desagüe. Güicho sentía mucha vergüenza por lo que había pasado y le contó a su tía. Ella lo disculpó."
+    },
+    {
+      "id": "U6-091",
+      "source": "/audio/pendientes-unidad-6/Preguntas relato.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-preguntas-relato.mp3",
+      "text": "Escucha cada pregunta y responde en voz alta. Puedes volver a escuchar el cuento cuando lo necesites."
+    },
+    {
+      "id": "U6-095",
+      "source": "/audio/pendientes-unidad-6/Intenta otra vez.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/intenta-otra-vez.mp3",
+      "text": "Revisa las palabras e inténtalo otra vez."
+    },
+    {
+      "id": "U6-097",
+      "source": "/audio/pendientes-unidad-6/Instrcuion silabas conocidas.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-silabas-conocidas.mp3",
+      "text": "Escucha y repite: ga, gue, gui, go, gu. En gue y gui, la u no se pronuncia. Puedes presionar el botón de audio de cada sílaba para escucharla otra vez."
+    },
+    {
+      "id": "U6-106",
+      "source": "/audio/pendientes-unidad-6/Instruccion guisqiuil.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-guisquil.mp3",
+      "text": "Observa el güisquil. Di despacio: güis-quil. ¿Escuchas la u antes de la i? La u se pronuncia porque lleva diéresis."
+    },
+    {
+      "id": "U6-107",
+      "source": "/audio/pendientes-unidad-6/Silabas guisquil.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silabas-guisquil.mp3",
+      "text": "güis-quil. Güisquil."
+    },
+    {
+      "id": "U6-109",
+      "source": "/audio/pendientes-unidad-6/Silabas vergüenza.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silabas-verguenza.mp3",
+      "text": "ver-güen-za"
+    },
+    {
+      "id": "U6-110",
+      "source": "/audio/pendientes-unidad-6/Silabas ungüento.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silabas-unguento.mp3",
+      "text": "un-güen-to"
+    },
+    {
+      "id": "U6-111",
+      "source": "/audio/pendientes-unidad-6/Silabas yeguita.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silabas-yeguita.mp3",
+      "text": "ye-güi-ta"
+    },
+    {
+      "id": "U6-112",
+      "source": "/audio/pendientes-unidad-6/Silabas aguita.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silabas-aguita.mp3",
+      "text": "a-güi-ta"
+    },
+    {
+      "id": "U6-113",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-dibujo-ciguenia.mp3",
+      "text": "Observa el dibujo y di su nombre. Selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-113",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-dibujo-pinguino.mp3",
+      "text": "Observa el dibujo y di su nombre. Selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-113",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-dibujo-guicoy.mp3",
+      "text": "Observa el dibujo y di su nombre. Selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-114",
+      "source": "/audio/pendientes-unidad-6/Cigueña.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/ciguenia.mp3",
+      "text": "cigüeña"
+    },
+    {
+      "id": "U6-115",
+      "source": "/audio/pendientes-unidad-6/Pinguino.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/pinguino.mp3",
+      "text": "pingüino"
+    },
+    {
+      "id": "U6-116",
+      "source": "/audio/pendientes-unidad-6/Guicoy.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/guicoy.mp3",
+      "text": "güicoy"
+    },
+    {
+      "id": "U6-117",
+      "source": "/audio/pendientes-unidad-6/Oracion cogueña.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-oracion-ciguenia.mp3",
+      "text": "Lee cigüeña, forma una oración con esta palabra y dísela a tu maestra."
+    },
+    {
+      "id": "U6-118",
+      "source": "/audio/pendientes-unidad-6/Oracion pinguino.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-oracion-pinguino.mp3",
+      "text": "Lee pingüino, forma una oración con esta palabra y dísela a tu maestra."
+    },
+    {
+      "id": "U6-119",
+      "source": "/audio/pendientes-unidad-6/Oracion guicoy.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-oracion-guicoy.mp3",
+      "text": "Lee güicoy, forma una oración con esta palabra y dísela a tu maestra."
+    },
+    {
+      "id": "U6-120",
+      "source": "/audio/pendientes-unidad-6/Instruccion palabras relato.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-palabras-relato.mp3",
+      "text": "Presiona «Escuchar el relato» y sigue la lectura. Selecciona todas las palabras de estas tarjetas que llevan güe o güi. Después, escucha cada palabra y repítela varias veces."
+    },
+    {
+      "id": "U6-121",
+      "source": "/audio/pendientes-unidad-6/Guicho.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/guicho.mp3",
+      "text": "Güicho"
+    },
+    {
+      "id": "U6-122",
+      "source": "/audio/pendientes-unidad-6/Niño.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/ninio.mp3",
+      "text": "niño"
+    },
+    {
+      "id": "U6-123",
+      "source": "/audio/pendientes-unidad-6/Travieso.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/travieso.mp3",
+      "text": "travieso"
+    },
+    {
+      "id": "U6-124",
+      "source": "/audio/pendientes-unidad-6/Unguento.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/unguento.mp3",
+      "text": "ungüento"
+    },
+    {
+      "id": "U6-125",
+      "source": "/audio/pendientes-unidad-6/Tia.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/tia.mp3",
+      "text": "tía"
+    },
+    {
+      "id": "U6-126",
+      "source": "/audio/pendientes-unidad-6/Desagüe.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/desague.mp3",
+      "text": "desagüe"
+    },
+    {
+      "id": "U6-127",
+      "source": "/audio/pendientes-unidad-6/Vergüenza.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/verguenza.mp3",
+      "text": "vergüenza"
+    },
+    {
+      "id": "U6-128",
+      "source": "/audio/pendientes-unidad-6/Disculpo.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/disculpo.mp3",
+      "text": "disculpó"
+    },
+    {
+      "id": "U6-129",
+      "source": "/audio/pendientes-unidad-6/Instruccion lista palabras.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-lista-palabras.mp3",
+      "text": "Escucha y lee varias veces las palabras. Si no conoces alguna, abre «¿Qué significa?» y presiona «Escuchar significado»."
+    },
+    {
+      "id": "U6-130",
+      "source": "/audio/pendientes-unidad-6/Antigüedad.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/antiguedad.mp3",
+      "text": "antigüedad"
+    },
+    {
+      "id": "U6-131",
+      "source": "/audio/pendientes-unidad-6/Significado antigüedad.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-antiguedad.mp3",
+      "text": "antigüedad. Tiempo que ha pasado desde que algo existe."
+    },
+    {
+      "id": "U6-132",
+      "source": "/audio/pendientes-unidad-6/Aguita.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/aguita.mp3",
+      "text": "agüita"
+    },
+    {
+      "id": "U6-133",
+      "source": "/audio/pendientes-unidad-6/Significado auguita.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-aguita.mp3",
+      "text": "agüita. Una manera cariñosa de decir agua."
+    },
+    {
+      "id": "U6-134",
+      "source": "/audio/pendientes-unidad-6/Sinvergüenza.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/sinverguenza.mp3",
+      "text": "sinvergüenza"
+    },
+    {
+      "id": "U6-135",
+      "source": "/audio/pendientes-unidad-6/Sinvergüenza significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-sinverguenza.mp3",
+      "text": "sinvergüenza. Persona que hace algo indebido sin sentir vergüenza."
+    },
+    {
+      "id": "U6-136",
+      "source": "/audio/pendientes-unidad-6/Bilinguue.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/bilingue.mp3",
+      "text": "bilingüe"
+    },
+    {
+      "id": "U6-137",
+      "source": "/audio/pendientes-unidad-6/Significado biligue.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-bilingue.mp3",
+      "text": "bilingüe. Que habla dos idiomas."
+    },
+    {
+      "id": "U6-139",
+      "source": "/audio/pendientes-unidad-6/Guisquil significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-guisquil.mp3",
+      "text": "güisquil. Verdura verde de forma parecida a una pera, también llamada chayote."
+    },
+    {
+      "id": "U6-140",
+      "source": "/audio/pendientes-unidad-6/Guicoy significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-guicoy.mp3",
+      "text": "güicoy. Una clase de calabaza que se come como verdura."
+    },
+    {
+      "id": "U6-141",
+      "source": "/audio/pendientes-unidad-6/Guipil.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/guipil.mp3",
+      "text": "güipil"
+    },
+    {
+      "id": "U6-142",
+      "source": "/audio/pendientes-unidad-6/Guipil significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-guipil.mp3",
+      "text": "güipil. Blusa tradicional tejida, a menudo con figuras y colores."
+    },
+    {
+      "id": "U6-143",
+      "source": "/audio/pendientes-unidad-6/Cigüeña significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-ciguenia.mp3",
+      "text": "cigüeña. Ave grande de cuello y patas largas y pico alargado."
+    },
+    {
+      "id": "U6-144",
+      "source": "/audio/pendientes-unidad-6/Aguero.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/aguero.mp3",
+      "text": "agüero"
+    },
+    {
+      "id": "U6-145",
+      "source": "/audio/pendientes-unidad-6/Agüero significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-aguero.mp3",
+      "text": "agüero. Señal que algunas personas creen que anuncia algo que va a pasar."
+    },
+    {
+      "id": "U6-146",
+      "source": "/audio/pendientes-unidad-6/Guiro.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/guiro.mp3",
+      "text": "güiro"
+    },
+    {
+      "id": "U6-147",
+      "source": "/audio/pendientes-unidad-6/Guiro significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-guiro.mp3",
+      "text": "güiro. Instrumento musical que suena al raspar sus ranuras con un palito."
+    },
+    {
+      "id": "U6-148",
+      "source": "/audio/pendientes-unidad-6/Desagüe significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-desague.mp3",
+      "text": "desagüe. Conducto o abertura por donde sale el agua."
+    },
+    {
+      "id": "U6-149",
+      "source": "/audio/pendientes-unidad-6/Yeguita.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/yeguita.mp3",
+      "text": "yegüita"
+    },
+    {
+      "id": "U6-150",
+      "source": "/audio/pendientes-unidad-6/Yeguita significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-yeguita.mp3",
+      "text": "yegüita. Una yegua pequeña. La yegua es la hembra del caballo."
+    },
+    {
+      "id": "U6-151",
+      "source": "/audio/pendientes-unidad-6/Trilingue.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/trilingue.mp3",
+      "text": "trilingüe"
+    },
+    {
+      "id": "U6-152",
+      "source": "/audio/pendientes-unidad-6/Trilingue significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-trilingue.mp3",
+      "text": "trilingüe. Que habla tres idiomas."
+    },
+    {
+      "id": "U6-153",
+      "source": "/audio/pendientes-unidad-6/Significado vergüenza.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-verguenza.mp3",
+      "text": "vergüenza. Lo que puedes sentir cuando algo que haces o te pasa te hace querer esconderte."
+    },
+    {
+      "id": "U6-154",
+      "source": "/audio/pendientes-unidad-6/Zarigüeya.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/zarigueya.mp3",
+      "text": "zarigüeya"
+    },
+    {
+      "id": "U6-155",
+      "source": "/audio/pendientes-unidad-6/Zarigüeya significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-zarigueya.mp3",
+      "text": "zarigüeya. Animal que lleva a sus crías en una bolsa de su vientre."
+    },
+    {
+      "id": "U6-156",
+      "source": "/audio/pendientes-unidad-6/Pedigueño.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/pediguenio.mp3",
+      "text": "pedigüeño"
+    },
+    {
+      "id": "U6-157",
+      "source": "/audio/pendientes-unidad-6/Pedigueño significado.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/significado-pediguenio.mp3",
+      "text": "pedigüeño. Que pide cosas con mucha frecuencia."
+    },
+    {
+      "id": "U6-158",
+      "source": "/audio/pendientes-unidad-6/Instruccion tres palabras.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-tres-palabras.mp3",
+      "text": "Escoge tres palabras nuevas para ti. Puedes escuchar su significado. Forma una oración con cada una y dísela a tu maestra. Luego confirma que dijiste tus tres oraciones."
+    },
+    {
+      "id": "U6-159",
+      "source": "/audio/pendientes-unidad-6/Instruccion reconocimiento.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-reconocimiento-1.mp3",
+      "text": "Presiona «Escuchar la palabra». Escucha con atención y selecciona la palabra que oíste. Puedes volver a presionar el botón para escucharla otra vez."
+    },
+    {
+      "id": "U6-159",
+      "source": "/audio/pendientes-unidad-6/Instruccion reconocimiento.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-reconocimiento-2.mp3",
+      "text": "Presiona «Escuchar la palabra». Escucha con atención y selecciona la palabra que oíste. Puedes volver a presionar el botón para escucharla otra vez."
+    },
+    {
+      "id": "U6-159",
+      "source": "/audio/pendientes-unidad-6/Instruccion reconocimiento.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-reconocimiento-3.mp3",
+      "text": "Presiona «Escuchar la palabra». Escucha con atención y selecciona la palabra que oíste. Puedes volver a presionar el botón para escucharla otra vez."
+    },
+    {
+      "id": "U6-159",
+      "source": "/audio/pendientes-unidad-6/Instruccion reconocimiento.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-reconocimiento-4.mp3",
+      "text": "Presiona «Escuchar la palabra». Escucha con atención y selecciona la palabra que oíste. Puedes volver a presionar el botón para escucharla otra vez."
+    },
+    {
+      "id": "U6-160",
+      "source": "/audio/pendientes-unidad-6/Instruccion completa guipil.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-completar-guipil.mp3",
+      "text": "Lee la oración y selecciona la palabra del recuadro que la completa. Después, lee la oración completa en voz alta."
+    },
+    {
+      "id": "U6-160",
+      "source": "/audio/pendientes-unidad-6/Instruccion completa guipil.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-completar-bilingue.mp3",
+      "text": "Lee la oración y selecciona la palabra del recuadro que la completa. Después, lee la oración completa en voz alta."
+    },
+    {
+      "id": "U6-161",
+      "source": "/audio/pendientes-unidad-6/Oracion incompleta guipil.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/oracion-incompleta-guipil.mp3",
+      "text": "El ... es de mi hermana."
+    },
+    {
+      "id": "U6-162",
+      "source": "/audio/pendientes-unidad-6/Oracion completa guipil.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/oracion-completa-guipil.mp3",
+      "text": "El güipil es de mi hermana."
+    },
+    {
+      "id": "U6-163",
+      "source": "/audio/pendientes-unidad-6/Otra oracion guipil.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-otra-oracion-guipil.mp3",
+      "text": "Lee: «El güipil es de mi hermana.» Ahora inventa otra oración relacionada con esta y dísela a tu maestra."
+    },
+    {
+      "id": "U6-164",
+      "source": "/audio/pendientes-unidad-6/Incompleta biligue.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/oracion-incompleta-bilingue.mp3",
+      "text": "Güicho habla dos idiomas. Es ...."
+    },
+    {
+      "id": "U6-165",
+      "source": "/audio/pendientes-unidad-6/Completa bilingue.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/oracion-completa-bilingue.mp3",
+      "text": "Güicho habla dos idiomas. Es bilingüe."
+    },
+    {
+      "id": "U6-166",
+      "source": "/audio/pendientes-unidad-6/Otra oracion bilingue.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-otra-oracion-bilingue.mp3",
+      "text": "Lee: «Güicho habla dos idiomas. Es bilingüe.» Ahora inventa otra oración relacionada con esta y dísela a tu maestra."
+    },
+    {
+      "id": "U6-168",
+      "source": "/audio/pendientes-unidad-6/Ceci instruccion lectura.mp3",
+      "destination": "/audio/lecciones/ce-ci/instruccion-lectura.mp3",
+      "text": "Escucha el relato. Fíjate en las palabras que llevan ce y ci."
+    },
+    {
+      "id": "U6-169",
+      "source": "/audio/pendientes-unidad-6/Instruccion sonido ceci.mp3",
+      "destination": "/audio/lecciones/ce-ci/instruccion-sonido-ce-ci.mp3",
+      "text": "Ya conoces el sonido de la letra c. Ahora aprenderás que cuando se combina con las vocales e - i, suena s, igual que la letra s. ¿Qué dibujo aparece al lado? Repite ce - pi - llo. Repite ce y ci."
+    },
+    {
+      "id": "U6-170",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujos ce ci.mp3",
+      "destination": "/audio/lecciones/ce-ci/instruccion-dibujos-ce-ci.mp3",
+      "text": "Repite en voz alta lo que muestra cada dibujo. Selecciona las figuras donde escuches ce o ci."
+    },
+    {
+      "id": "U6-172",
+      "source": "/audio/pendientes-unidad-6/Instruccion lista palabras ce ci.mp3",
+      "destination": "/audio/lecciones/ce-ci/instruccion-lista-palabras.mp3",
+      "text": "Lee varias veces las palabras de la lista. Todas llevan la letra c en alguna parte de la palabra. Fíjate bien y escucha cada palabra."
+    },
+    {
+      "id": "U6-173",
+      "source": "/audio/pendientes-unidad-6/U6 173.mp3",
+      "destination": "/audio/lecciones/ce-ci/instruccion-palabras-dibujos.mp3",
+      "text": "Lee las palabras que identifican a los dibujos. Escucha cada una."
+    },
+    {
+      "id": "U6-173",
+      "source": "/audio/pendientes-unidad-6/U6 173.mp3",
+      "destination": "/audio/lecciones/ge-gi/instruccion-palabras-dibujos.mp3",
+      "text": "Lee las palabras que identifican a los dibujos. Escucha cada una."
+    },
+    {
+      "id": "U6-174",
+      "source": "/audio/pendientes-unidad-6/Instruccion completar.mp3",
+      "destination": "/audio/lecciones/ce-ci/instruccion-completar-ciruela.mp3",
+      "text": "Escucha la oración y selecciona del banco de cuatro palabras la que mejor la completa."
+    },
+    {
+      "id": "U6-174",
+      "source": "/audio/pendientes-unidad-6/Instruccion completar.mp3",
+      "destination": "/audio/lecciones/ce-ci/instruccion-completar-pecera.mp3",
+      "text": "Escucha la oración y selecciona del banco de cuatro palabras la que mejor la completa."
+    },
+    {
+      "id": "U6-174",
+      "source": "/audio/pendientes-unidad-6/Instruccion completar.mp3",
+      "destination": "/audio/lecciones/ce-ci/instruccion-completar-cerdo.mp3",
+      "text": "Escucha la oración y selecciona del banco de cuatro palabras la que mejor la completa."
+    },
+    {
+      "id": "U6-177",
+      "source": "/audio/pendientes-unidad-6/Gegi instruccion lectura.mp3",
+      "destination": "/audio/lecciones/ge-gi/instruccion-lectura.mp3",
+      "text": "Escucha el relato. Fíjate en las palabras que llevan ge y gi."
+    },
+    {
+      "id": "U6-178",
+      "source": "/audio/pendientes-unidad-6/Sonido ge gi.mp3",
+      "destination": "/audio/lecciones/ge-gi/instruccion-sonido-ge-gi.mp3",
+      "text": "Ya conoces el sonido de la letra g. Ahora aprenderás que cuando se combina con las vocales e - i, suena j, igual que la letra j. ¿Qué dibujo aparece al lado? Repite ge-la-ti-na. Gelatina se escribe con g. Repite ge y gi."
+    },
+    {
+      "id": "U6-179",
+      "source": "/audio/pendientes-unidad-6/Sonido j.mp3",
+      "destination": "/audio/lecciones/abecedario/sonido-j.mp3",
+      "text": "j"
+    },
+    {
+      "id": "U6-179",
+      "source": "/audio/pendientes-unidad-6/Sonido j.mp3",
+      "destination": "/audio/lecciones/ge-gi/sonido-ge-gi.mp3",
+      "text": "j"
+    },
+    {
+      "id": "U6-180",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujos ge gi.mp3",
+      "destination": "/audio/lecciones/ge-gi/instruccion-dibujos-ge-gi.mp3",
+      "text": "Repite en voz alta lo que muestra cada dibujo. Son palabras que se escriben con g. Selecciona las figuras donde escuches ge o gi."
+    },
+    {
+      "id": "U6-181",
+      "source": "/audio/pendientes-unidad-6/Ge gi instruccion palabras relato.mp3",
+      "destination": "/audio/lecciones/ge-gi/instruccion-palabras-relato.mp3",
+      "text": "Escucha otra vez el relato de Gilda y Regina. Selecciona todas las palabras que lleven ge y gi. Pronúncialas varias veces."
+    },
+    {
+      "id": "U6-183",
+      "source": "/audio/pendientes-unidad-6/Ge gi instruccion formar oracion.mp3",
+      "destination": "/audio/lecciones/ge-gi/instruccion-formar-oracion.mp3",
+      "text": "Escoge una palabra de cada recuadro y forma una oración. Dila en voz alta. Puedes grabarte y escucharte."
+    },
+    {
+      "id": "U6-186",
+      "source": "/audio/pendientes-unidad-6/Fl instruccion lectura.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-lectura.mp3",
+      "text": "Ahora toca el turno de aprender otra combinación: la efe con la ele. Escucha la siguiente historia."
+    },
+    {
+      "id": "U6-187",
+      "source": "/audio/pendientes-unidad-6/Instruccion presentar fl.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-presentar-fl.mp3",
+      "text": "Observa Fl y fl. Son la efe y la ele juntas. Pronuncia f y l despacio y luego juntas: fl. Escucha y repite: flo-re-ro, flo-tar, in-flar, fle-co."
+    },
+    {
+      "id": "U6-188",
+      "source": "/audio/pendientes-unidad-6/Instruccion reconocer fl.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-reconocer-fl.mp3",
+      "text": "Pronuncia el nombre de cada dibujo. Selecciona todos los que tienen fl en alguna parte de su nombre."
+    },
+    {
+      "id": "U6-189",
+      "source": "/audio/pendientes-unidad-6/Instruccion descubrir.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-descubrir-flor.mp3",
+      "text": "Lee las letras separadas. Únelas y selecciona la palabra que forman."
+    },
+    {
+      "id": "U6-189",
+      "source": "/audio/pendientes-unidad-6/Instruccion descubrir.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-descubrir-flaco.mp3",
+      "text": "Lee las letras separadas. Únelas y selecciona la palabra que forman."
+    },
+    {
+      "id": "U6-189",
+      "source": "/audio/pendientes-unidad-6/Instruccion descubrir.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-descubrir-flota.mp3",
+      "text": "Lee las letras separadas. Únelas y selecciona la palabra que forman."
+    },
+    {
+      "id": "U6-190",
+      "source": "/audio/pendientes-unidad-6/Instruccion trabalenguas fl.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-trabalenguas.mp3",
+      "text": "Repite el trabalenguas con un compañero. Apréndelo y dilo cada vez más rápido."
+    },
+    {
+      "id": "U6-191",
+      "source": "/audio/pendientes-unidad-6/Instruccion dilabas fl.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-silabas-fl.mp3",
+      "text": "Observa Fl y fl. Lee y repite las combinaciones con las vocales: flo, fla, fle, fli, flu."
+    },
+    {
+      "id": "U6-192",
+      "source": "/audio/pendientes-unidad-6/Instruccion silabas dibujo fl.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-silabas-dibujos.mp3",
+      "text": "Lee el nombre de cada dibujo. Selecciona la combinación con fl que contiene."
+    },
+    {
+      "id": "U6-193",
+      "source": "/audio/pendientes-unidad-6/Instruccion identificar silabas.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-identificar-silabas.mp3",
+      "text": "Lee cada palabra y selecciona la combinación que contiene. Conversa con tu maestra sobre las palabras nuevas."
+    },
+    {
+      "id": "U6-194",
+      "source": "/audio/pendientes-unidad-6/Instruccion relato flory.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-relato-flory.mp3",
+      "text": "Lee el relato con tu maestra. Después, selecciona las palabras que faltan en las oraciones."
+    },
+    {
+      "id": "U6-195",
+      "source": "/audio/pendientes-unidad-6/Instruccion completar relato.mp3",
+      "destination": "/audio/lecciones/fl/instruccion-completar-relato.mp3",
+      "text": "Recuerda el relato de Flory. Selecciona la palabra que completa cada oración. Puedes volver a leer el relato antes de responder."
+    },
+    {
+      "id": "U6-202",
+      "source": "/audio/pendientes-unidad-6/Instruccion lectura w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-lectura.mp3",
+      "text": "Ahora aprenderás la letra doble uve. Escucha la historia."
+    },
+    {
+      "id": "U6-203",
+      "source": "/audio/pendientes-unidad-6/Instruccion sonido w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-sonido-w.mp3",
+      "text": "¿Quién aparece abajo? Nómbralo despacio: Wal-ter. ¿Cuál es el primer sonido que escuchas? Es el sonido gu. Hoy aprenderás la w. Esta letra tiene dos sonidos. La w puede sonar como la combinación de letras gu y también como b."
+    },
+    {
+      "id": "U6-204",
+      "source": "/audio/pendientes-unidad-6/Oalabras w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-palabras-w.mp3",
+      "text": "En el idioma español o castellano hay pocas palabras que se escriben con w. En cambio, en otros idiomas, como los mayas y el inglés, hay varias. Di en voz alta las palabras con w que conozcas. Puedes grabarte y escucharte."
+    },
+    {
+      "id": "U6-205",
+      "source": "/audio/pendientes-unidad-6/Instruccion letra y silabas.mp3",
+      "destination": "/audio/lecciones/w/instruccion-letra-y-silabas.mp3",
+      "text": "Fíjate en la letra W mayúscula y la w minúscula. Practica las combinaciones de la letra w con las vocales."
+    },
+    {
+      "id": "U6-206",
+      "source": "/audio/pendientes-unidad-6/Instruccion silabas dibujos w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-silabas-dibujos.mp3",
+      "text": "Observa las siguientes imágenes. Trata de leer las palabras que aparecen debajo. Selecciona la combinación wi, wa o we que contiene cada una."
+    },
+    {
+      "id": "U6-207",
+      "source": "/audio/pendientes-unidad-6/Instruccion repetir palabras w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-repetir-palabras.mp3",
+      "text": "Escucha cada palabra y repítela en voz alta."
+    },
+    {
+      "id": "U6-208",
+      "source": "/audio/pendientes-unidad-6/Instruccion burbujas.mp3",
+      "destination": "/audio/lecciones/w/instruccion-burbujas.mp3",
+      "text": "Selecciona todas las sílabas wo, wa, we, wi y wu que están en las burbujas."
+    },
+    {
+      "id": "U6-209",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-dibujo-wantan.mp3",
+      "text": "Observa el dibujo y pronuncia su nombre. Luego, selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-209",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-dibujo-waffle.mp3",
+      "text": "Observa el dibujo y pronuncia su nombre. Luego, selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-209",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-dibujo-waterpolo.mp3",
+      "text": "Observa el dibujo y pronuncia su nombre. Luego, selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-209",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-dibujo-wifi.mp3",
+      "text": "Observa el dibujo y pronuncia su nombre. Luego, selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-209",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-dibujo-web.mp3",
+      "text": "Observa el dibujo y pronuncia su nombre. Luego, selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-209",
+      "source": "/audio/pendientes-unidad-6/Instruccion dibujo w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-dibujo-wilfredo.mp3",
+      "text": "Observa el dibujo y pronuncia su nombre. Luego, selecciona la palabra que lo representa."
+    },
+    {
+      "id": "U6-210",
+      "source": "/audio/pendientes-unidad-6/Instruccion oracion w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-oracion-kiwi.mp3",
+      "text": "Lee la oración. Complétala eligiendo una palabra del recuadro."
+    },
+    {
+      "id": "U6-210",
+      "source": "/audio/pendientes-unidad-6/Instruccion oracion w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-oracion-waterpolo.mp3",
+      "text": "Lee la oración. Complétala eligiendo una palabra del recuadro."
+    },
+    {
+      "id": "U6-210",
+      "source": "/audio/pendientes-unidad-6/Instruccion oracion w.mp3",
+      "destination": "/audio/lecciones/w/instruccion-oracion-wantan.mp3",
+      "text": "Lee la oración. Complétala eligiendo una palabra del recuadro."
+    },
+    {
+      "id": "U6-215",
+      "source": "/audio/pendientes-unidad-6/Instruccion lectura k.mp3",
+      "destination": "/audio/lecciones/k/instruccion-lectura.mp3",
+      "text": "Ahora aprenderás la letra ka. Escucha la carta que le escribió Karla a su amigo Kevin."
+    },
+    {
+      "id": "U6-218",
+      "source": "/audio/pendientes-unidad-6/Instruccion reconocer k.mp3",
+      "destination": "/audio/lecciones/k/instruccion-reconocer-letra-k.mp3",
+      "text": "Fíjate en la letra k. Selecciona las palabras que empiezan con k."
+    },
+    {
+      "id": "U6-219",
+      "source": "/audio/pendientes-unidad-6/Instruccion silabas k.mp3",
+      "destination": "/audio/lecciones/k/instruccion-leer-silabas-k.mp3",
+      "text": "Repite las combinaciones de la letra k con las vocales."
+    },
+    {
+      "id": "U6-220",
+      "source": "/audio/pendientes-unidad-6/Seleccionar silabas k.mp3",
+      "destination": "/audio/lecciones/k/instruccion-seleccionar-silabas-k.mp3",
+      "text": "Lee las sílabas. Selecciona ko, ka, ke, ki y ku."
+    },
+    {
+      "id": "U6-221",
+      "source": "/audio/pendientes-unidad-6/Identificar ko.mp3",
+      "destination": "/audio/lecciones/k/instruccion-identificar-ko.mp3",
+      "text": "Observa ko, ka, ke, ki y ku. Selecciona la sílaba con que empieza koala."
+    },
+    {
+      "id": "U6-222",
+      "source": "/audio/pendientes-unidad-6/Indentificar ki.mp3",
+      "destination": "/audio/lecciones/k/instruccion-identificar-ki.mp3",
+      "text": "Selecciona la sílaba con que empieza kimono."
+    },
+    {
+      "id": "U6-223",
+      "source": "/audio/pendientes-unidad-6/Observar palabra k.mp3",
+      "destination": "/audio/lecciones/k/instruccion-observar-palabras-k.mp3",
+      "text": "Observa las imágenes y lee las palabras que aparecen debajo."
+    },
+    {
+      "id": "U6-224",
+      "source": "/audio/pendientes-unidad-6/Instruccion imagne karateca.mp3",
+      "destination": "/audio/lecciones/k/instruccion-imagen-karateca.mp3",
+      "text": "Lee cada palabra y busca el dibujo que la representa. ¿Qué palabra corresponde al karateca?"
+    },
+    {
+      "id": "U6-225",
+      "source": "/audio/pendientes-unidad-6/Imagne koala.mp3",
+      "destination": "/audio/lecciones/k/instruccion-imagen-koala.mp3",
+      "text": "¿Qué palabra corresponde al dibujo del koala?"
+    },
+    {
+      "id": "U6-226",
+      "source": "/audio/pendientes-unidad-6/Imagne tikal.mp3",
+      "destination": "/audio/lecciones/k/instruccion-imagen-tikal.mp3",
+      "text": "¿Qué palabra corresponde al dibujo de Tikal?"
+    },
+    {
+      "id": "U6-227",
+      "source": "/audio/pendientes-unidad-6/Dibujo karla.mp3",
+      "destination": "/audio/lecciones/k/instruccion-imagen-karla.mp3",
+      "text": "¿Qué palabra corresponde al dibujo de Karla?"
+    },
+    {
+      "id": "U6-228",
+      "source": "/audio/pendientes-unidad-6/Instruccion leer recuadro k.mp3",
+      "destination": "/audio/lecciones/k/instruccion-leer-recuadro.mp3",
+      "text": "Lee las palabras del recuadro varias veces. Si no conoces alguna, pregunta su significado a tu maestra."
+    },
+    {
+      "id": "U6-229",
+      "source": "/audio/pendientes-unidad-6/Completsr kilometro.mp3",
+      "destination": "/audio/lecciones/k/instruccion-completar-kilometro.mp3",
+      "text": "Completa la oración con una palabra del recuadro: Mi escuela está a un ___ de mi casa."
+    },
+    {
+      "id": "U6-230",
+      "source": "/audio/pendientes-unidad-6/Completar koala.mp3",
+      "destination": "/audio/lecciones/k/instruccion-completar-koala.mp3",
+      "text": "Completa la oración con una palabra del recuadro: Me gané un ___ en la kermés."
+    },
+    {
+      "id": "U6-231",
+      "source": "/audio/pendientes-unidad-6/Ordenar carta k.mp3",
+      "destination": "/audio/lecciones/k/instruccion-ordenar-carta.mp3",
+      "text": "Ordena estas partes de la carta de Karla. Empieza con el saludo, sigue con lo que le cuenta a Kevin y termina con la despedida."
+    },
+    {
+      "id": "U6-235",
+      "source": "/audio/pendientes-unidad-6/Instruccion lectura y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-lectura.mp3",
+      "text": "Conoce la letra ye. Lee el cuento con tu maestra y descubre cómo suena en Yoli y yoyó."
+    },
+    {
+      "id": "U6-236",
+      "source": "/audio/pendientes-unidad-6/Instruccion conocer y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-conocer-y.mp3",
+      "text": "Observa Y y. Con tu maestra, pronuncia yoyó, yema, rayo y payaso. La ye suena al principio de yoyó y yema, y en medio de rayo y payaso."
+    },
+    {
+      "id": "U6-237",
+      "source": "/audio/pendientes-unidad-6/Reconocer sonido y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-reconocer-sonido.mp3",
+      "text": "Pronuncia el nombre de cada dibujo. Selecciona todos los que tienen el sonido de la ye de yoyó."
+    },
+    {
+      "id": "U6-238",
+      "source": "/audio/pendientes-unidad-6/Posicion y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-posicion-y.mp3",
+      "text": "Pronuncia payaso despacio. ¿Dónde escuchas el sonido de la ye?"
+    },
+    {
+      "id": "U6-239",
+      "source": "/audio/pendientes-unidad-6/Instruccion y final.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-y-final.mp3",
+      "text": "En rey y buey, la y está al final y suena como la vocal i. Es un sonido diferente de la ye de yoyó. Lee estas palabras con tu maestra."
+    },
+    {
+      "id": "U6-240",
+      "source": "/audio/pendientes-unidad-6/Instruccion leer silaba y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-leer-silabas.mp3",
+      "text": "Lee y repite con tu maestra: ya, ye, yi, yo, yu."
+    },
+    {
+      "id": "U6-241",
+      "source": "/audio/pendientes-unidad-6/Identificar ya ye yi yo yu.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-identificar-ya.mp3",
+      "text": "Lee la palabra con tu maestra. Selecciona su primera sílaba."
+    },
+    {
+      "id": "U6-241",
+      "source": "/audio/pendientes-unidad-6/Identificar ya ye yi yo yu.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-identificar-ye.mp3",
+      "text": "Lee la palabra con tu maestra. Selecciona su primera sílaba."
+    },
+    {
+      "id": "U6-241",
+      "source": "/audio/pendientes-unidad-6/Identificar ya ye yi yo yu.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-identificar-yo.mp3",
+      "text": "Lee la palabra con tu maestra. Selecciona su primera sílaba."
+    },
+    {
+      "id": "U6-241",
+      "source": "/audio/pendientes-unidad-6/Identificar ya ye yi yo yu.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-identificar-yu.mp3",
+      "text": "Lee la palabra con tu maestra. Selecciona su primera sílaba."
+    },
+    {
+      "id": "U6-242",
+      "source": "/audio/pendientes-unidad-6/Instruccion identificar yi.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-identificar-yi.mp3",
+      "text": "El yigüirro es un pájaro. Pronuncia yi-güi-rro con tu maestra y selecciona su primera sílaba."
+    },
+    {
+      "id": "U6-243",
+      "source": "/audio/pendientes-unidad-6/Instruccion identificar palabra y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-identificar-palabra.mp3",
+      "text": "Escucha o lee la palabra del recuadro con tu maestra. Selecciona la misma palabra entre las opciones."
+    },
+    {
+      "id": "U6-244",
+      "source": "/audio/pendientes-unidad-6/Palabra silaba y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-palabra-silaba.mp3",
+      "text": "Lee cada palabra y selecciona la sílaba que contiene la letra y."
+    },
+    {
+      "id": "U6-245",
+      "source": "/audio/pendientes-unidad-6/Instruccion imágen y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-imagen-yoyo.mp3",
+      "text": "Lee la palabra. Selecciona el dibujo que le corresponde."
+    },
+    {
+      "id": "U6-245",
+      "source": "/audio/pendientes-unidad-6/Instruccion imágen y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-imagen-rayo.mp3",
+      "text": "Lee la palabra. Selecciona el dibujo que le corresponde."
+    },
+    {
+      "id": "U6-246",
+      "source": "/audio/pendientes-unidad-6/Instruccion oracion y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-oracion-yoyo.mp3",
+      "text": "Observa el dibujo y lee las oraciones con tu maestra. Selecciona la oración que corresponde."
+    },
+    {
+      "id": "U6-246",
+      "source": "/audio/pendientes-unidad-6/Instruccion oracion y.mp3",
+      "destination": "/audio/lecciones/y-letra/instruccion-oracion-payaso.mp3",
+      "text": "Observa el dibujo y lee las oraciones con tu maestra. Selecciona la oración que corresponde."
+    },
+    {
+      "id": "U6-251",
+      "source": "/audio/pendientes-unidad-6/Sondio x ks.mp3",
+      "destination": "/audio/lecciones/x/sonido-x-ks.mp3",
+      "text": "ks"
+    },
+    {
+      "id": "U6-252",
+      "source": "/audio/pendientes-unidad-6/Exacto.mp3",
+      "destination": "/audio/lecciones/x/exacto.mp3",
+      "text": "exacto"
+    },
+    {
+      "id": "U6-258",
+      "source": "/audio/pendientes-unidad-6/Sonido b.mp3",
+      "destination": "/audio/lecciones/abecedario/sonido-b.mp3",
+      "text": "b"
+    },
+    {
+      "id": "U6-260",
+      "source": "/audio/pendientes-unidad-6/Sonido d.mp3",
+      "destination": "/audio/lecciones/abecedario/sonido-d.mp3",
+      "text": "d"
+    },
+    {
+      "id": "U6-261",
+      "source": "/audio/pendientes-unidad-6/Sondio f.mp3",
+      "destination": "/audio/lecciones/abecedario/sonido-f.mp3",
+      "text": "f"
+    },
+    {
+      "id": "U6-264",
+      "source": "/audio/pendientes-unidad-6/Sonido n.mp3",
+      "destination": "/audio/lecciones/abecedario/sonido-n.mp3",
+      "text": "n"
+    },
+    {
+      "id": "U6-267",
+      "source": "/audio/pendientes-unidad-6/Sonido r.mp3",
+      "destination": "/audio/lecciones/abecedario/sonido-r.mp3",
+      "text": "rr"
+    },
+    {
+      "id": "U6-269",
+      "source": "/audio/pendientes-unidad-6/Sonido y.mp3",
+      "destination": "/audio/lecciones/abecedario/sonido-y.mp3",
+      "text": "y"
+    },
+    {
+      "id": "U6-071",
+      "source": "/audio/pendientes-unidad-6/W.mp3",
+      "destination": "/audio/lecciones/w/letra-w.mp3",
+      "text": "doble uve"
+    },
+    {
+      "id": "U6-167",
+      "source": "/audio/pendientes-unidad-6/U6167.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/letra-gue-con-dieresis.mp3",
+      "text": "güe güi"
+    },
+    {
+      "id": "U6-201",
+      "source": "/audio/pendientes-unidad-6/Instruccion palabras fr.mp3",
+      "destination": "/audio/lecciones/fr/instruccion-palabras-fr.mp3",
+      "text": "Ahora escucha estas palabras con la letra Fr."
+    },
+    {
+      "id": "U6-103",
+      "source": "/audio/pendientes-unidad-6/Instruccion dieresis.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-dieresis.mp3",
+      "text": "Observa güe y güi. Los dos puntos sobre la u se llaman diéresis. En güe y güi, la u sí se pronuncia. Lee despacio: güe, güi."
+    },
+    {
+      "id": "U6-217",
+      "source": "/audio/pendientes-unidad-6/Repartir palabras k.mp3",
+      "destination": "/audio/lecciones/k/instruccion-repetir-palabras-k.mp3",
+      "text": "Escucha y repite las siguientes palabras: kínder, kimono y kermés."
+    },
+    {
+      "id": "U6-099",
+      "source": "/audio/pendientes-unidad-6/Gue.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silaba-gue.mp3",
+      "text": "gue"
+    },
+    {
+      "id": "U6-100",
+      "source": "/audio/pendientes-unidad-6/Gui.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silaba-gui.mp3",
+      "text": "gui"
+    },
+    {
+      "id": "U6-104",
+      "source": "/audio/pendientes-unidad-6/Guee.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silaba-gu-dieresis-e.mp3",
+      "text": "güe"
+    },
+    {
+      "id": "U6-105",
+      "source": "/audio/pendientes-unidad-6/Guii.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/silaba-gu-dieresis-i.mp3",
+      "text": "güi"
+    },
+    {
+      "id": "U6-085",
+      "source": "/audio/pendientes-unidad-6/Felicitacion-final.mp3",
+      "destination": "/audio/lecciones/abecedario/felicitacion-final.mp3",
+      "text": "¡Terminaste el juego del abecedario! Vuelve a las lecciones de la Unidad 6."
+    },
+    {
+      "id": "U6-096",
+      "source": "/audio/pendientes-unidad-6/Felicitacion-final..mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/felicitacion-final.mp3",
+      "text": "¡Terminaste la lección de güe y güi! Vuelve a las lecciones de la Unidad 6."
+    },
+    {
+      "id": "U6-090",
+      "source": "/audio/pendientes-unidad-6/Instruccion lectura..mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-lectura.mp3",
+      "text": "Sigue la lectura del relato de Güicho. Fíjate en las palabras que llevan güe y güi."
+    },
+    {
+      "id": "U6-108",
+      "source": "/audio/pendientes-unidad-6/Repetimos palabras.mp3",
+      "destination": "/audio/lecciones/gue-con-dieresis/instruccion-repetimos-palabras.mp3",
+      "text": "Presiona el botón de audio de cada palabra. Escucha y repite despacio: ver-güen-za, un-güen-to, ye-güi-ta, a-güi-ta."
+    }
+  ],
+  "unresolved": [],
+  "unused": [
+    "B.mp3",
+    "C.mp3",
+    "Coco.mp3",
+    "E.mp3",
+    "P.mp3",
+    "T.mp3"
+  ]
+}

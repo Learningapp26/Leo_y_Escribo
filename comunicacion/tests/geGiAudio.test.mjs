@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { geGiLesson as lesson } from '../src/data/geGiData.js'
 import { ceCiLesson } from '../src/data/ceCIData.js'
 
-test('ge-gi connects every supplied MP3 and leaves its instructions and replacement sound pending', () => {
+test('ge-gi connects supplied MP3 instructions and its replacement sound', () => {
   const folder = new URL('../public/audio/lecciones/ge-gi/', import.meta.url)
   const files = readdirSync(folder)
   const enabled = new Set()
@@ -24,11 +24,11 @@ test('ge-gi connects every supplied MP3 and leaves its instructions and replacem
     Object.values(value).forEach(visit)
   }
   visit(lesson)
-  assert.equal(enabled.size, 49)
+  assert.equal(enabled.size, 56)
   assert.equal(files.length, enabled.size)
-  assert.equal(missing.size, 8)
-  assert.ok(missing.has('/audio/lecciones/ge-gi/sonido-ge-gi.mp3'))
-  assert.equal([...missing].filter(src => src.includes('/instruccion-')).length, 7)
+  assert.equal(missing.size, 1)
+  assert.ok(!missing.has('/audio/lecciones/ge-gi/sonido-ge-gi.mp3'))
+  assert.equal([...missing].filter(src => src.includes('/instruccion-')).length, 1)
 })
 
 test('Celia uses its word recording while the ce-ci story retains its separate recording', () => {

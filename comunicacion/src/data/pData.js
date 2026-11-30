@@ -231,7 +231,7 @@ export const pFindSyllableWords = [
   { id: 'peso', word: 'peso', audio: null, answer: 'pe' },
   { id: 'piso', word: 'piso', audio: null, answer: 'pi' },
   { id: 'ropa', word: 'ropa', audio: null, answer: 'pa' },
-  { id: 'sapo', word: 'sapo', audio: null, answer: 'po' },
+  { id: 'sapo', word: 'sapo', audio: "/audio/lecciones/abecedario/sapo.mp3", answer: 'po' },
   { id: 'pera', word: 'pera', audio: "/audio/lecciones/m/pera.mp3", answer: 'pe' },
   { id: 'pala-find', word: 'pala', audio: null, answer: 'pa' },
   { id: 'puma-find', word: 'puma', audio: null, answer: 'pu' },

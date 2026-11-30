@@ -143,7 +143,7 @@ export const wLesson = connectLessonRecordings({
     ] },
     { id: 'silabas', title: 'Leemos sílabas y palabras', exercises: [
       present('letra-y-silabas', 228, 'Fíjate en la letra W mayúscula y la w minúscula. Practica las combinaciones de la letra w con las vocales.',
-        ['wa', 'we', 'wi', 'wo', 'wu'].map(syllable), { letter: 'Ww', prompt: pic('Walter') }),
+        ['wa', 'we', 'wi', 'wo', 'wu'].map(syllable), { letter: 'Ww', letterAudio: audio('letra-w', 'doble uve', 'Letras'), prompt: pic('Walter') }),
       { id: 'silabas-dibujos', page: 228, type: 'match',
         instruction: instruction('silabas-dibujos', 'Observa las siguientes imágenes. Trata de leer las palabras que aparecen debajo. Selecciona la combinación wi, wa o we que contiene cada una.'),
         groups: [['kiwi', 'wi'], ['Walda', 'wa'], ['sándwich', 'wi'], ['Wendy', 'we']]

@@ -55,6 +55,8 @@ for (const record of records) {
   if (fs.existsSync(disk(record.src))) continue
   const source = candidates.get(normalize(record.text))
   if (!source) continue
+  // Written conjunction y sounds like i, unlike the consonant sound of ye.
+  if (normalize(record.text) === 'y' && record.category !== 'Sonidos' && source.includes('/sonido-y.mp3')) continue
   fs.mkdirSync(path.dirname(disk(record.src)), { recursive: true })
   fs.copyFileSync(disk(source), disk(record.src))
   registry[record.src] = source

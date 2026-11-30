@@ -1,7 +1,7 @@
 {
   "copied": 0,
-  "connected": 3,
-  "totalCopies": 224,
+  "connected": 0,
+  "totalCopies": 244,
   "recordings": [
     {
       "destination": "/audio/lecciones/bl/martillo.mp3",
@@ -1122,6 +1122,106 @@
       "destination": "/audio/lecciones/t/silaba-to.mp3",
       "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-to.mp3",
       "text": "to"
+    },
+    {
+      "destination": "/audio/lecciones/d/silaba-de.mp3",
+      "source": "/audio/lecciones/abecedario/letra-d.mp3",
+      "text": "de"
+    },
+    {
+      "destination": "/audio/lecciones/d/dedo.mp3",
+      "source": "/audio/lecciones/abecedario/dedo.mp3",
+      "text": "dedo"
+    },
+    {
+      "destination": "/audio/lecciones/enie/niandu.mp3",
+      "source": "/audio/lecciones/abecedario/niandu.mp3",
+      "text": "ñandú"
+    },
+    {
+      "destination": "/audio/lecciones/enie/unia.mp3",
+      "source": "/audio/lecciones/abecedario/unia.mp3",
+      "text": "uña"
+    },
+    {
+      "destination": "/audio/lecciones/enie/ninio.mp3",
+      "source": "/audio/lecciones/gue-con-dieresis/ninio.mp3",
+      "text": "niño"
+    },
+    {
+      "destination": "/audio/lecciones/enie/arania.mp3",
+      "source": "/audio/lecciones/abecedario/arania.mp3",
+      "text": "araña"
+    },
+    {
+      "destination": "/audio/lecciones/f/familia.mp3",
+      "source": "/audio/lecciones/abecedario/familia.mp3",
+      "text": "familia"
+    },
+    {
+      "destination": "/audio/lecciones/gr/sonido-n.mp3",
+      "source": "/audio/lecciones/abecedario/sonido-n.mp3",
+      "text": "n"
+    },
+    {
+      "destination": "/audio/lecciones/gr/sonido-j.mp3",
+      "source": "/audio/lecciones/abecedario/sonido-j.mp3",
+      "text": "j"
+    },
+    {
+      "destination": "/audio/lecciones/j/ojo.mp3",
+      "source": "/audio/lecciones/abecedario/ojo.mp3",
+      "text": "ojo"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-n.mp3",
+      "source": "/audio/lecciones/abecedario/sonido-n.mp3",
+      "text": "n"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-j.mp3",
+      "source": "/audio/lecciones/abecedario/sonido-j.mp3",
+      "text": "j"
+    },
+    {
+      "destination": "/audio/lecciones/ll/dedo.mp3",
+      "source": "/audio/lecciones/abecedario/dedo.mp3",
+      "text": "dedo"
+    },
+    {
+      "destination": "/audio/lecciones/p/sapo.mp3",
+      "source": "/audio/lecciones/abecedario/sapo.mp3",
+      "text": "sapo"
+    },
+    {
+      "destination": "/audio/lecciones/p/papa.mp3",
+      "source": "/audio/lecciones/abecedario/papa.mp3",
+      "text": "papá"
+    },
+    {
+      "destination": "/audio/lecciones/rr/arania.mp3",
+      "source": "/audio/lecciones/abecedario/arania.mp3",
+      "text": "araña"
+    },
+    {
+      "destination": "/audio/lecciones/t/tamal.mp3",
+      "source": "/audio/lecciones/abecedario/tamal.mp3",
+      "text": "tamal"
+    },
+    {
+      "destination": "/audio/lecciones/z/zeta.mp3",
+      "source": "/audio/lecciones/abecedario/letra-z.mp3",
+      "text": "zeta"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-gue.mp3",
+      "source": "/audio/lecciones/gue-con-dieresis/silaba-gue.mp3",
+      "text": "gue"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-gui.mp3",
+      "source": "/audio/lecciones/gue-con-dieresis/silaba-gui.mp3",
+      "text": "gui"
     }
   ],
   "slots": [
@@ -1304,6 +1404,46 @@
       "file": "src/data/nData.js",
       "text": "na",
       "source": "/audio/lecciones/enie/silaba-na.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "nariz",
+      "source": "/audio/lecciones/abecedario/nariz.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "nariz",
+      "source": "/audio/lecciones/abecedario/nariz.mp3"
+    },
+    {
+      "file": "src/data/pData.js",
+      "text": "sapo",
+      "source": "/audio/lecciones/abecedario/sapo.mp3"
+    },
+    {
+      "file": "src/data/tData.js",
+      "text": "tamal",
+      "source": "/audio/lecciones/abecedario/tamal.mp3"
+    },
+    {
+      "file": "src/data/tData.js",
+      "text": "tamal",
+      "source": "/audio/lecciones/abecedario/tamal.mp3"
+    },
+    {
+      "file": "src/data/wordPracticeData.js",
+      "text": "sapo",
+      "source": "/audio/lecciones/abecedario/sapo.mp3"
+    },
+    {
+      "file": "src/data/wordPracticeData.js",
+      "text": "nariz",
+      "source": "/audio/lecciones/abecedario/nariz.mp3"
+    },
+    {
+      "file": "src/data/wordPracticeData.js",
+      "text": "tamal",
+      "source": "/audio/lecciones/abecedario/tamal.mp3"
     }
   ]
 }

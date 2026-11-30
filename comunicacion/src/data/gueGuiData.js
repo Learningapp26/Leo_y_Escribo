@@ -78,7 +78,7 @@ export const gueGuiLesson = {
       '¿Con qué estaba jugando Güicho y qué pasó?',
       '¿Cómo se sintió Güicho? ¿A quién le contó lo que había pasado?',
       '¿Qué hizo su tía cuando Güicho le contó?',
-    ].map((text, index) => ({ text, audio: audio(`pregunta-relato-${index + 1}`, text, 'Preguntas') })),
+    ].map((text) => ({ text })),
   },
   feedback: {
     correct: audio('respuesta-correcta', '¡Correcto! Puedes continuar.'),
@@ -90,7 +90,7 @@ export const gueGuiLesson = {
       present('silabas-conocidas', 243, 'Escucha y repite: ga, gue, gui, go, gu. En gue y gui, la u no se pronuncia. Puedes presionar el botón de audio de cada sílaba para escucharla otra vez.',
         ['ga', 'gue', 'gui', 'go', 'gu'].map(syllable)),
       present('dieresis', 243, 'Observa güe y güi. Los dos puntos sobre la u se llaman diéresis. En güe y güi, la u sí se pronuncia. Lee despacio: güe, güi.',
-        ['güe', 'güi'].map(syllable)),
+        ['güe', 'güi'].map(syllable), { letterAudio: audio('letra-gue-con-dieresis', 'güe güi', 'Letras') }),
       present('guisquil', 243, 'Observa el güisquil. Di despacio: güis-quil. ¿Escuchas la u antes de la i? La u se pronuncia porque lleva diéresis.', [], {
         prompt: { ...pic('güisquil'), audio: audio('silabas-guisquil', 'güis-quil. Güisquil.', 'Sílabas') },
       }),

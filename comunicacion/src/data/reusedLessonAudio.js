@@ -225,6 +225,26 @@ export const projectReusedAudio = {
   "/audio/lecciones/pl/silaba-da.mp3": "/audio/lecciones/m/silaba-da.mp3",
   "/audio/lecciones/pr/silaba-da.mp3": "/audio/lecciones/m/silaba-da.mp3",
   "/audio/lecciones/t/silaba-ti.mp3": "/audio/lecciones/gr/silaba-ti.mp3",
-  "/audio/lecciones/t/silaba-to.mp3": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-to.mp3"
+  "/audio/lecciones/t/silaba-to.mp3": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-to.mp3",
+  "/audio/lecciones/d/silaba-de.mp3": "/audio/lecciones/abecedario/letra-d.mp3",
+  "/audio/lecciones/d/dedo.mp3": "/audio/lecciones/abecedario/dedo.mp3",
+  "/audio/lecciones/enie/niandu.mp3": "/audio/lecciones/abecedario/niandu.mp3",
+  "/audio/lecciones/enie/unia.mp3": "/audio/lecciones/abecedario/unia.mp3",
+  "/audio/lecciones/enie/ninio.mp3": "/audio/lecciones/gue-con-dieresis/ninio.mp3",
+  "/audio/lecciones/enie/arania.mp3": "/audio/lecciones/abecedario/arania.mp3",
+  "/audio/lecciones/f/familia.mp3": "/audio/lecciones/abecedario/familia.mp3",
+  "/audio/lecciones/gr/sonido-n.mp3": "/audio/lecciones/abecedario/sonido-n.mp3",
+  "/audio/lecciones/gr/sonido-j.mp3": "/audio/lecciones/abecedario/sonido-j.mp3",
+  "/audio/lecciones/j/ojo.mp3": "/audio/lecciones/abecedario/ojo.mp3",
+  "/audio/lecciones/ll/sonido-n.mp3": "/audio/lecciones/abecedario/sonido-n.mp3",
+  "/audio/lecciones/ll/sonido-j.mp3": "/audio/lecciones/abecedario/sonido-j.mp3",
+  "/audio/lecciones/ll/dedo.mp3": "/audio/lecciones/abecedario/dedo.mp3",
+  "/audio/lecciones/p/sapo.mp3": "/audio/lecciones/abecedario/sapo.mp3",
+  "/audio/lecciones/p/papa.mp3": "/audio/lecciones/abecedario/papa.mp3",
+  "/audio/lecciones/rr/arania.mp3": "/audio/lecciones/abecedario/arania.mp3",
+  "/audio/lecciones/t/tamal.mp3": "/audio/lecciones/abecedario/tamal.mp3",
+  "/audio/lecciones/z/zeta.mp3": "/audio/lecciones/abecedario/letra-z.mp3",
+  "/audio/lecciones/g/silaba-gue.mp3": "/audio/lecciones/gue-con-dieresis/silaba-gue.mp3",
+  "/audio/lecciones/g/silaba-gui.mp3": "/audio/lecciones/gue-con-dieresis/silaba-gui.mp3"
 }
 export const reusedLessonAudio = { ...unit6ReusedAudio, ...projectReusedAudio }

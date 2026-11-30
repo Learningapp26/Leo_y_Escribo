@@ -45,7 +45,9 @@ export const alphabetEntries = rows.map(([letter, name, text, image, sound]) => 
     image: `/images/lecciones/${image}`, imageAlt: text,
     audio: word(text).audio, letterAudio,
     soundInstruction,
-    soundAudio: audio(`sonido-${id}`, sound ?? soundInstruction, 'Sonidos'),
+    ...(id === 'e' ? { soundInstructionAudio: audio('pista-e', 'Escucha elote. Encuentra la primera letra de su nombre.') } : {}),
+    soundAudio: audio(`sonido-${id}`, ['b', 'c', 'd', 'f'].includes(id)
+      ? `Escucha ${text}. Encuentra la primera letra de su nombre.` : sound ?? soundInstruction, 'Sonidos'),
   }
 })
 
@@ -88,7 +90,7 @@ export function createAlphabetLesson(random = Math.random) {
       prompt: { label: entry.label, listenLabel: mode === 'letras' ? 'la letra' : 'el sonido',
         audio: mode === 'letras' ? entry.letterAudio : entry.soundAudio },
     }),
-    instruction: alphabetGame.activities.find((activity) => activity.id === mode).instruction,
+    instruction: (mode === 'sonidos' && entry.soundInstructionAudio) || alphabetGame.activities.find((activity) => activity.id === mode).instruction,
   })
   return {
     ...alphabetGame,

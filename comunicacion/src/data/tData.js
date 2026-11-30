@@ -307,7 +307,7 @@ export const tWordCompletion = [
     word: 'tamal',
     pattern: '__mal',
     image: '/images/lecciones/t/tamal.png',
-    audio: null,
+    audio: "/audio/lecciones/abecedario/tamal.mp3",
     answer: 'ta',
   },
 ]
@@ -356,7 +356,7 @@ export const tSyllableSelection = [
     id: 'tamal-selection',
     name: 'tamal',
     image: '/images/lecciones/t/tamal.png',
-    wordAudio: null,
+    wordAudio: "/audio/lecciones/abecedario/tamal.mp3",
     answer: 'ta',
   },
 
