@@ -1,3 +1,4 @@
+import StoryCard from '../components/lessons/StoryCard'
 import { getLessonHeading } from '../data/lessonLabels'
 import {
   ArrowRight,
@@ -49,35 +50,8 @@ function LeccionGPage() {
         </div>
       </header>
 
-      <Card className="reading-card">
-        <div className="reading-content">
-          <h2 className="reading-title">{gReading.title}</h2>
-
-          <div className="reading-story">
-            {gReading.paragraphs.map((paragraph) => (
-              <p className="text-reading" key={paragraph}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
-
-          <div className="reading-audio">
-            <Button
-              variant="audio"
-              size="large"
-              icon={Volume2}
-              onClick={() => playAudio(gReading.readingAudio)}
-              data-audio-src={gReading.readingAudio}
-            >
-              Escuchar la historia
-            </Button>
-          </div>
-        </div>
-
-        <div className="reading-image">
-          <img src={gReading.image} alt={gReading.imageAlt} />
-        </div>
-      </Card>
+      <StoryCard lessonId="g" title={gReading.title} paragraphs={gReading.paragraphs}
+        image={gReading.image} imageAlt={gReading.imageAlt} audio={gReading.readingAudio} />
 
       <section
         className="comprehension-section"
@@ -164,7 +138,7 @@ function LeccionGPage() {
             className="lesson-activity-menu__card"
             icon={Sparkles}
             title="Actividad final"
-            description="Completa las oraciones con las palabras que faltan"
+            description="Repasa las palabras y completa las oraciones"
             footer={
               <Button
                 to="/actividad/g-final"

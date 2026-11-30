@@ -1,7 +1,6 @@
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { togglePairSelection, isDistinctPair } from '../lib/pairSelection'
 import SoundIntroduction from '../components/lessons/SoundIntroduction'
-import { formatLetterGroup } from '../data/lessonLabels'
 import { useState } from 'react'
 import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
 
@@ -238,10 +237,6 @@ function ActividadGSonidosPage() {
             >
               Escuchar instrucción
             </Button>
-          </div>
-
-          <div className="selection-options">
-            <span className="text-letter">{formatLetterGroup('g')}</span>
           </div>
 
           <SoundIntroduction

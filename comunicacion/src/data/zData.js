@@ -69,13 +69,13 @@ export const zLesson = {
         id: 'posicion-z', page: 190, type: 'boxes',
         instruction: instruction('posicion-z', 'Di despacio el nombre de cada dibujo. Cada cuadrito es un sonido. Toca el cuadrito donde escuchas la z. Mira el ejemplo: /p/-/o/-/z/-/o/.'),
         items: positions.map(([text, sounds], index) => ({
-          ...pic(text), boxes: sounds.length, answer: sounds.indexOf('z'), example: index === 0,
+          ...pic(text), listenLabel: 'palabra', boxes: sounds.length, answer: sounds.indexOf('z'), example: index === 0,
         })),
       },
     ] },
     { id: 'silabas', title: 'La letra Z y sus sílabas', exercises: [
-      present('letra-z', 191, 'Fíjate en esta letra. Es la Z mayúscula o la z minúscula. Esta letra suena casi igual que la s. Aprenderás nuevas palabras que se escriben con z. Traza esta letra en diferentes superficies, como indique tu maestra o maestro. Repite las combinaciones de la letra z con las vocales.',
-        ['za', 'ze', 'zi', 'zo', 'zu'].map(syllable), { letter: 'Z z', prompt: pic('zapato') }),
+      present('letra-z', 191, 'Toca cada sílaba para escucharla y repítela: za, ze, zi, zo y zu.',
+        ['za', 'ze', 'zi', 'zo', 'zu'].map(syllable), { letter: 'Z z' }),
       present('leer-palabras', 191, 'Observa las siguientes imágenes. Trata de leer las palabras que aparecen debajo. Fíjate en: zo, ze, zi y zu.',
         pics(['zorro', 'zepelín', 'zíper', 'Zulema'])),
       ...[
@@ -104,6 +104,7 @@ export const zLesson = {
         ['zapatero', 'zapateria', 'zapatillas'], { multiple: true, prompt: pic('zapato'), pattern: 'Ejemplo: zapatera' }),
       {
         id: 'historia-zorro', page: 194, type: 'oral',
+        record: true, recordLabel: 'Grabar mi audio', practiceLabel: 'Ya conté mi historia',
         instruction: instruction('historia-zorro', 'Lee la primera oración de la historia del zorro. Continúala: escoge una opción de cada recuadro y cuenta lo que le pasó.'),
         prompt: { id: 'inicio-historia', label: 'En un bosque vivía un zorro.', audio: audio('inicio-historia-zorro', 'En un bosque vivía un zorro.', 'Oraciones'), image: pic('zorro').image },
         groups: [

@@ -65,7 +65,10 @@ export const glLesson = {
           prompt: pic('globo'),
           sound: audio('sonido-gl', 'gl', 'Sonidos'),
           listeningInstructionAudio: instruction('palabras-gl', 'Ahora escucha estas palabras con las letras gl.'),
-          extraAudios: [audio('sonidos-globo', 'g-l-o-b-o', 'Sonidos')],
+          sounds: [
+            { letter: 'g', audioSrc: '/audio/lecciones/g/sonido-g.mp3' },
+            { letter: 'l', audioSrc: '/audio/lecciones/l/sonido-l.mp3' },
+          ],
         }),
       select('reconocer-gl', 206, 'Repite en voz alta lo que muestra cada dibujo. Selecciona las figuras que lleven el sonido gl, como la palabra globo, en alguna parte.',
         pics(['regla', 'iglú', 'martillo', 'iglesia']), ['regla', 'iglu', 'iglesia'], { multiple: true, showOptionLabels: true }),
@@ -76,14 +79,19 @@ export const glLesson = {
     ] },
     { id: 'silabas', title: 'Sílabas y palabras con Gl', exercises: [
       present('silabas-gl', 207, 'Fíjate en las letras que representan el sonido gl, son la g y la l juntas. Realiza el trazo en diferentes superficies, según indique tu maestra o maestro. Repite las combinaciones de las letras gl con las vocales.',
-        ['gla', 'gle', 'gli', 'glo', 'glu'].map(syllable), { letter: 'Gl gl', prompt: pic('globo') }),
+        ['gla', 'gle', 'gli', 'glo', 'glu'].map(syllable), { letter: 'Gl gl' }),
       present('leer-palabras', 207, 'Observa las siguientes imágenes. Trata de leer las palabras que aparecen debajo. Fíjate en gla, glu, gli y gle.',
         pics(['gladiola', 'glifo', 'iglú', 'iglesia'])),
       ...[
         ['glotón', ['gla', 'glo'], 'glo'], ['aglutinar', ['gle', 'glu'], 'glu'], ['manglares', ['gla', 'glo'], 'gla'],
         ['Glenda', ['gle', 'gli'], 'gle'], ['jungla', ['gla', 'glu'], 'gla'],
       ].map(([text, pair, answer]) => select(`combinacion-${word(text).id}`, 207, text207Combinations,
-        pair.map(syllable), [answer], { prompt: word(text), pattern: 'Ejemplo: arregla → gla' })),
+        pair.map(syllable), [answer], { prompt: word(text),
+          ...(text === 'glotón' ? { example: {
+            text: 'arregla → gla',
+            audio: audio('ejemplo-arregla', 'La palabra arregla contiene la combinación gla.', 'Ejemplos'),
+          } } : {}),
+        })),
     ] },
     { id: 'final', title: 'Sílabas y oraciones con Gl', exercises: [
       present('ejemplo-glifo', 208, 'Mira el ejemplo. La palabra glifo se divide en dos sílabas: gli y fo. Si cambiamos gli por ri, se forma una nueva palabra: rifo.',
@@ -99,7 +107,10 @@ export const glLesson = {
         words(options), [word(id).id], {
           prompt: { id: `oracion-${id}`, label: blank, listenLabel: 'la oración', audio: audio(`oracion-${id}`, blank.replace('____', '...'), 'Oraciones') },
           resultAudio: audio(`oracion-completa-${id}`, full, 'Oraciones'),
-          ...(id === 'jungla' ? { pattern: 'Ejemplo: Mi primo arregló mi juguete.' } : {}),
+          ...(id === 'jungla' ? { example: {
+            text: 'Mi primo arregló mi juguete.',
+            audio: audio('ejemplo-oracion', 'Mi primo arregló mi juguete.', 'Ejemplos'),
+          } } : {}),
         })),
     ] },
   ],

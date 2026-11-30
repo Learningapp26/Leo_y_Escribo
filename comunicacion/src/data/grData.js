@@ -45,7 +45,11 @@ export const grLesson = {
     { id: 'sonidos', title: 'Sonidos y trabalenguas con Gr', exercises: [
       present('sonido-gr', 202, 'Observa los granos. Escucha sus sonidos despacio y repítelos. La ge y la erre juntas hacen el sonido gr. Escucha y repite las palabras. Di otras palabras con este sonido.',
         words(['gracias', 'gris', 'grumo', 'lágrima', 'suegra', 'bolígrafo']), {
-          prompt: pic('granos'), sound: audio('sonido-gr', 'gr', 'Sonidos'), extraAudios: [audio('sonidos-granos', 'g-r-a-n-o-s', 'Sonidos')],
+          prompt: pic('granos'), sound: audio('sonido-gr', 'gr', 'Sonidos'),
+          sounds: [
+            { letter: 'g', audioSrc: '/audio/lecciones/g/sonido-g.mp3' },
+            { letter: 'r', audioSrc: '/audio/lecciones/r/sonido-r.mp3' },
+          ],
         }),
       select('sonido-inicial', 202, 'Repite el nombre de cada dibujo. Selecciona los que empiezan con el mismo sonido que granos.',
         pics(['helicóptero', 'gradas', 'grillo', 'grapadora']), ['gradas', 'grillo', 'grapadora'], { multiple: true, showOptionLabels: true }),

@@ -2,7 +2,16 @@ import { createBookContent } from './bookLessonHelpers.js'
 
 const { audio, word, syllable, instruction, select, present, order } = createBookContent('h')
 const words = (values) => values.map((value) => word(value))
-const illustratedWord = (text, image) => ({ ...word(text), image })
+// Reuse matching illustrations; the remaining paths are ready for the book images.
+const hImages = {
+  hormiga: '/images/lecciones/abecedario/hormiga.png',
+  hamaca: '/images/lecciones/c/hamaca.png',
+  huevo: '/images/lecciones/cl/huevo.png',
+}
+const picture = (text) => {
+  const item = word(text, true)
+  return { ...item, image: hImages[item.id] ?? item.image }
+}
 
 const paragraphs = [
   'Cierta vez, una hormiga andaba buscando alimento y llegó hasta la orilla de un pantano. Quería atravesar el pantano porque del otro lado había visto una canasta con comida.',
@@ -39,23 +48,22 @@ export const hLesson = {
     {
       id: 'reconocimiento', title: 'Conozcamos la letra H', exercises: [
         present('letra-h', 184, 'Esta es la H mayúscula y la h minúscula. La h es una letra muda: no tiene sonido propio. Al leer una palabra con h, escuchamos el sonido de la vocal que la sigue.',
-          [
-            illustratedWord('helado', '/images/lecciones/d/helado.png'),
-            illustratedWord('hoja', '/images/lecciones/l/hoja.png'),
-            word('hilo'),
-            word('humo'),
-          ], { letter: 'H h' }),
+          words(['helado', 'hoja', 'hilo', 'humo']), {
+            letter: 'H h', silentLetter: true, listeningWords: true, prompt: picture('hormiga'),
+          }),
         select('reconocer-h', 184, 'Selecciona todas las palabras que contienen la letra h.',
           words(['hormiga', 'hoja', 'hacha', 'huevo', 'mesa', 'luna']), ['hormiga', 'hoja', 'hacha', 'huevo'], { multiple: true }),
+        present('combinaciones-h', 184, 'La h es muda. Ha, he, hi, ho y hu suenan como las vocales. Toca cada sílaba para escucharla.',
+          hSyllables, { letter: 'H h', silentLetter: true }),
         ...[
           ['búho', 'ho'], ['hacha', 'ha'], ['hamaca', 'ha'], ['cohete', 'he'],
         ].map(([text, answer]) => select(`silaba-${text}`, 184,
-          'Lee la palabra y selecciona la sílaba que contiene la letra h.', hSyllables, [syllable(answer).id], { prompt: word(text) })),
+          'Lee la palabra y selecciona la sílaba que contiene la letra h.', hSyllables, [syllable(answer).id], { prompt: picture(text) })),
       ],
     },
     {
       id: 'silabas', title: 'Separemos palabras en sílabas', exercises: [
-        present('silabas-h', 186, 'Lee las palabras y da una palmada por cada sílaba. Después, selecciona las sílabas en orden para formar cada palabra.',
+        present('silabas-h', 186, 'Escucha y lee estas palabras. Da una palmada por cada sílaba. Después tocarás las sílabas en orden para formar cada palabra.',
           words(['hola', 'hormiga', 'hermano', 'hijastro', 'harina', 'hada'])),
         ...[
           ['hola', ['la', 'ho']],
@@ -65,22 +73,20 @@ export const hLesson = {
           ['harina', ['na', 'ha', 'ri']],
           ['hada', ['da', 'ha']],
         ].map(([answer, pieces]) => order(`formar-${answer}`, 186, pieces, answer)),
-        ...[
-          ['huevo', '/images/lecciones/cl/huevo.png'],
-          ['hoja', '/images/lecciones/l/hoja.png'],
-        ].map(([target, image]) => select(`imagen-${target}`, 186,
+        ...['hielo', 'higo', 'huevo', 'hospital'].map((target) => select(`imagen-${target}`, 186,
           'Observa la imagen y selecciona la palabra que le corresponde.',
-          words(['hielo', 'huevo', 'hoja']), [target], {
-            prompt: illustratedWord(target, image), hideWord: true,
+          words(['higo', 'hija', 'huevo', 'hospital', 'hule', 'hielo']), [target], {
+            prompt: picture(target), hideWord: true,
           })),
       ],
     },
     {
       id: 'oraciones', title: 'Palabras y oraciones con H', exercises: [
-        select('palabra-hermanos', 187, 'Selecciona la palabra que nombra a dos niños o niñas de la misma familia.',
-          words(['hermanos', 'hormiga', 'habas', 'Homero']), ['hermanos']),
-        select('palabra-habas', 187, 'Selecciona la palabra que nombra una comida.',
-          words(['Homero', 'hormiga', 'habas', 'hermanos']), ['habas']),
+        ...['hermanos', 'hormiga', 'Homero', 'habas'].map((target) => select(`palabra-${word(target).id}`, 187,
+          'Observa el dibujo. Selecciona la palabra que lo nombra.',
+          words(['hormiga', 'Homero', 'hermanos', 'habas']), [word(target).id], {
+            prompt: picture(target), hideWord: true,
+          })),
         order('hugo-habas', 187, ['habas.', 'Mi', 'y', 'Hugo', 'hermana', 'comen'], 'Mi hermana y Hugo comen habas.', true),
         order('hector-hotel', 187, ['hotel.', 'Hilda', 'Héctor', 'trabajan', 'en', 'el', 'y'], 'Hilda y Héctor trabajan en el hotel.', true),
         order('humo-hormigas', 187, ['hormigas.', 'El', 'a', 'humo', 'las', 'espantó'], 'El humo espantó a las hormigas.', true),
@@ -98,3 +104,24 @@ export const hLesson = {
     },
   ],
 }
+
+const part = (title, exercises) => ({ title, exerciseIds: exercises.map((exercise) => exercise.id) })
+const [recognition, syllables, sentences, practice] = hLesson.activities
+recognition.parts = [
+  part('La h es muda', recognition.exercises.slice(0, 1)),
+  part('Palabras que tienen h', recognition.exercises.slice(1, 2)),
+  part('Ha, he, hi, ho y hu', recognition.exercises.slice(2, 3)),
+  part('Encuentra la sílaba con h', recognition.exercises.slice(3)),
+]
+syllables.parts = [
+  part('Escucha y ordena las sílabas', syllables.exercises.slice(0, 7)),
+  part('Relaciona palabras y dibujos', syllables.exercises.slice(7)),
+]
+sentences.parts = [
+  part('Elige el nombre de cada dibujo', sentences.exercises.slice(0, 4)),
+  part('Ordena las oraciones', sentences.exercises.slice(4)),
+]
+practice.parts = [
+  part('Lee palabras con h', practice.exercises.slice(0, 1)),
+  part('La h al inicio o en medio', practice.exercises.slice(1)),
+]

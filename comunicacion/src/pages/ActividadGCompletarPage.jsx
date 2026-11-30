@@ -1,3 +1,4 @@
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { useState } from 'react'
 import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
@@ -9,6 +10,7 @@ import ProgressBar from '../components/progress/ProgressBar'
 import StarsCounter from '../components/progress/StarsCounter'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
+  asAudio,
   gCompletionInstructionAudio,
   gSentenceCompletion,
   gSentenceCompletionInstructionAudio,
@@ -170,6 +172,8 @@ function ActividadGCompletarPage() {
             alt={syllableItem.word}
           />
 
+          <LessonAudioButton audio={asAudio(syllableItem.audio)}>Escuchar palabra</LessonAudioButton>
+
           <p className="completion-word-pattern">{visiblePattern}</p>
 
           <div className="syllables-options">
@@ -300,6 +304,7 @@ function ActividadGCompletarPage() {
                   aria-pressed={selected}
                   onClick={() => {
                     if (sentenceResult === 'correct') return
+                    if (option.audio) playAudio(option.audio)
                     setSelectedAnswer(option.name)
                     setSentenceResult('')
                   }}

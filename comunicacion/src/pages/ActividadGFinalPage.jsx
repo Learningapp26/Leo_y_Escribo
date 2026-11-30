@@ -1,6 +1,9 @@
+import LessonAudioButton from '../components/common/LessonAudioButton'
+import ListeningWords from '../components/lessons/ListeningWords'
+import LessonInstruction from '../components/lessons/LessonInstruction'
 import { RewardBurst } from '../components/space/Reward'
 import ActivityFeedback from '../components/common/ActivityFeedback'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
 
 import Button from '../components/common/Button'
@@ -9,13 +12,15 @@ import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import StarsCounter from '../components/progress/StarsCounter'
 import { getLessonThemeClass } from '../data/lessonColors'
-import { gFinalActivity } from '../data/gData'
+import { asAudio, gFinalActivity, gFinalReviewInstructionAudio, gFinalReviewWords } from '../data/gData'
 import { playAudio } from '../lib/audioPlayer'
 import { registrarLeccionCompletada, registrarProgreso } from '../lib/progreso'
 import '../styles/selection.css'
 import '../styles/completion.css'
 
 function ActividadGFinalPage() {
+  const [phase, setPhase] = useState('palabras')
+  const checked = useRef(false)
   const [sentenceIndex, setSentenceIndex] = useState(0)
   const [availableWords, setAvailableWords] = useState(gFinalActivity.wordBank)
   const [selectedWordIds, setSelectedWordIds] = useState([])
@@ -32,7 +37,7 @@ function ActividadGFinalPage() {
   )
 
   const toggleWord = (item) => {
-    if (sentenceResult === 'correct') return
+    if (sentenceResult) return
 
     setSentenceResult('')
     setSelectedWordIds((current) => {
@@ -49,7 +54,8 @@ function ActividadGFinalPage() {
   }
 
   const checkSentence = () => {
-    if (!isSentenceFull || sentenceResult === 'correct') return
+    if (!isSentenceFull || checked.current) return
+    checked.current = true
 
     const selectedNames = selectedWords.map((item) => item.word)
     const isCorrect = sentenceItem.acceptedAnswers.some(
@@ -73,11 +79,14 @@ function ActividadGFinalPage() {
   }
 
   const retrySentence = () => {
+    checked.current = false
     setSelectedWordIds([])
     setSentenceResult('')
   }
 
   const nextSentence = () => {
+    if (sentenceResult !== 'correct') return
+    checked.current = false
     setAvailableWords((current) =>
       current.filter((item) => !selectedWordIds.includes(item.id)),
     )
@@ -89,7 +98,7 @@ function ActividadGFinalPage() {
       return
     }
 
-    setSentenceIndex((current) => current + 1)
+    setSentenceIndex(sentenceIndex + 1)
   }
 
   useEffect(() => {
@@ -137,13 +146,13 @@ function ActividadGFinalPage() {
 
       <header className="text-center">
         <span className="text-ui-label">Actividad final</span>
-        <h1 id="g-final-title">Completa las oraciones</h1>
+        <h1 id="g-final-title">Palabras y oraciones con G</h1>
       </header>
 
       <ProgressBar
-        value={sentenceIndex + 1}
-        max={gFinalActivity.sentences.length}
-        label={`Oración ${sentenceIndex + 1} de ${gFinalActivity.sentences.length}`}
+        value={phase === 'palabras' ? 1 : 2}
+        max={2}
+        label={`Parte ${phase === 'palabras' ? 1 : 2} de 2`}
       />
 
       <StarsCounter
@@ -152,6 +161,13 @@ function ActividadGFinalPage() {
         label="Estrellas"
       />
 
+      {phase === 'palabras' && <Card className="selection-card">
+        <LessonInstruction audio={gFinalReviewInstructionAudio}>Escucha y lee estas palabras. Después las usarás para completar las oraciones.</LessonInstruction>
+        <ListeningWords items={gFinalReviewWords} letter="G" showInstruction={false} />
+        <Button icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={() => setPhase('oraciones')}>Continuar</Button>
+      </Card>}
+
+      {phase === 'oraciones' && (
       <Card className="completion-card">
         <div className="completion-instructions">
           <p className="text-instruction">
@@ -179,6 +195,8 @@ function ActividadGFinalPage() {
           ))}
         </p>
 
+        <LessonAudioButton audio={asAudio(sentenceItem.audio)}>Escuchar oración</LessonAudioButton>
+
         <div className="completion-bank">
           {availableWords.map((item) => {
             const selected = selectedWordIds.includes(item.id)
@@ -196,7 +214,7 @@ function ActividadGFinalPage() {
                 key={item.id}
                 aria-pressed={selected}
                 disabled={
-                  sentenceResult === 'correct' ||
+                  Boolean(sentenceResult) ||
                   (!selected && isSentenceFull)
                 }
                 onClick={() => toggleWord(item)}
@@ -255,6 +273,7 @@ function ActividadGFinalPage() {
           </Button>
         )}
       </Card>
+      )}
     </main>
   )
 }

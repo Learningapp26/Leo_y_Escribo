@@ -19,7 +19,7 @@ const LESSON_GROUPS = {
 
 export function formatLetterGroup(value, compact = false) {
   const group = value.toLocaleLowerCase('es')
-  if (group === 'rr') return 'rr'
+  if (group === 'rr' || group === 'dr') return group
   if (!/^[a-zñü]{1,2}$/.test(group)) return value
   const capitalized = group[0].toLocaleUpperCase('es') + group.slice(1)
   return group.length === 1

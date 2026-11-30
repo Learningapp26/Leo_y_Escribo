@@ -16,3 +16,20 @@
 .book-activity-part {
   margin-bottom: var(--space-md);
 }
+
+.book-choice-groups > .app-card.word-choice-group--incorrect {
+  border: 3px solid #b54c34;
+  background: #fff0e9;
+  box-shadow: 0 5px 0 #d99d7e;
+}
+
+.word-choice-group__retry {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--peach, #ffb4a2);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+}
