@@ -81,10 +81,10 @@ export const WIN = audio('ganaste', '¡Llegaste a la meta! ¡Ganaste el juego de
 
 // Cada jugador es un marcianito de un color.
 export const PLAYERS = [
-  { id: 1, name: 'Jugador 1', color: '#9BE3C3' },
-  { id: 2, name: 'Jugador 2', color: '#FFC8DD' },
-  { id: 3, name: 'Jugador 3', color: '#A0C4FF' },
-  { id: 4, name: 'Jugador 4', color: '#FFD166' },
+  { id: 1, name: 'Jugador 1', color: '#9BE3C3', audio: audio('jugador-1', 'Jugador 1') },
+  { id: 2, name: 'Jugador 2', color: '#FFC8DD', audio: audio('jugador-2', 'Jugador 2') },
+  { id: 3, name: 'Jugador 3', color: '#A0C4FF', audio: audio('jugador-3', 'Jugador 3') },
+  { id: 4, name: 'Jugador 4', color: '#FFD166', audio: audio('jugador-4', 'Jugador 4') },
 ]
 
 connectLessonRecordings({ id: GATO_RATON_ID, board: BOARD, rules: RULES, spellFeedback: SPELL_FEEDBACK, globo: GLOBO_SLOW, win: WIN }, [

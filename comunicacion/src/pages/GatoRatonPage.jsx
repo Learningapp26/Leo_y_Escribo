@@ -441,6 +441,7 @@ function GatoRatonPage() {
               <div>
                 <span className="gato-panel__label">{phase === 'order' ? '¿Quién empieza?' : 'Es el turno de'}</span>
                 <strong className="gato-panel__name">{player.name}</strong>
+                <LessonAudioButton audio={player.audio}>Escuchar jugador</LessonAudioButton>
               </div>
             </div>}
 
