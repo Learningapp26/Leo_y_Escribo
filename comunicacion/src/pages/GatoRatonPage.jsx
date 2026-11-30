@@ -8,7 +8,7 @@ import Alien from '../components/space/Alien'
 import { RewardBurst } from '../components/space/Reward'
 import { BOARD, GATO_RATON_ID, GLOBO_SLOW, GOAL_INDEX, PLAYERS, RULES, SPELL_FEEDBACK, WIN } from '../data/gatoRatonData'
 import { getLessonThemeClass } from '../data/lessonColors'
-import { playAudio, stopAudio } from '../lib/audioPlayer'
+import { playLessonAudio, stopAudio } from '../lib/audioPlayer'
 import { registrarLeccionCompletada, registrarProgreso } from '../lib/progreso'
 import '../styles/solar.css'
 import '../styles/gato-raton.css'
@@ -129,7 +129,7 @@ function SpellChallenge({ word, onSolved }) {
     if (next.length < word.length) return
     const correct = next.map((item) => letters[item]).join('') === word
     setState(correct ? 'correct' : 'retry')
-    playAudio((correct ? SPELL_FEEDBACK.correct : SPELL_FEEDBACK.retry).src)
+    playLessonAudio(correct ? SPELL_FEEDBACK.correct : SPELL_FEEDBACK.retry)
     registrarProgreso({ actividad: GATO_RATON_ID, correcto: correct,
       detalle: { leccionId: GATO_RATON_ID, ejercicioId: 'deletrear-grasa' } })
     if (correct) onSolved()
@@ -320,7 +320,7 @@ function GatoRatonPage() {
     if (tile.type === 'goal') {
       setPhase('won')
       setBusy(false)
-      playAudio(WIN.src)
+      playLessonAudio(WIN)
       if (!completed.current) {
         completed.current = true
         registrarLeccionCompletada(GATO_RATON_ID)
@@ -328,7 +328,7 @@ function GatoRatonPage() {
       return
     }
     setCard({ kind: 'tile', index: position })
-    if (tile.audio) playAudio(tile.audio.src)
+    if (tile.audio) playLessonAudio(tile.audio)
   }
 
   const nextTurn = (from) => {
@@ -406,7 +406,7 @@ function GatoRatonPage() {
           <h1 id="gato-title" className="space-header__title">¡El gato y el ratón!</h1>
         </div>
         <span className="space-header__end">
-          <Button variant="secondary" icon={CircleHelp} onClick={() => { setShowRules(true); playAudio(RULES.src) }}>¿Cómo jugar?</Button>
+          <Button variant="secondary" icon={CircleHelp} onClick={() => { setShowRules(true); playLessonAudio(RULES) }}>¿Cómo jugar?</Button>
         </span>
       </header>
 

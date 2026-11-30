@@ -1,4 +1,5 @@
 import { createBookContent } from './bookLessonHelpers.js'
+import { connectLessonRecordings } from './recordedLessonHelpers.js'
 
 // ¡El gato y el ratón! — juego final de la Unidad 5 (Planeta Cristal).
 // El tablero sigue el recorrido del libro, de SALIDA a META.
@@ -85,3 +86,47 @@ export const PLAYERS = [
   { id: 3, name: 'Jugador 3', color: '#A0C4FF' },
   { id: 4, name: 'Jugador 4', color: '#FFD166' },
 ]
+
+connectLessonRecordings({ id: GATO_RATON_ID, board: BOARD, rules: RULES, spellFeedback: SPELL_FEEDBACK, globo: GLOBO_SLOW, win: WIN }, [
+  "Casillaanimal.mp3",
+  "Casillacomida.mp3",
+  "Casillaglobo.mp3",
+  "Casillagrasa.mp3",
+  "Casillagsto.mp3",
+  "Casillajuego.mp3",
+  "Casillaoraci9ngato.mp3",
+  "Casillapalabraconh.mp3",
+  "Casillapalabrahormiguero.mp3",
+  "Casillapalabrall.mp3",
+  "Casillapalbraz.mp3",
+  "Casillaraton1.mp3",
+  "Deletreo correcto.mp3",
+  "Ganaste.mp3",
+  "Globo lento.mp3",
+  "Ins001.mp3",
+  "Intenta-otra-vez.mp3",
+  "Palabradr.mp3",
+  "Palabrag.mp3"
+], {
+  "instrucciones.mp3": "Ins001.mp3",
+  "casilla-palabra-g.mp3": "Palabrag.mp3",
+  "casilla-palabra-dr.mp3": "Palabradr.mp3",
+  "casilla-hormiguero.mp3": "Casillapalabrahormiguero.mp3",
+  "casilla-palabra-h.mp3": "Casillapalabraconh.mp3",
+  "casilla-globo.mp3": "Casillaglobo.mp3",
+  "casilla-animal.mp3": "Casillaanimal.mp3",
+  "casilla-comida.mp3": "Casillacomida.mp3",
+  "casilla-palabra-z.mp3": "Casillapalbraz.mp3",
+  "casilla-palabra-ll.mp3": "Casillapalabrall.mp3",
+  "casilla-grasa.mp3": "Casillagrasa.mp3",
+  "casilla-juego.mp3": "Casillajuego.mp3",
+  "casilla-oracion-gato.mp3": "Casillaoraci9ngato.mp3",
+  "globo-lento.mp3": "Globo lento.mp3",
+  "deletreo-correcto.mp3": "Deletreo correcto.mp3",
+  "deletreo-otra-vez.mp3": "Intenta-otra-vez.mp3",
+  "casilla-raton-1.mp3": "Casillaraton1.mp3",
+  "casilla-raton-2.mp3": "Casillaraton1.mp3",
+  "casilla-raton-3.mp3": "Casillaraton1.mp3",
+  "casilla-gato-1.mp3": "Casillagsto.mp3",
+  "casilla-gato-2.mp3": "Casillagsto.mp3"
+})
