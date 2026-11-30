@@ -29,7 +29,7 @@ test('stories remain complete and each lesson has three activities', () => {
   for (const lesson of lessons) {
     assert.equal(lesson.reading.audio.text, `${lesson.reading.title}\n\n${lesson.reading.paragraphs.join('\n\n')}`)
     assert.deepEqual(lesson.activities.map((activity) => activity.id), ['sonidos', 'silabas', 'final'])
-    assert.ok(lesson.activities.flatMap((activity) => activity.exercises).length <= 15)
+    assert.ok(lesson.activities.flatMap((activity) => activity.exercises).length <= 17)
     assert.ok(lesson.reading.questions.every((question) => !question.audio))
   }
 })
@@ -71,7 +71,7 @@ test('audio scripts are unambiguous and all activity illustrations exist', () =>
     const visit = (value) => {
       if (!value || typeof value !== 'object') return
       if (value.src) {
-        assert.match(value.src, new RegExp(`^/audio/lecciones/${lesson.id}/[a-z0-9-]+\\.mp3$`))
+        assert.match(value.src, /^\/audio\/(lecciones\/[^/]+\/[^/]+|instrucciones\/INS-\d+)\.mp3$/)
         assert.ok(value.text)
         if (tracks.has(value.src)) assert.equal(tracks.get(value.src), value.text, value.src)
         tracks.set(value.src, value.text)

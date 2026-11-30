@@ -46,6 +46,8 @@ export const grLesson = {
       present('sonido-gr', 202, 'Observa los granos. Escucha sus sonidos despacio y repítelos. La ge y la erre juntas hacen el sonido gr. Escucha y repite las palabras. Di otras palabras con este sonido.',
         words(['gracias', 'gris', 'grumo', 'lágrima', 'suegra', 'bolígrafo']), {
           prompt: pic('granos'), sound: audio('sonido-gr', 'gr', 'Sonidos'),
+          extraAudios: [{ ...audio('sonidos-granos', 'g-r-a-n-o-s', 'Sonidos'), listenLabel: 'Escucha las letras que forman “granos”' }],
+          listeningInstructionAudio: instruction('palabras-gr', 'Ahora escucha estas palabras con las letras gr.'),
           sounds: [
             { letter: 'g', audioSrc: '/audio/lecciones/g/sonido-g.mp3' },
             { letter: 'r', audioSrc: '/audio/lecciones/r/sonido-r.mp3' },
@@ -53,14 +55,24 @@ export const grLesson = {
         }),
       select('sonido-inicial', 202, 'Repite el nombre de cada dibujo. Selecciona los que empiezan con el mismo sonido que granos.',
         pics(['helicóptero', 'gradas', 'grillo', 'grapadora']), ['gradas', 'grillo', 'grapadora'], { multiple: true, showOptionLabels: true }),
-      present('descubrir-palabras', 202, 'Escucha los sonidos despacio y descubre qué palabra se forma. Repítela. ¿Escuchaste el sonido gr?',
-        [['grado', 'gr-a-d-o'], ['alegre', 'a-l-e-gr-e'], ['grupo', 'gr-u-p-o']]
-          .map(([text, parts]) => ({ ...word(text), audio: audio(`sonidos-${text}`, `${parts}. ${text}.`, 'Sonidos') }))),
+      ...[
+        ['grado', 'gra… do.', ['alegre', 'grado', 'grupo']],
+        ['alegre', 'a… le… gre.', ['grupo', 'grado', 'alegre']],
+        ['grupo', 'gru… po.', ['grupo', 'alegre', 'grado']],
+      ].map(([text, parts, choices]) => select(`descubrir-${text}`, 202,
+        'Escucha las sílabas. Júntalas y selecciona la palabra que se forma.',
+        words(choices), [text], {
+          instruction: instruction('descubrir-palabras', 'Escucha las sílabas. Júntalas y selecciona la palabra que se forma.'),
+          prompt: { id: `silabas-${text}`, label: 'las sílabas', listenLabel: 'las sílabas', audio: audio(`silabas-${text}`, parts, 'Sílabas') },
+          hideWord: true, hideOptionAudio: true, showOptionLabels: true,
+          resultText: text, resultHighlight: 'gr',
+          resultAudio: audio(`descubierta-${text}`, `¡Sí! ${text[0].toUpperCase()}${text.slice(1)}.`, 'Palabras'),
+        })),
       present('trabalenguas', 202, 'Escucha y repite el trabalenguas. Apréndelo y, en grupo, díganlo tan rápido como puedan.',
         [{ id: 'griselda', label: tongueTwister, audio: audio('trabalenguas-griselda', tongueTwister, 'Trabalenguas') }]),
     ] },
     { id: 'silabas', title: 'Sílabas y palabras con Gr', exercises: [
-      present('silabas-gr', 203, 'Observa Gr y gr. La ge y la erre juntas representan el sonido gr. Traza las letras con tu dedo, como indique tu maestra. Escucha y repite las combinaciones con las vocales.',
+      present('silabas-gr', 203, 'Observa Gr y gr. Lee: la ge y la erre juntas representan el sonido gr. Traza las letras con tu dedo, como indique tu maestra. Escucha y repite las combinaciones con las vocales.',
         ['gra', 'gre', 'gri', 'gro', 'gru'].map(syllable), { letter: 'Gr gr' }),
       present('leer-palabras', 203, 'Observa las imágenes. Escucha y lee las palabras. Encuentra gra, gru, gri y gre.', pics(['grupo', 'granada', 'cangrejo', 'grito'])),
       { id: 'encontrar-silabas', page: 203, type: 'match',
@@ -76,7 +88,7 @@ export const grLesson = {
         { ...order(`separar-${text}`, 204, parts, text), prompt: pic(text),
           instruction: instruction('separar-silabas', 'Lee y escucha la palabra. Selecciona sus sílabas en orden para formarla. Puedes quitar la última para corregir.'),
         },
-        { id: `letras-${text}`, page: 204, type: 'order', compactOptions: true, prompt: pic(text),
+        { id: `letras-${text}`, page: 204, type: 'order', compactOptions: true, hideOptionAudio: true, prompt: pic(text),
           instruction: instruction('separar-letras', 'Ahora separa la palabra en letras. Selecciona cada letra en orden. Puedes quitar la última para corregir.'),
           options: [...text].reverse().map((letter, index) => ({ id: `${letter}-${index}`, label: letter, audio: audio(`sonido-${letter}`, letter, 'Sonidos') })),
           answer: text, resultAudio: audio(text, text, 'Palabras'),
