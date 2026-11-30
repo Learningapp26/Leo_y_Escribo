@@ -72,7 +72,10 @@ function BookLessonSoundBoxes({ exercise, lesson, activityId, onNext, onCorrect,
               ))}
             </div>
             {exercise.showLabels && <p className="text-reading">{item.label}</p>}
-            <LessonAudioButton audio={item.audio} aria-label={item.example ? `Escuchar ${item.label}` : 'Escuchar el nombre del dibujo'}>Escuchar</LessonAudioButton>
+            <LessonAudioButton audio={item.audio} className={item.listenLabel ? undefined : 'btn--audio-round sound-intro__audio'}
+              aria-label={item.listenLabel ? `Escuchar ${item.listenLabel}` : item.example ? `Escuchar ${item.label}` : 'Escuchar el nombre del dibujo'}>
+              {item.listenLabel ? `Escuchar ${item.listenLabel}` : null}
+            </LessonAudioButton>
           </li>
         })}
       </ul>

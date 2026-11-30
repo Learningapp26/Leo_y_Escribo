@@ -217,7 +217,7 @@ function ActividadCrFinalPage() {
           </Button>
 
           <Button
-            to="/lecciones"
+            to="/lecciones/unidad/4"
             icon={ArrowRight}
             iconPosition="right"
             size="large"
@@ -296,7 +296,8 @@ function ActividadCrFinalPage() {
           <div className="completion-bank">
             {shuffledOptions.map((syllable, position) => (
               <button
-                className="completion-chip text-syllable"
+                className={`completion-chip text-syllable${pickedSyllables.includes(syllable) ? ' completion-active' : ''}`}
+                aria-pressed={pickedSyllables.includes(syllable)}
                 type="button"
                 key={`${syllable}-${position}`}
                 disabled={
@@ -334,14 +335,16 @@ function ActividadCrFinalPage() {
                 Borrar
               </Button>
 
-              <Button
-                icon={Check}
-                fullWidth
-                disabled={!isJoinFull}
-                onClick={checkJoin}
-              >
-                Comprobar
-              </Button>
+              {!joinResult && (
+                <Button
+                  icon={Check}
+                  fullWidth
+                  disabled={!isJoinFull}
+                  onClick={checkJoin}
+                >
+                  Comprobar
+                </Button>
+              )}
             </div>
           )}
 

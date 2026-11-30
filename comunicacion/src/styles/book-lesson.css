@@ -1,0 +1,18 @@
+.book-listening-examples {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-lg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--planet-soft, #fff) 45%, #fff);
+}
+
+.book-listening-examples > p {
+  margin: 0;
+}
+
+.book-activity-part {
+  margin-bottom: var(--space-md);
+}

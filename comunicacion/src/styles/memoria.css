@@ -21,12 +21,14 @@
   padding: var(--space-xl);
   border: 2px solid var(--lesson-border);
   border-radius: var(--radius-lg);
-  background: var(--lesson-surface);
+  background: color-mix(in srgb, var(--lesson-secondary) 58%, var(--lesson-primary));
   box-shadow: var(--shadow-sm);
+  color: #000;
   text-align: center;
 }
 
-.memory-header h1 { margin-block: var(--space-xs) var(--space-sm); }
+.memory-header h1 { margin-block: var(--space-xs) var(--space-sm); color: #000; }
+.memory-header > .text-ui-label { color: #000; }
 
 .memory-progress {
   padding: var(--space-sm) var(--space-md);

@@ -6,7 +6,7 @@ import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
-import TongueTwisterCard from '../components/lessons/TongueTwisterCard'
+import TongueTwisters from '../components/lessons/TongueTwisters'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
@@ -219,9 +219,7 @@ function ActividadTrSonidosPage() {
             </Button>
           </div>
 
-          <div className="tongue-twister-list">
-            {trTongueTwisters.map((item) => <TongueTwisterCard key={item.id} {...item} />)}
-          </div>
+          <TongueTwisters items={trTongueTwisters} />
 
           <Button
             icon={ArrowRight}

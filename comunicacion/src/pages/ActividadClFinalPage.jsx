@@ -324,11 +324,6 @@ function ActividadClFinalPage() {
                         </AudioPlaceholderButton>
                     </div>
 
-                    <span className="text-ui-label">
-                        Palabra {wordIndex + 1} de{' '}
-                        {clWordBuilding.length}
-                    </span>
-
                     <div
                         className={[
                             'completion-target',
@@ -357,7 +352,8 @@ function ActividadClFinalPage() {
                         {currentWord.syllables.map(
                             (syllable) => (
                                 <button
-                                    className="completion-chip"
+                                    className={`completion-chip${selectedSyllables.includes(syllable) ? ' completion-active' : ''}`}
+                                    aria-pressed={selectedSyllables.includes(syllable)}
                                     type="button"
                                     key={syllable}
                                     disabled={

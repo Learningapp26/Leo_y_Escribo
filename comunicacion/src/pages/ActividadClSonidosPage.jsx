@@ -1,3 +1,4 @@
+import TongueTwisters from '../components/lessons/TongueTwisters'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import SoundIntroduction from '../components/lessons/SoundIntroduction'
 import { useState } from 'react'
@@ -165,7 +166,7 @@ function ActividadClSonidosPage() {
         </span>
 
         <h1 id="cl-sonidos-title">
-          Reconozcamos el sonido CL
+          Reconozcamos el sonido cl
         </h1>
       </header>
 
@@ -191,7 +192,6 @@ function ActividadClSonidosPage() {
             </AudioPlaceholderButton>
           </div>
 
-          <span className="text-syllable">c + l = cl</span>
           <SoundIntroduction
             sounds={clSoundIntro.letters.map((letter) => ({ letter }))}
             word={clSoundIntro.mainWord}
@@ -448,28 +448,9 @@ function ActividadClSonidosPage() {
               Luego intenta decirlo un poco
               más rápido.
             </p>
-
-            <AudioPlaceholderButton>
-              Escuchar trabalenguas
-            </AudioPlaceholderButton>
           </div>
 
-          <img
-            className={
-              'selection-image ' +
-              'selection-image--featured'
-            }
-            src={clTongueTwister.image}
-            alt={clTongueTwister.imageAlt}
-          />
-
-          <div className="text-reading">
-            {clTongueTwister.lines.map(
-              (line) => (
-                <p key={line}>{line}</p>
-              ),
-            )}
-          </div>
+          <TongueTwisters items={[clTongueTwister]} />
 
           <Button
             to="/actividad/cl-silabas"

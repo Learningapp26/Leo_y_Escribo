@@ -45,7 +45,7 @@ function ActividadVCompletarPage() {
   const isLastChoice = choiceIndex === vChoiceExercises.length - 1
 
   const completionPattern =
-    `${completionExercise.before}${selectedCompletion || '___'}${completionExercise.after}`
+    `${completionExercise.before}${selectedCompletion || '__'}${completionExercise.after}`
 
   const checkCompletion = () => {
     if (!selectedCompletion) return

@@ -169,7 +169,7 @@ function ActividadBrSilabasPage() {
       <header className="text-center">
         <span className="text-ui-label">Actividad 2</span>
 
-        <h1 id="br-silabas-title">Sílabas con BR</h1>
+        <h1 id="br-silabas-title">Sílabas con br</h1>
       </header>
 
       <ProgressBar
@@ -182,7 +182,7 @@ function ActividadBrSilabasPage() {
         <Card className="syllables-card">
           <div className="syllables-instructions">
             <p className="text-instruction">
-              Conoce la combinación BR. Toca cada sílaba para escucharla.
+              Conoce la combinación br. Toca cada sílaba para escucharla.
             </p>
 
             <Button
@@ -218,7 +218,7 @@ function ActividadBrSilabasPage() {
         <Card className="syllables-card">
           <div className="syllables-instructions">
             <p className="text-instruction">
-              Toca las sílabas con la combinación BR y escucha cómo suenan.
+              Toca las sílabas con la combinación br y escucha cómo suenan.
             </p>
 
             <Button
@@ -269,7 +269,7 @@ function ActividadBrSilabasPage() {
 
           {searchResult === 'retry' && (
             <ActivityFeedback correct={false} message={<>
-              Revisa otra vez. Algunas sílabas seleccionadas no son con BR.
+              Revisa otra vez. Algunas sílabas seleccionadas no son con br.
             </>} />
           )}
 

@@ -1,3 +1,4 @@
+import TongueTwisters from '../components/lessons/TongueTwisters'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import ListeningWords from '../components/lessons/ListeningWords'
 import SoundIntroduction from '../components/lessons/SoundIntroduction'
@@ -265,17 +266,7 @@ function ActividadRSonidosPage() {
             audio={rTongueTwisters.instructionAudio}
           />
 
-          <div className="selection-options">
-            {rTongueTwisters.items.map((item) => (
-              <div className="selection-button" key={item.id}>
-                <BookLessonImage className="selection-image" src={item.image} alt={item.imageAlt} hideLabel />
-                {item.lines.map((line) => (
-                  <span className="selection-word" key={line}>{line}</span>
-                ))}
-                <LessonAudioButton audio={asAudio(item.audio)}>Escuchar</LessonAudioButton>
-              </div>
-            ))}
-          </div>
+          <TongueTwisters items={rTongueTwisters.items} />
 
           <Button icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={goToNextPhase}>
             Siguiente parte

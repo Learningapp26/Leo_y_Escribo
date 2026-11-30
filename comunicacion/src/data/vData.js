@@ -89,6 +89,7 @@ export const vPositionInstructionAudio =
 // "ave" es el ejemplo ya resuelto del libro (el puntito en el cuadro 2).
 export const vPositionExample = {
   word: 'ave',
+  audio: '/audio/lecciones/v/ave.mp3',
   image: '/images/lecciones/v/ave.png',
   totalSounds: 3,
   targetIndex: 1,

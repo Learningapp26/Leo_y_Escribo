@@ -24,7 +24,7 @@ function LeccionCrPage() {
       className={`page reading-page ${themeClass}`}
       aria-labelledby="cr-lesson-title"
     >
-      <BackButton label="Volver a lecciones" to="/lecciones" />
+      <BackButton label="Volver a lecciones" to="/lecciones/unidad/4" />
 
       <header className="text-center">
         <span className="text-ui-label">Unidad 4</span>
@@ -82,7 +82,7 @@ function LeccionCrPage() {
             className="lesson-activity-menu__card"
             icon={Images}
             title="Reconoce los sonidos"
-            description="Escucha y reconoce los sonidos de la combinación CR"
+            description="Escucha y reconoce los sonidos de la combinación cr"
             footer={
               <Button
                 to="/actividad/cr-sonidos"
@@ -98,8 +98,8 @@ function LeccionCrPage() {
           <Card
             className="lesson-activity-menu__card"
             icon={ListMusic}
-            title="Sílabas con la combinación CR"
-            description="Reconoce y forma sílabas con la combinación CR"
+            title="Sílabas con la combinación cr"
+            description="Reconoce y forma sílabas con la combinación cr"
             footer={
               <Button
                 to="/actividad/cr-silabas"
@@ -117,7 +117,7 @@ function LeccionCrPage() {
             className="lesson-activity-menu__card"
             icon={Sparkles}
             title="Actividad final"
-            description="Practica todo lo aprendido con la combinación CR"
+            description="Practica todo lo aprendido con la combinación cr"
             footer={
               <Button
                 to="/actividad/cr-final"

@@ -1,4 +1,8 @@
-import { ReadOnlySyllables } from '../components/lessons/WordSyllableReading'
+import SyllableCards from '../components/lessons/SyllableCards'
+import useSyllablePractice from '../hooks/useSyllablePractice'
+import ListeningWords from '../components/lessons/ListeningWords'
+import { LetterSound } from '../components/lessons/SoundIntroduction'
+import LessonInstruction from '../components/lessons/LessonInstruction'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { useState } from 'react'
 import {
@@ -15,7 +19,7 @@ import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
   clExampleWords,
-  clSyllables,
+  clSyllablePresentation,
   clWordRecognition,
 } from '../data/clData'
 import { registrarProgreso } from '../lib/progreso'
@@ -34,6 +38,7 @@ const targetWordIds =
     .map((item) => item.id)
 
 function ActividadClSilabasPage() {
+  const syllablePractice = useSyllablePractice(clSyllablePresentation.combinations)
   const [phaseIndex, setPhaseIndex] =
     useState(0)
 
@@ -140,26 +145,25 @@ function ActividadClSilabasPage() {
       />
 
       {phase === 'silabas' && (
-        <Card className="selection-card">
-          <div className="selection-instructions">
-            <p className="text-instruction">
-              Observa cómo se combina cl con
-              cada una de las vocales.
-            </p>
+        <Card className="syllables-card">
+          <LessonInstruction
+            audio={clSyllablePresentation.instructionAudio}
+          >
+            Observa cómo se combina cl con cada una de las vocales. Toca cada sílaba para escucharla.
+          </LessonInstruction>
 
-            <AudioPlaceholderButton>
-              Escuchar las sílabas
-            </AudioPlaceholderButton>
-          </div>
-
-          <ReadOnlySyllables syllables={clSyllables} />
+          <LetterSound letter="cl" audioSrc={clSyllablePresentation.soundAudio}>Cl cl</LetterSound>
+          <SyllableCards items={clSyllablePresentation.combinations} {...syllablePractice} />
 
           <Button
             icon={ArrowRight}
             iconPosition="right"
             size="large"
             fullWidth
-            onClick={goToNextPhase}
+            disabled={!syllablePractice.allTouched}
+            onClick={() => {
+              if (syllablePractice.allTouched) goToNextPhase()
+            }}
           >
             Continuar
           </Button>
@@ -179,26 +183,7 @@ function ActividadClSilabasPage() {
             </AudioPlaceholderButton>
           </div>
 
-          <div className="selection-options">
-            {clExampleWords.map(
-              (item) => (
-                <article
-                  className="selection-button"
-                  key={item.id}
-                >
-                  <img
-                    className="selection-image"
-                    src={item.image}
-                    alt={item.name}
-                  />
-
-                  <span className="selection-word">
-                    {item.name}
-                  </span>
-                </article>
-              ),
-            )}
-          </div>
+          <ListeningWords items={clExampleWords} letter="CL" showInstruction={false} />
 
           <Button
             icon={ArrowRight}

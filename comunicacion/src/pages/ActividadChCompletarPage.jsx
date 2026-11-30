@@ -114,7 +114,7 @@ function ActividadChCompletarPage() {
       <header className="text-center">
         <span className="text-ui-label">Actividad 3</span>
 
-        <h1 id="ch-completar-title">Completemos palabras con CH</h1>
+        <h1 id="ch-completar-title">Completemos palabras con Ch</h1>
       </header>
 
       <ProgressBar
@@ -242,7 +242,7 @@ function ActividadChCompletarPage() {
             <p className="completion-words-sentence">
               <span className="syllable-reading__part">{joinExercise.firstSyllable}</span>
 
-              <span aria-hidden="true"> + </span>
+              <span aria-hidden="true">  </span>
 
               <span className={['completion-word-slot', selectedJoin ? 'filled' : ''].filter(Boolean).join(' ')}>
                 {selectedJoin || '___'}

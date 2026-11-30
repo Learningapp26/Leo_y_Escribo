@@ -132,21 +132,33 @@ export const clSyllables = [
   'clu',
 ]
 
+export const clSyllablePresentation = {
+  instructionAudio: '/audio/lecciones/cl/instruccion-silabas-cl.mp3',
+  soundAudio: '/audio/lecciones/cl/sonido-cl.mp3',
+  combinations: clSyllables.map((syllable) => ({
+    syllable,
+    audio: `/audio/lecciones/cl/silaba-${syllable}.mp3`,
+  })),
+}
+
 export const clExampleWords = [
   {
     id: 'clase',
+    audio: '/audio/lecciones/cl/clase.mp3',
     name: 'clase',
     image: `${CL_IMAGE_FOLDER}/clase.png`,
     syllable: 'cla',
   },
   {
     id: 'clinica',
+    audio: '/audio/lecciones/cl/clinica.mp3',
     name: 'clínica',
     image: `${CL_IMAGE_FOLDER}/clinica.png`,
     syllable: 'cli',
   },
   {
     id: 'bicicleta',
+    audio: '/audio/lecciones/cl/bicicleta.mp3',
     name: 'bicicleta',
     image:
       `${CL_IMAGE_FOLDER}/bicicleta.png`,
@@ -154,6 +166,7 @@ export const clExampleWords = [
   },
   {
     id: 'cloro',
+    audio: '/audio/lecciones/cl/cloro.mp3',
     name: 'cloro',
     image: `${CL_IMAGE_FOLDER}/cloro.png`,
     syllable: 'clo',

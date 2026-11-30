@@ -529,6 +529,7 @@ export const gSentenceCompletion = [
 //completa las oraciones con las palabras del recuadro.
 // Van a aparecer oraciones y se debe elegir la palabra correcta del recuadro para completar la oración.
 export const gFinalActivity = {
+  congratulationsAudio: '/audio/lecciones/g/felicitacion-final.mp3',
   instructionAudio: '/audio/lecciones/g/instruccion-actividad-final-g.mp3',
   wordBank: [
     { id: 'gato-1', word: 'gato' },

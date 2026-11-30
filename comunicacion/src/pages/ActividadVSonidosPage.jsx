@@ -249,27 +249,35 @@ function ActividadVSonidosPage() {
             </Button>
           </div>
 
-          <p className="text-instruction">
-            Mira el ejemplo: <strong>{vPositionExample.word}</strong>
-          </p>
+          {positionIndex === 0 && (
+            <>
+              <p className="text-instruction">
+                Mira el ejemplo: <strong>{vPositionExample.word}</strong>
+              </p>
 
-          <img
-            className="selection-image"
-            src={vPositionExample.image}
-            alt={vPositionExample.word}
-          />
-
-          <div className="v-sound-boxes" aria-hidden="true">
-            {Array.from({ length: vPositionExample.totalSounds }).map((_, index) => (
-              <span
-                key={index}
-                className={[
-                  'v-sound-box',
-                  index === vPositionExample.targetIndex ? 'v-sound-box--example' : '',
-                ].filter(Boolean).join(' ')}
+              <img
+                className="selection-image"
+                src={vPositionExample.image}
+                alt={vPositionExample.word}
               />
-            ))}
-          </div>
+
+              <Button variant="audio" icon={Volume2} onClick={() => playAudio(vPositionExample.audio)}>
+                Escuchar ejemplo
+              </Button>
+
+              <div className="v-sound-boxes" aria-hidden="true">
+                {Array.from({ length: vPositionExample.totalSounds }).map((_, index) => (
+                  <span
+                    key={index}
+                    className={[
+                      'v-sound-box',
+                      index === vPositionExample.targetIndex ? 'v-sound-box--example' : '',
+                    ].filter(Boolean).join(' ')}
+                  />
+                ))}
+              </div>
+            </>
+          )}
 
           {positionWord.color ? (
             <span

@@ -19,7 +19,7 @@ function LeccionVPage() {
       className={`page reading-page ${themeClass}`}
       aria-labelledby="v-lesson-title"
     >
-      <BackButton label="Volver a lecciones" to="/lecciones" />
+      <BackButton label="Volver a lecciones" to="/lecciones/unidad/4" />
 
       <header className="text-center">
         <span className="text-ui-label">Unidad 4</span>

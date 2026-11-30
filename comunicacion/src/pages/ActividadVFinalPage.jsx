@@ -1,3 +1,4 @@
+import ListeningWords from '../components/lessons/ListeningWords'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { formatLetterGroup } from '../data/lessonLabels'
 import { useEffect, useState } from 'react'
@@ -93,7 +94,7 @@ function ActividadVFinalPage() {
             Escuchar felicitación
           </Button>
 
-          <Button to="/lecciones" icon={ArrowRight} iconPosition="right" size="large" fullWidth>
+          <Button to="/lecciones/unidad/4" icon={ArrowRight} iconPosition="right" size="large" fullWidth>
             Volver a las lecciones
           </Button>
         </Card>
@@ -133,21 +134,7 @@ function ActividadVFinalPage() {
             </Button>
           </div>
 
-          <div className="selection-options">
-            {vFinalWords.map((item) => (
-              <Card
-                key={item.word}
-                imageSrc={item.image}
-                imageAlt={item.word}
-                title={item.word}
-                footer={
-                  <Button variant="audio" icon={Volume2} fullWidth onClick={() => playAudio(item.audio)}>
-                    Escuchar
-                  </Button>
-                }
-              />
-            ))}
-          </div>
+          <ListeningWords items={vFinalWords} letter="V" showInstruction={false} />
 
           <Button icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={() => setPhaseIndex(1)}>
             Continuar con las oraciones

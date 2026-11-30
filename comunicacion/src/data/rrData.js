@@ -18,7 +18,7 @@ const paragraphs = [
 ]
 
 export const rrLesson = {
-  id: 'rr', letter: 'RR', unitId: 4, pages: '153–158',
+  id: 'rr', letter: 'rr', unitId: 4, pages: '153–158',
   reading: {
     title: 'El regalo más querido',
     paragraphs,
@@ -41,10 +41,10 @@ export const rrLesson = {
   },
   activities: [
     {
-      id: 'sonidos', title: 'Reconozcamos el sonido de RR', exercises: [
+      id: 'sonidos', title: 'Reconozcamos el sonido de rr', exercises: [
         present('sonido-rr', 154, 'Di despacio carro. El sonido que escuchas en la segunda sílaba es /rr/ fuerte. Escucha y repite las palabras.',
           [
-            illustratedWord('carro', '/images/lecciones/c/carro.png'),
+            word('carro'),
             word('zorrillo'), word('carretera'), word('terreno'),
           ], {
             prompt: illustratedWord('carro', '/images/lecciones/c/carro.png'),
@@ -57,16 +57,17 @@ export const rrLesson = {
             illustratedWord('perro', '/images/lecciones/q/perro.png'),
             illustratedWord('pera', '/images/lecciones/m/pera.png'),
             illustratedWord('carreta', '/images/lecciones/bl/carreta.png'),
-          ], ['carro', 'perro', 'carreta'], { multiple: true }),
-        select('rr-o-r-suave', 154, 'Escucha cada palabra. Selecciona las que tienen el sonido /rr/ fuerte en la segunda sílaba.',
+          ], ['burro', 'carro', 'perro', 'carreta'], { multiple: true, showOptionLabels: true }),
+        select('rr-o-r-suave', 154, 'Escucha cada palabra. Selecciona las palabras que se escriben con doble rr.',
           [word('burro'), word('aro'), word('grifo'), word('faro'), word('borrador'), word('gorra'), word('pera'), word('cometa'), word('araña'), word('garra')],
-          ['burro', 'grifo', 'borrador', 'gorra', 'garra'], { multiple: true }),
+          ['burro', 'borrador', 'gorra', 'garra'], { multiple: true }),
       ],
     },
     {
-      id: 'silabas', title: 'La doble RR y sus sílabas', exercises: [
-        present('presentar-rr', 155, 'Fíjate en los trazos que representan el sonido fuerte /rr/. Es la rr. La r suena igual que la rr cuando está al inicio de una palabra; la rr siempre va entre dos vocales. Escucha y repite las combinaciones de rr con las vocales.',
-          rrSyllables, { letter: 'rr' }),
+      id: 'silabas', title: 'La doble rr y sus sílabas', exercises: [
+        present('presentar-rr', 155, 'La doble rr se escribe entre vocales. Toca cada sílaba para escucharla.',
+          rrSyllables, { letter: 'rr', letterForms: 'rr', letterAudio: audio('sonido-rr', '/rr/ fuerte (sin decir «erre»)', 'Sonidos'),
+            teacherPrompt: 'La r suena igual que la rr cuando está al inicio de una palabra; la rr siempre va entre dos vocales.' }),
         present('palabras-rr', 155, 'Observa, escucha y lee las palabras. Busca la sílaba con rr en cada una.',
           [
             illustratedWord('tierra', '/images/lecciones/rr/tierra.svg'),
@@ -79,31 +80,28 @@ export const rrLesson = {
           ['furrito', 'rri'], ['sorre', 'rre'], ['lerro', 'rro'], ['darra', 'rra'], ['burru', 'rru'],
         ].map(([text, answer]) => select(`silaba-${text}`, 155,
           'Lee la palabra. Selecciona la sílaba con rr que aparece en ella.', rrSyllables, [syllable(answer).id], { prompt: word(text) })),
-        present('trazo-rr', 156, 'Practica el trazo de la rr. Repasa con tu lápiz la muestra y sigue la plana. Repite el trazo de la rr combinada con cada vocal.',
-          rrSyllables),
       ],
     },
     {
-      id: 'completar', title: 'Completemos palabras con RR', exercises: [
+      id: 'completar', title: 'Completemos palabras con rr', exercises: [
         ...[
-          ['carreta', 'ca__ta', 'rre', '/images/lecciones/bl/carreta.png'],
-          ['perrita', 'pe__ta', 'rri', '/images/lecciones/q/perro.png'],
-          ['carrera', 'ca__ra', 'rre'],
-          ['burro', 'bu__', 'rro', '/images/lecciones/b/burro.png'],
-          ['carro', 'ca__', 'rro', '/images/lecciones/c/carro.png'],
-          ['jarra', 'ja__', 'rra', '/images/lecciones/j/jarra.png'],
+          ['carreta', 'ca___ta', 'rre', '/images/lecciones/bl/carreta.png'],
+          ['perrita', 'pe___ta', 'rri', '/images/lecciones/q/perro.png'],
+          ['burro', 'bu___', 'rro', '/images/lecciones/b/burro.png'],
+          ['carro', 'ca___', 'rro', '/images/lecciones/c/carro.png'],
+          ['jarra', 'ja___', 'rra', '/images/lecciones/j/jarra.png'],
         ].map(([text, pattern, answer, image]) => select(`completar-${text}`, 157,
           'Nombra el dibujo lentamente. Identifica la sílaba con rr y selecciona la que falta para completar la palabra.',
           rrSyllables, [syllable(answer).id], {
-            prompt: image ? illustratedWord(text, image) : word(text), hideWord: true, pattern,
+            prompt: { ...(image ? illustratedWord(text, image) : word(text)), listenLabel: 'palabra' }, hideWord: true, pattern,
           })),
-        select('sopa-de-letras', 157, 'Observa las palabras. Selecciona todos los nombres que contienen rr, como en la sopa de letras.',
+        select('sopa-de-letras', 157, 'Escucha y selecciona las seis palabras con rr para practicar su lectura.',
           [word('forro'), word('barra'), word('perro'), word('barril'), word('correr'), word('turrón')],
           ['forro', 'barra', 'perro', 'barril', 'correr', 'turron'], { multiple: true }),
       ],
     },
     {
-      id: 'final', title: 'Palabras y oraciones con RR', exercises: [
+      id: 'final', title: 'Palabras y oraciones con rr', exercises: [
         ...[
           ['carro', '/images/lecciones/c/carro.png'],
           ['chorro', '/images/lecciones/ch/chorro.png'],
@@ -112,14 +110,29 @@ export const rrLesson = {
         ].map(([text, image]) => select(`nombre-${text}`, 158,
           'Observa el dibujo y selecciona la palabra que le corresponde.',
           [word('carro'), word('chorro'), word('barrer'), word('carreta')], [word(text).id], {
-            prompt: illustratedWord(text, image), hideWord: true,
+            prompt: { ...illustratedWord(text, image), listenLabel: 'palabra' }, hideWord: true,
           })),
         order('rene-torre', 158, ['la', 'René', 'torre.', 'sube', 'a'], 'René sube a la torre.', true),
-        {
-          id: 'oracion-paisaje', page: 158, type: 'oral', prompt: word('Él toma una foto y mira el paisaje.'),
-          instruction: instruction('oracion-paisaje', 'Lee la oración. Escribe o di una oración relacionada con lo que se está contando.'),
+        { ...order('oracion-paisaje', 158, ['el', 'Él', 'foto', 'mira', 'paisaje.', 'una', 'y', 'toma'], 'Él toma una foto y mira el paisaje.', true),
+          resultAudio: audio('oracion-paisaje', 'Él toma una foto y mira el paisaje.', 'Oraciones'),
         },
       ],
     },
   ],
 }
+
+const part = (title, exercises) => ({ title, exerciseIds: exercises.map((exercise) => exercise.id) })
+const [, syllables, completion, final] = rrLesson.activities
+syllables.parts = [
+  part('Escucha las sílabas con rr', syllables.exercises.slice(0, 1)),
+  part('Palabras con rr', syllables.exercises.slice(1, 2)),
+  part('Encuentra la sílaba', syllables.exercises.slice(2)),
+]
+completion.parts = [
+  part('Completa las palabras', completion.exercises.slice(0, 6)),
+  part('Lee y selecciona palabras con rr', completion.exercises.slice(6)),
+]
+final.parts = [
+  part('Relaciona palabras y dibujos', final.exercises.slice(0, 4)),
+  part('Ordena las oraciones', final.exercises.slice(4)),
+]

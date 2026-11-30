@@ -1,3 +1,4 @@
+import TongueTwisters from '../components/lessons/TongueTwisters'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import SoundIntroduction from '../components/lessons/SoundIntroduction'
 import { useState } from 'react'
@@ -383,31 +384,7 @@ function ActividadBrSonidosPage() {
             </Button>
           </div>
 
-          <div className="selection-options">
-            {brTrabalenguas.map((item) => (
-              <div className="selection-button" key={item.id}>
-                <img
-                  className="selection-image"
-                  src={item.image}
-                  alt={item.text.join(' ')}
-                />
-
-                {item.text.map((line) => (
-                  <span className="selection-word" key={line}>
-                    {line}
-                  </span>
-                ))}
-
-                <Button
-                  variant="audio"
-                  icon={Volume2}
-                  onClick={() => playAudio(item.audio)}
-                >
-                  Escuchar
-                </Button>
-              </div>
-            ))}
-          </div>
+          <TongueTwisters items={brTrabalenguas} />
 
           <Button
             to="/actividad/br-silabas"

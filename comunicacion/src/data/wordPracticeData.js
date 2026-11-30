@@ -253,11 +253,11 @@ const unit3WordLists = [
     find: {
       prompt: 'Marca las palabras que empiezan con B.',
       options: [
-        ['beso', true], ['barco', true], ['burbuja', true],
-        ['noble', false], ['tren', false], ['jalea', false],
+        ['beso', true], ['barco', true], ['jalea', false], ['burbuja', true],
+        ['noble', false], ['tren', false], 
       ],
     },
-    shortest: { answer: 'bajo', options: ['bajo', 'bonito', 'búsqueda'] },
+    shortest: { answer: 'bajo', options: ['búsqueda', 'bonito', 'bajo'] },
     syllables: { word: 'burbuja', parts: ['bur', 'bu', 'ja'], options: [2, 3, 4] },
   },
   {
@@ -289,11 +289,11 @@ const unit3WordLists = [
     find: {
       prompt: 'Marca las palabras que empiezan con br.',
       options: [
-        ['brisa', true], ['brócoli', true], ['broma', true],
-        ['abril', false], ['sombra', false], ['alumbrar', false],
+        ['brisa', true], ['brócoli', true], ['abril', false],
+        ['broma', true], ['sombra', false], ['alumbrar', false],
       ],
     },
-    shortest: { answer: 'brisa', options: ['brisa', 'brócoli', 'alumbrar'] },
+    shortest: { answer: 'brisa', options: ['brócoli', 'brisa', 'alumbrar'] },
     syllables: { word: 'brócoli', parts: ['bró', 'co', 'li'], options: [2, 3, 4] },
   },
   {
@@ -308,12 +308,11 @@ const unit3WordLists = [
     find: {
       prompt: 'Marca las palabras que empiezan con J.',
       options: [
-        ['jamás', true], ['juntar', true], ['jinete', true],
-        ['mojar', false], ['encajar', false], ['tejado', false],
+        ['jamás', true], ['mojar', false], ['encajar', false], ['jinete', true], ['tejado', false], ['juntar', true],
       ],
     },
     shortest: { answer: 'justo', options: ['justo', 'tarjeta', 'sujetar'] },
-    syllables: { word: 'tarjeta', parts: ['tar', 'je', 'ta'], options: [2, 3, 4] },
+    syllables: { word: 'caja', parts: ['ca', 'ja'], options: [2, 3, 4] },
   },
   {
     lessonId: 'ch',
@@ -327,8 +326,8 @@ const unit3WordLists = [
     find: {
       prompt: 'Marca las palabras que empiezan con Ch.',
       options: [
-        ['chico', true], ['chapa', true], ['chivo', true],
-        ['mucho', false], ['rancho', false], ['pecho', false],
+        ['chico', true], ['rancho', false],  ['chivo', true],
+        ['chapa', true],['mucho', false],  ['pecho', false],
       ],
     },
     shortest: { answer: 'chico', options: ['chico', 'chancla', 'choque'] },
@@ -346,11 +345,11 @@ const unit3WordLists = [
     find: {
       prompt: 'Marca las palabras que empiezan con tr.',
       options: [
-        ['trapo', true], ['tren', true], ['trompeta', true],
-        ['sastre', false], ['maestra', false], ['bruja', false],
+         ['sastre', false], ['maestra', false], ['trapo', true],
+         ['tren', true], ['trompeta', true], ['bruja', false],
       ],
     },
-    shortest: { answer: 'tren', options: ['tren', 'trapo', 'trompeta'] },
+    shortest: { answer: 'tren', options: ['trompeta', 'trapo', 'tren'] },
     syllables: { word: 'trompeta', parts: ['trom', 'pe', 'ta'], options: [2, 3, 4] },
   },
   {

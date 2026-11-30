@@ -28,11 +28,11 @@ function BookLessonReading({ lesson }) {
       {reading.paragraphs?.length > 0 && <StoryCard lessonId={lesson.id} title={reading.title} paragraphs={reading.paragraphs}
         image={reading.image} imageAlt={reading.imageAlt} audio={reading.audio.available === false ? undefined : reading.audio.src} />}
       {reading.source && <p className="text-ui-label">{reading.source}</p>}
-      {reading.questions?.length > 0 && <section className="comprehension-section text-center" aria-labelledby="questions-title">
+      {reading.questions?.length > 0 && <section className="comprehension-section" aria-labelledby="questions-title">
         <h2 id="questions-title">Conversemos sobre el cuento</h2>
-        <p className="text-instruction">{reading.discussionInstruction?.text ?? 'Tu maestra leerá las preguntas. Conversen sobre el cuento.'}</p>
+        <p className="text-instruction">{reading.discussionInstruction?.text ?? 'Estas preguntas se trabajan de forma oral, guiadas por la maestra. No es necesario responderlas por escrito.'}</p>
         {reading.discussionInstruction && <LessonAudioButton audio={reading.discussionInstruction}>Escuchar instrucción</LessonAudioButton>}
-        <div className="comprehension-grid comprehension-grid--discussion">
+        <div className="comprehension-grid">
           {reading.questions.map((question, index) => (
             <Card className="comprehension-grid__item" key={question.text}>
               <span className="comprehension-list__number" aria-hidden="true">{index + 1}</span>

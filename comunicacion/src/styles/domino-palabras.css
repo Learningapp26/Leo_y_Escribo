@@ -17,12 +17,14 @@
   padding: var(--space-xl);
   border: 2px solid var(--lesson-border);
   border-radius: var(--radius-lg);
-  background: var(--lesson-surface);
+  background: color-mix(in srgb, var(--lesson-secondary) 58%, var(--lesson-primary));
   box-shadow: var(--shadow-sm);
+  color: #000;
   text-align: center;
 }
 
-.domino-header h1 { margin-block: var(--space-xs) var(--space-sm); }
+.domino-header h1 { margin-block: var(--space-xs) var(--space-sm); color: #000; }
+.domino-header > .text-ui-label { color: #000; }
 .domino-progress { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); background: color-mix(in srgb, var(--lesson-surface) 88%, var(--lesson-secondary)); }
 .domino-progress .progress-bar__fill { background: var(--lesson-primary); }
 .domino-chain-card, .domino-bank-card, .domino-finish-card { border: 2px solid var(--lesson-border); }
@@ -30,6 +32,7 @@
 
 .domino-chain-card__heading,
 .domino-bank-card__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.domino-chain-card__heading { justify-content: flex-start; text-align: left; }
 .domino-chain-card__heading > svg { width: 2.5rem; height: 2.5rem; color: var(--lesson-primary); }
 .domino-chain-card__heading h2, .domino-bank-card__heading h2 { margin-top: var(--space-xs); }
 
@@ -59,10 +62,16 @@
 .domino-tile--available:hover, .domino-tile--available:focus-visible { border-color: var(--lesson-text); transform: translateY(-0.25rem); box-shadow: 0 0.5rem 0 color-mix(in srgb, var(--lesson-primary) 28%, transparent); }
 .domino-tile--incorrect { border-color: var(--color-retry); animation: domino-tile-shake 360ms ease-in-out; }
 
-.domino-feedback { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); min-height: 3.6rem; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); color: var(--lesson-text); background: color-mix(in srgb, var(--lesson-secondary) 26%, var(--lesson-surface)); font-family: var(--font-ui); font-weight: var(--font-weight-bold); text-align: center; }
-.domino-feedback--correct { color: var(--ink); background: var(--color-success); }
-.domino-feedback--retry { background: var(--color-retry); }
-.domino-feedback svg { width: 1.4rem; height: 1.4rem; flex-shrink: 0; }
+.domino-bank-card .activity-feedback {
+  max-width: none;
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.domino-bank-card .activity-feedback__message { display: flex; align-items: center; justify-items: start; gap: var(--space-sm); }
+.domino-bank-card .activity-feedback__character { display: none; }
+.domino-bank-card .activity-feedback__text { font-size: var(--font-size-lg); text-align: left; }
 
 .domino-finish-card { align-items: center; max-width: 44rem; margin-block: auto; text-align: center; }
 .domino-finish-card > svg { width: 5rem; height: 5rem; color: var(--color-reward); }

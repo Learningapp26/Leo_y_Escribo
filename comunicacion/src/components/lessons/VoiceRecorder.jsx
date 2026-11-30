@@ -7,7 +7,7 @@ const MAX_SECONDS = 30
 
 // Graba la voz del niño para que se escuche a sí mismo. La grabación solo
 // vive en la memoria del navegador: nunca se sube ni se guarda.
-function VoiceRecorder({ onRecorded }) {
+function VoiceRecorder({ onRecorded, startLabel = 'Grabar mis palabras' }) {
   const [state, setState] = useState('idle') // idle | recording | ready | denied
   const [seconds, setSeconds] = useState(0)
   const [url, setUrl] = useState(null)
@@ -72,7 +72,7 @@ function VoiceRecorder({ onRecorded }) {
         <audio ref={player} src={url} />
         <Button size="large" icon={Play} onClick={() => { stopAudio(); player.current.currentTime = 0; player.current.play() }}>Escuchar mi grabación</Button>
         <Button variant="secondary" icon={RotateCcw} onClick={start}>Grabar otra vez</Button>
-      </> : <Button size="large" icon={Mic} onClick={start}>Grabar mis palabras</Button>}
+      </> : <Button size="large" icon={Mic} onClick={start}>{startLabel}</Button>}
     </div>
   )
 }

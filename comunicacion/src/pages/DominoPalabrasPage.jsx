@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
-import { ArrowRight, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react'
+import { ArrowRight, RotateCcw, Sparkles } from 'lucide-react'
 
+import ActivityFeedback from '../components/common/ActivityFeedback'
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonInstruction from '../components/lessons/LessonInstruction'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
@@ -57,10 +59,7 @@ function DominoTile({ tile, interactive = false, isIncorrect = false, onSelect }
 
 function DominoPalabrasPage() {
   const [gameState, setGameState] = useState(createGameState)
-  const [feedback, setFeedback] = useState({
-    tone: 'neutral',
-    message: 'Elige la ficha cuya imagen corresponde a la última palabra de la cadena.',
-  })
+  const [feedback, setFeedback] = useState('neutral')
   const [incorrectTileId, setIncorrectTileId] = useState(null)
   const [isComplete, setIsComplete] = useState(false)
   const completedRef = useRef(false)
@@ -86,10 +85,7 @@ function DominoPalabrasPage() {
     })
 
     if (!isCorrect) {
-      setFeedback({
-        tone: 'retry',
-        message: `Busca la imagen de ${expectedWord} y vuelve a intentarlo.`,
-      })
+      setFeedback('retry')
       return
     }
 
@@ -101,10 +97,7 @@ function DominoPalabrasPage() {
 
     if (completed) {
       setIsComplete(true)
-      setFeedback({
-        tone: 'correct',
-        message: '¡Muy bien! Completaste toda la cadena de dominó.',
-      })
+      setFeedback('correct')
 
       if (!completedRef.current) {
         completedRef.current = true
@@ -113,10 +106,7 @@ function DominoPalabrasPage() {
       return
     }
 
-    setFeedback({
-      tone: 'correct',
-      message: `¡Muy bien! Ahora une la palabra ${tile.word} con su imagen.`,
-    })
+    setFeedback('correct')
   }
 
   const restartGame = () => {
@@ -124,10 +114,7 @@ function DominoPalabrasPage() {
     setGameState(createGameState())
     setIncorrectTileId(null)
     setIsComplete(false)
-    setFeedback({
-      tone: 'neutral',
-      message: 'Elige la ficha cuya imagen corresponde a la última palabra de la cadena.',
-    })
+    setFeedback('neutral')
   }
 
   if (isComplete) {
@@ -157,7 +144,9 @@ function DominoPalabrasPage() {
       <header className="domino-header">
         <span className="text-ui-label">Unidad 3 · Juego de palabras</span>
         <h1 id="domino-title">Dominó de palabras</h1>
-        <p className="text-instruction">Une cada palabra con la imagen que le corresponde.</p>
+        <LessonInstruction audio={{ src: '/audio/instrucciones/INS-066.mp3', available: true }}>
+          Une cada palabra con la imagen que le corresponde.
+        </LessonInstruction>
       </header>
 
       <section className="domino-progress" aria-label="Progreso del dominó">
@@ -200,10 +189,7 @@ function DominoPalabrasPage() {
           ))}
         </div>
 
-        <p className={`domino-feedback domino-feedback--${feedback.tone}`} role="status" aria-live="polite">
-          {feedback.tone === 'correct' && <CheckCircle2 aria-hidden="true" />}
-          {feedback.message}
-        </p>
+        {feedback !== 'neutral' && <ActivityFeedback correct={feedback === 'correct'} />}
       </Card>
     </main>
   )

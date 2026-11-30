@@ -1,22 +1,50 @@
+/* Same illustrated cards as PL; these passages are read, not selected. */
 .tongue-twister-list {
   display: grid;
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 24px;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.tongue-twister-list--single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .tongue-twister-card {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 24px;
-  padding: 24px;
-  color: var(--ink);
+  justify-content: center;
+  min-width: 0;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-btn);
+  background: var(--lesson-primary);
+  color: var(--planet-on, var(--ink));
   text-align: center;
 }
 
+.tongue-twister-card:nth-child(2n) {
+  background: var(--lesson-secondary);
+  color: var(--lesson-text, var(--ink));
+}
+
+.tongue-twister-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  gap: var(--space-lg);
+}
+
 .tongue-twister-card__image {
+  order: -1;
   width: 100%;
   max-width: 200px;
-  height: 150px;
+  height: 180px;
   object-fit: contain;
 }
 
@@ -27,8 +55,50 @@
 .tongue-twister-card__line {
   margin: 0;
   font-family: var(--font-content);
-  font-size: clamp(26px, 4vw, 36px);
-  font-weight: 700;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: var(--font-weight-bold);
   line-height: 1.55;
   overflow-wrap: anywhere;
+}
+
+.tongue-twister-card--horizontal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(140px, 1fr);
+  text-align: left;
+}
+
+.tongue-twister-card--horizontal .tongue-twister-card__body {
+  grid-column: 1;
+  grid-row: 1;
+  align-items: flex-start;
+}
+
+.tongue-twister-card--horizontal .tongue-twister-card__image {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  max-width: 300px;
+  height: auto;
+  max-height: 300px;
+}
+
+.tongue-twister-card--text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 700px) {
+  .tongue-twister-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tongue-twister-card--horizontal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tongue-twister-card--horizontal .tongue-twister-card__image {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 220px;
+    max-height: 220px;
+  }
 }

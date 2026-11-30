@@ -24,7 +24,7 @@ import { registrarProgreso } from '../lib/progreso'
 import '../styles/selection.css'
 import '../styles/syllables.css'
 
-const PHASES = ['letra', 'palabra', 'reconocer', 'palabras']
+const PHASES = ['letra', 'reconocer', 'palabras']
 const WORD_SYLLABLE_OPTIONS = ['va', 've', 'vi', 'vo', 'vu']
 
 function ActividadVSilabasPage() {
@@ -141,40 +141,6 @@ function ActividadVSilabasPage() {
               if (!syllablePractice.allTouched) return
               (goToNextPhase)()
             }}>
-            Continuar
-          </Button>
-        </Card>
-      )}
-
-      {phase === 'palabra' && (
-        <Card className="syllables-card">
-          <div className="selection-instructions">
-            <p className="text-instruction">
-              Ahora escucha esta palabra con v.
-            </p>
-
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(vLetterPresentation.word.instructionAudio)}
-            >
-              Escuchar instrucción
-            </Button>
-          </div>
-
-          <img
-            className="selection-image selection-image--featured"
-            src={vLetterPresentation.word.image}
-            alt={vLetterPresentation.word.name}
-          />
-
-          <span className="text-word">{vLetterPresentation.word.name}</span>
-
-          <Button variant="audio" size="large" icon={Volume2} onClick={() => playAudio(vLetterPresentation.word.audio)}>
-            Escuchar palabra
-          </Button>
-
-          <Button icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={goToNextPhase}>
             Continuar
           </Button>
         </Card>

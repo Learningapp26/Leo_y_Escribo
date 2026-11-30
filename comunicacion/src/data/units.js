@@ -192,17 +192,18 @@ export const units = [
         available: true,
       },
       {
-        id: 'domino-palabras',
-        title: 'Dominó de palabras',
-        route: '/unidad-3/domino-palabras',
-        available: true,
-      },
-      {
         id: 'repaso-unidad-3',
         title: 'Palabras para leer y practicar',
         route: '/unidad-3/palabras-practica',
         available: true,
       },
+      {
+        id: 'domino-palabras',
+        title: 'Dominó de palabras',
+        route: '/unidad-3/domino-palabras',
+        available: true,
+      },
+
     ],
   },
   {

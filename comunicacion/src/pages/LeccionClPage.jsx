@@ -108,10 +108,10 @@ function LeccionClPage() {
           <Card
             className="lesson-activity-menu__card"
             icon={Images}
-            title="Reconoce el sonido CL"
+            title="Reconoce el sonido cl"
             description={
               'Identifica palabras e imágenes ' +
-              'que contienen el sonido CL.'
+              'que contienen el sonido cl.'
             }
             footer={
               <Button
@@ -128,7 +128,7 @@ function LeccionClPage() {
           <Card
             className="lesson-activity-menu__card"
             icon={ListMusic}
-            title="Sílabas con CL"
+            title="Sílabas con cl"
             description={
               'Practica las sílabas cla, cle, ' +
               'cli, clo y clu.'

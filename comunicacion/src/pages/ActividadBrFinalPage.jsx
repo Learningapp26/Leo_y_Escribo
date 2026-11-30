@@ -268,20 +268,25 @@ function ActividadBrFinalPage() {
           </p>
 
           <div className="completion-bank">
-            {brSyllableJoinBank.map((item) => (
-              <button
-                className="completion-chip text-syllable"
-                type="button"
-                key={item.syllable}
-                disabled={
-                  placedSyllables.length >= joinItem.answers.length ||
-                  joinResult === 'correct'
-                }
-                onClick={() => pickBankSyllable(item)}
-              >
-                {item.syllable}
-              </button>
-            ))}
+            {brSyllableJoinBank.map((item) => {
+              const selected = placedSyllables.includes(item.syllable)
+
+              return (
+                <button
+                  className={`completion-chip text-syllable${selected ? ' completion-active' : ''}`}
+                  type="button"
+                  key={item.syllable}
+                  aria-pressed={selected}
+                  disabled={
+                    placedSyllables.length >= joinItem.answers.length ||
+                    joinResult === 'correct'
+                  }
+                  onClick={() => pickBankSyllable(item)}
+                >
+                  {item.syllable}
+                </button>
+              )
+            })}
           </div>
 
           {joinResult === 'correct' && (
@@ -308,14 +313,16 @@ function ActividadBrFinalPage() {
                 Borrar
               </Button>
 
-              <Button
-                icon={Check}
-                fullWidth
-                disabled={!isJoinFull}
-                onClick={checkJoin}
-              >
-                Comprobar
-              </Button>
+              {!joinResult && (
+                <Button
+                  icon={Check}
+                  fullWidth
+                  disabled={!isJoinFull}
+                  onClick={checkJoin}
+                >
+                  Comprobar
+                </Button>
+              )}
             </div>
           )}
 

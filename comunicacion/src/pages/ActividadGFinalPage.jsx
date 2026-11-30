@@ -1,3 +1,4 @@
+import { RewardBurst } from '../components/space/Reward'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { useEffect, useState } from 'react'
 import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
@@ -99,9 +100,7 @@ function ActividadGFinalPage() {
     return (
       <main className={`page ${themeClass}`}>
         <Card className="completion-card">
-          <span className="finish-icon" aria-hidden="true">
-            ⭐
-          </span>
+          <RewardBurst lessonId="g" />
 
           <h1>¡Terminaste la lección de la letra G!</h1>
 
@@ -110,6 +109,10 @@ function ActividadGFinalPage() {
           </p>
 
           <StarsCounter current={stars} total={gFinalActivity.sentences.length} label="Estrellas" />
+
+          <Button variant="audio" icon={Volume2} onClick={() => playAudio(gFinalActivity.congratulationsAudio)}>
+            Escuchar felicitación
+          </Button>
 
           <Button
             to="/lecciones/unidad/5"

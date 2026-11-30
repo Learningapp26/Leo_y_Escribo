@@ -2,7 +2,7 @@ import ActivityFeedback from '../common/ActivityFeedback'
 import { fillBlank } from '../../lib/fillBlank'
 import { formatLetterGroup } from '../../data/lessonLabels'
 import { useRef, useState } from 'react'
-import { ArrowRight, Check, RotateCcw, Undo2 } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw, Undo2, Volume2 } from 'lucide-react'
 import Button from '../common/Button'
 import Card from '../common/Card'
 import LessonAudioButton from '../common/LessonAudioButton'
@@ -12,11 +12,14 @@ import BookLessonCrossword from './BookLessonCrossword'
 import VoiceRecorder from './VoiceRecorder'
 import { LetterSound, WordSound } from './SoundIntroduction'
 import ListeningWords from './ListeningWords'
+import TongueTwisters from './TongueTwisters'
 import SyllableCards from './SyllableCards'
 import useSyllablePractice from '../../hooks/useSyllablePractice'
 import { isSyllablePresentation } from '../../lib/syllablePractice'
 import { playLessonAudio } from '../../lib/audioPlayer'
 import { registrarProgreso } from '../../lib/progreso'
+import { usesStandardBookDesign, getSyllableDisplayOptions } from '../../lib/bookLessonPresentation'
+import '../../styles/book-lesson.css'
 
 function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, last }) {
   const [selected, setSelected] = useState([])
@@ -25,9 +28,23 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
   const [groupChoices, setGroupChoices] = useState({})
   const checked = useRef(false)
   const { type, prompt, options = [] } = exercise
+  const standardDesign = usesStandardBookDesign(lesson)
+  const promptListenLabel = prompt?.listenLabel ?? (standardDesign && exercise.hideWord ? 'palabra' : null)
   const ordered = type === 'order'
   const passive = type === 'present' || type === 'oral'
+  const simpleOrder = ordered && options.every((option) => !option.image && !option.definition)
+  const simpleSelection = type === 'select' && !exercise.sentenceCompletion && !exercise.selectionCount
+    && !exercise.optionLayout
+    && options.every((option) => !option.definition)
+  const syllableSelection = simpleSelection && options.length > 0 && options.every((option) => option.audio?.category === 'Sílabas')
   const syllablePresentation = isSyllablePresentation(exercise)
+  const displayOptions = standardDesign && syllableSelection
+    ? getSyllableDisplayOptions(options)
+    : options.map((option, index) => ({ option, index }))
+  const showOptionLabels = exercise.showOptionLabels ?? (standardDesign && activityId === 'sonidos')
+  const letterAudio = exercise.letterAudio ?? exercise.sound ?? (standardDesign
+    ? lesson.activities.flatMap((activity) => activity.exercises).find((item) => item.sound)?.sound
+    : undefined)
   const syllablePractice = useSyllablePractice(exercise.items ?? [], exercise.id)
   const Group = type === 'match' ? Card : 'section'
   const answerText = selected.map((index) => options[index].label).join(exercise.separator ?? '')
@@ -71,19 +88,27 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
         <LessonAudioButton audio={exercise.instruction}>Escuchar instrucción</LessonAudioButton>
       </div>
       {exercise.letter && !exercise.sound && !syllablePresentation && <p className="text-letter">{exercise.letterForms ?? formatLetterGroup(exercise.letter.trim().split(/\s+/)[0])}</p>}
-      {(exercise.sound || syllablePresentation) && <LetterSound letter={lesson.letter} audio={exercise.letterAudio ?? exercise.sound}>
+      {(exercise.sound || syllablePresentation) && <LetterSound letter={lesson.letter} audio={letterAudio}>
         {exercise.letter ? exercise.letterForms ?? formatLetterGroup(exercise.letter.trim().split(/\s+/)[0]) : undefined}
       </LetterSound>}
       {exercise.extraAudios?.map((audio) => <LessonAudioButton key={audio.src} audio={audio}>Escuchar los sonidos despacio</LessonAudioButton>)}
       {prompt && <>
         {prompt.image && <BookLessonImage key={prompt.image} featured src={prompt.image} alt={prompt.label} />}
-        {exercise.sound && !exercise.hideWord
-          ? <WordSound word={prompt.label} audio={prompt.audio} />
+        {!exercise.hideWord && prompt.audio && !promptListenLabel
+          ? <WordSound word={fillBlank(prompt.label, answerText)} audio={prompt.audio} />
           : <>
             {!exercise.hideWord && <p className="text-word">{fillBlank(prompt.label, answerText)}</p>}
-            {prompt.audio && <LessonAudioButton audio={prompt.audio}>Escuchar {prompt.listenLabel ?? (exercise.hideWord ? 'la palabra' : prompt.label)}</LessonAudioButton>}
+            {prompt.audio && !exercise.hidePromptAudio && <LessonAudioButton audio={prompt.audio}
+              aria-label={promptListenLabel ? `Escuchar ${promptListenLabel}` : 'Escuchar palabra'}
+              className={promptListenLabel ? undefined : 'btn--audio-round sound-intro__audio'}>
+              {promptListenLabel ? `Escuchar ${promptListenLabel}` : null}
+            </LessonAudioButton>}
           </>}
       </>}
+      {exercise.listeningExamples && <section className="book-listening-examples" aria-label="Ejemplos para escuchar">
+        <p className="text-instruction">{exercise.listeningExamples.text}</p>
+        <ListeningWords items={exercise.listeningExamples.items} showInstruction={false} />
+      </section>}
       {exercise.reading && <StoryCard lessonId={lesson.id} title={exercise.reading.title}
         paragraphs={exercise.reading.paragraphs} image={exercise.reading.image} imageAlt={exercise.reading.imageAlt}
         audio={exercise.reading.audio.available === false ? undefined : exercise.reading.audio.src} />}
@@ -92,7 +117,9 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
         <p className="text-reading">{exercise.teacherPrompt}</p>
       </details>}
       {exercise.pattern && <p className="completion-word-pattern">{fillBlank(exercise.pattern, answerText)}</p>}
-      {exercise.items && (syllablePresentation
+      {exercise.items && (type === 'present' && exercise.id === 'trabalenguas'
+        ? <TongueTwisters items={exercise.items} />
+        : syllablePresentation
         ? <SyllableCards items={exercise.items} {...syllablePractice} />
         : type === 'present' && !exercise.letter && !exercise.items.some((item) => item.definition)
         ? <ListeningWords key={exercise.id} items={exercise.items} letter={lesson.letter}
@@ -121,9 +148,25 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
       {ordered && <div className="completion-target" aria-live="polite" aria-label="Tu respuesta">
         <p className={exercise.separator === ' ' ? 'sentence-order-result' : 'text-word'}>{answerText || '…'}</p>
       </div>}
-      {options.length > 0 && <div className={ordered ? `completion-bank${exercise.compactOptions ? ' completion-bank--letters' : ''}${exercise.answerIds ? ' completion-bank--images' : ''}${exercise.optionLayout === 'pairs' ? ' completion-bank--pairs' : ''}` : `selection-options selection-options--centered${exercise.showOptionLabels ? ' selection-options--labeled' : ''}${exercise.optionLayout === 'board' ? ' selection-options--board' : ''}`}>
-        {options.map((option, index) => {
+      {options.length > 0 && <div className={ordered ? `completion-bank${exercise.compactOptions ? ' completion-bank--letters' : ''}${exercise.answerIds ? ' completion-bank--images' : ''}${exercise.optionLayout === 'pairs' ? ' completion-bank--pairs' : ''}` : simpleSelection ? (syllableSelection ? 'syllables-options' : 'selection-options') : `selection-options selection-options--centered${exercise.showOptionLabels ? ' selection-options--labeled' : ''}${exercise.optionLayout === 'board' ? ' selection-options--board' : ''}`}>
+        {displayOptions.map(({ option, index }) => {
           const active = selected.includes(index)
+          if (simpleOrder || simpleSelection) {
+            const stateClass = !active ? '' : feedback === 'correct'
+              ? simpleOrder ? 'completion-correct' : 'selection-button--correct'
+              : feedback === 'retry'
+                ? simpleOrder ? 'completion-incorrect' : 'selection-button--incorrect'
+                : simpleOrder ? 'completion-active' : syllableSelection ? 'syllable-button--selected' : 'selection-button--selected'
+            return <button key={`${option.id}-${index}`} type="button"
+              className={`${simpleOrder ? 'completion-chip text-syllable' : syllableSelection ? 'syllable-button' : 'selection-button'} ${stateClass}`.trim()}
+              aria-pressed={active} disabled={feedback === 'correct' || (ordered && active)}
+              onClick={() => pick(index)}>
+              {option.image && <BookLessonImage src={option.image} alt={option.imageAlt ?? option.label} />}
+              {(!option.image || showOptionLabels) && <span className={exercise.optionTextClass ?? (simpleOrder || syllableSelection ? undefined : 'selection-word')}>{option.label}</span>}
+              {option.caption && <span className="selection-option-caption">{option.caption}</span>}
+              {simpleSelection && (lesson.showOptionAudioIcon ?? !standardDesign) && option.audio && !exercise.hideOptionAudio && <Volume2 size={28} aria-hidden="true" />}
+            </button>
+          }
           return <Card key={`${option.id}-${index}`} className={`${type === 'oral' ? 'word-choice-option' : ''}${option.definition ? ' vocabulary-card' : ''}`} selected={active}>
             <Button variant={active && feedback === 'correct' ? 'correct' : 'secondary'} size="large" fullWidth
               aria-pressed={active} aria-disabled={feedback === 'correct' || (ordered && active)} disabled={ordered && active && !exercise.answerIds}
@@ -133,7 +176,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
               {active && <Check aria-label="Seleccionado" size={20} />}
             </Button>
             {option.definition && <details className="word-bank-reference"><summary>¿Qué significa?</summary><p className="text-reading">{option.definition}</p>{option.definitionAudio && <LessonAudioButton audio={option.definitionAudio}>Escuchar significado</LessonAudioButton>}</details>}
-            {option.audio && !exercise.hideOptionAudio && <LessonAudioButton audio={option.audio} fullWidth
+            {option.audio && !exercise.hideOptionAudio && !(standardDesign && ordered) && <LessonAudioButton audio={option.audio} fullWidth
               aria-label={`Escuchar ${option.caption ?? option.label}`}>
               {option.definition ? 'Escuchar palabra' : exercise.compactOptions || exercise.optionLayout === 'board' || type === 'oral' ? null : 'Escuchar'}
             </LessonAudioButton>}
@@ -163,7 +206,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
       {type === 'oral' && exercise.groups && groupsReady && <p className="text-instruction" aria-live="polite">
         Forma tu oración con: {exercise.groups.map((group) => group.options.find((option) => option.id === groupChoices[group.id]).label).join(' · ')}.
       </p>}
-      {ordered && !feedback && <Button variant="secondary" icon={Undo2} disabled={!selected.length}
+      {ordered && feedback !== 'correct' && <Button variant="secondary" icon={Undo2} disabled={!selected.length}
         onClick={() => { setSelected((current) => current.slice(0, -1)); setFeedback('') }}>Quitar la última</Button>}
       {feedback && <ActivityFeedback correct={feedback === 'correct'} message={<>
         {feedback === 'correct' ? '¡Correcto! Puedes continuar.' : 'Escucha de nuevo e inténtalo otra vez.'}
@@ -172,7 +215,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
       {feedback === 'retry' && <Button variant="retry" icon={RotateCcw} onClick={() => { setSelected([]); setFeedback('') }}>Intentar nuevamente</Button>}
       {!passive && !feedback && <Button icon={Check} size="large" disabled={type === 'match' ? !groupsReady : !selected.length || (ordered && selected.length !== (exercise.answerLength ?? options.length))} onClick={check}>Comprobar respuesta</Button>}
       {exercise.selectionCount && <p role="status">Palabras elegidas: {selected.length} de {exercise.selectionCount}</p>}
-      {type === 'oral' && exercise.record && <VoiceRecorder onRecorded={() => setPracticed(true)} />}
+      {type === 'oral' && exercise.record && <VoiceRecorder startLabel={exercise.recordLabel} onRecorded={() => setPracticed(true)} />}
       {type === 'oral' && <Button variant="secondary" aria-pressed={practiced} disabled={!groupsReady} icon={Check} onClick={() => setPracticed(!practiced)}>{exercise.practiceLabel ?? 'Ya dije mi oración'}</Button>}
       {(feedback === 'correct' || (passive && (type !== 'oral' || practiced))) && <Button size="large" icon={ArrowRight} iconPosition="right"
         disabled={syllablePresentation && !syllablePractice.allTouched}

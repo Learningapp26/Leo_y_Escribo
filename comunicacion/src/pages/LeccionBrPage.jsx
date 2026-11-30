@@ -78,7 +78,7 @@ function LeccionBrPage() {
             className="lesson-activity-menu__card"
             icon={Images}
             title="Reconoce los sonidos"
-            description="Escucha y reconoce los sonidos de la combinación BR"
+            description="Escucha y reconoce los sonidos de la combinación br"
             footer={
               <Button
                 to="/actividad/br-sonidos"
@@ -94,8 +94,8 @@ function LeccionBrPage() {
           <Card
             className="lesson-activity-menu__card"
             icon={ListMusic}
-            title="Sílabas con la combinación BR"
-            description="Reconoce y forma sílabas con la combinación BR"
+            title="Sílabas con la combinación br"
+            description="Reconoce y forma sílabas con la combinación br"
             footer={
               <Button
                 to="/actividad/br-silabas"
@@ -113,7 +113,7 @@ function LeccionBrPage() {
             className="lesson-activity-menu__card"
             icon={Sparkles}
             title="Actividad final"
-            description="Practica todo lo aprendido con la combinación BR"
+            description="Practica todo lo aprendido con la combinación br"
             footer={
               <Button
                 to="/actividad/br-final"

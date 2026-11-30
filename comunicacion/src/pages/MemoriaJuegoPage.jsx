@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonInstruction from '../components/lessons/LessonInstruction'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
@@ -189,9 +190,9 @@ function MemoriaJuegoPage() {
       <header className="memory-header">
         <span className="text-ui-label">Unidad 4 · Juego de memoria</span>
         <h1 id="memoria-title">Memoria</h1>
-        <p className="text-instruction">
+        <LessonInstruction audio={{ src: '/audio/instrucciones/INS-066.mp3', available: true }}>
           Encuentra cada imagen con su palabra.
-        </p>
+        </LessonInstruction>
       </header>
 
       <section className="memory-progress" aria-label="Progreso del juego">
