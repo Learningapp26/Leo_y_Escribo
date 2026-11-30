@@ -99,7 +99,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
           showInstruction={Boolean(exercise.sound)} instruction={exercise.listeningInstructionAudio?.text}
           instructionAudio={exercise.listeningInstructionAudio ?? exercise.instruction} />
         : <div className={`selection-options${(exercise.centeredItems ?? (lesson.centeredItems && exercise.items.length > 1)) ? ' selection-options--centered' : ''}`}>
-        {exercise.items.map((item) => <Card key={item.id}>
+        {exercise.items.map((item) => <Card key={item.id} className={item.definition ? 'vocabulary-card' : ''}>
           {item.image && <BookLessonImage key={item.image} src={item.image} alt={item.label} />}
           <p className="text-reading">{item.label}</p>
           {item.definition && <details className="word-bank-reference"><summary>¿Qué significa?</summary><p className="text-reading">{item.definition}</p>{item.definitionAudio && <LessonAudioButton audio={item.definitionAudio}>Escuchar significado</LessonAudioButton>}</details>}
@@ -124,7 +124,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
       {options.length > 0 && <div className={ordered ? `completion-bank${exercise.compactOptions ? ' completion-bank--letters' : ''}${exercise.answerIds ? ' completion-bank--images' : ''}${exercise.optionLayout === 'pairs' ? ' completion-bank--pairs' : ''}` : `selection-options selection-options--centered${exercise.showOptionLabels ? ' selection-options--labeled' : ''}${exercise.optionLayout === 'board' ? ' selection-options--board' : ''}`}>
         {options.map((option, index) => {
           const active = selected.includes(index)
-          return <Card key={`${option.id}-${index}`} className={type === 'oral' ? 'word-choice-option' : ''} selected={active}>
+          return <Card key={`${option.id}-${index}`} className={`${type === 'oral' ? 'word-choice-option' : ''}${option.definition ? ' vocabulary-card' : ''}`} selected={active}>
             <Button variant={active && feedback === 'correct' ? 'correct' : 'secondary'} size="large" fullWidth
               aria-pressed={active} aria-disabled={feedback === 'correct' || (ordered && active)} disabled={ordered && active && !exercise.answerIds}
               onClick={() => pick(index)}>
@@ -135,7 +135,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
             {option.definition && <details className="word-bank-reference"><summary>¿Qué significa?</summary><p className="text-reading">{option.definition}</p>{option.definitionAudio && <LessonAudioButton audio={option.definitionAudio}>Escuchar significado</LessonAudioButton>}</details>}
             {option.audio && !exercise.hideOptionAudio && <LessonAudioButton audio={option.audio} fullWidth
               aria-label={`Escuchar ${option.caption ?? option.label}`}>
-              {exercise.compactOptions || exercise.optionLayout === 'board' || type === 'oral' ? null : 'Escuchar'}
+              {option.definition ? 'Escuchar palabra' : exercise.compactOptions || exercise.optionLayout === 'board' || type === 'oral' ? null : 'Escuchar'}
             </LessonAudioButton>}
           </Card>
         })}
