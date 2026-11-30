@@ -96,7 +96,8 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
         ? <SyllableCards items={exercise.items} {...syllablePractice} />
         : type === 'present' && !exercise.letter && !exercise.items.some((item) => item.definition)
         ? <ListeningWords key={exercise.id} items={exercise.items} letter={lesson.letter}
-          showInstruction={Boolean(exercise.sound)} instructionAudio={exercise.listeningInstructionAudio ?? exercise.instruction} />
+          showInstruction={Boolean(exercise.sound)} instruction={exercise.listeningInstructionAudio?.text}
+          instructionAudio={exercise.listeningInstructionAudio ?? exercise.instruction} />
         : <div className={`selection-options${(exercise.centeredItems ?? (lesson.centeredItems && exercise.items.length > 1)) ? ' selection-options--centered' : ''}`}>
         {exercise.items.map((item) => <Card key={item.id}>
           {item.image && <BookLessonImage key={item.image} src={item.image} alt={item.label} />}
