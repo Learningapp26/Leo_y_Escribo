@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Check, RotateCcw, Volume2 } from 'lucide-react'
 
 import { getLessonThemeClass, getLessonUnit } from '../../data/lessonColors'
 import { playAudio } from '../../lib/audioPlayer'
+import { findSharedInstruction } from '../../data/sharedInstructionAudio.js'
 import { obtenerProgreso, registrarLeccionCompletada, registrarProgreso } from '../../lib/progreso'
 import {
   allPracticeGroupsCompleted,
@@ -188,7 +189,7 @@ function WordPracticeTemplate({ groups, title, unitLabel, intro, practiceId, int
         <h1 id={`${practiceId}-title`}>{title}</h1>
         <div className="selection-instructions">
           <p className="text-instruction">{intro}</p>
-          <LessonAudioButton audio={recording(introAudio)}>Escuchar instrucción</LessonAudioButton>
+          <LessonAudioButton audio={recording(introAudio ?? findSharedInstruction(intro))}>Escuchar instrucción</LessonAudioButton>
         </div>
       </header>
 
@@ -253,7 +254,7 @@ function WordPracticeTemplate({ groups, title, unitLabel, intro, practiceId, int
             <h2>{headings[step]}</h2>
             <div className="selection-instructions">
               <p className="text-instruction">{instructions[step]}</p>
-              <LessonAudioButton audio={recording(group.instructionAudios?.[step] ?? instructionAudios[step])}>Escuchar instrucción</LessonAudioButton>
+              <LessonAudioButton audio={recording(group.instructionAudios?.[step] ?? instructionAudios[step] ?? findSharedInstruction(instructions[step]))}>Escuchar instrucción</LessonAudioButton>
             </div>
 
             {step === 'leer' ? <>

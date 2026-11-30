@@ -1,4 +1,5 @@
 import { reusedLessonAudio } from './reusedLessonAudio.js'
+import { isSharedAudio } from './sharedInstructionAudio.js'
 
 // Enable only supplied recordings, preserving case and intentional filename aliases.
 export function connectLessonRecordings(lesson, filenames, aliases = {}) {
@@ -8,7 +9,7 @@ export function connectLessonRecordings(lesson, filenames, aliases = {}) {
     if (value.src) {
       const expected = value.src.split('/').pop().toLowerCase()
       const filename = files.get((aliases[expected] ?? expected).toLowerCase())
-      value.available = Boolean(filename || reusedLessonAudio[value.src])
+      value.available = Boolean(filename || reusedLessonAudio[value.src] || isSharedAudio(value.src))
       if (filename) value.src = `/audio/lecciones/${lesson.id}/${filename}`
     }
     Object.values(value).forEach(visit)

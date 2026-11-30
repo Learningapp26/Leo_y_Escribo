@@ -1,0 +1,160 @@
+{
+  "assigned": [
+    {
+      "id": "INS-002",
+      "src": "/audio/instrucciones/INS-002.mp3",
+      "destinations": 5
+    },
+    {
+      "id": "INS-003",
+      "src": "/audio/instrucciones/INS-003.mp3",
+      "destinations": 3
+    },
+    {
+      "id": "INS-004",
+      "src": "/audio/instrucciones/INS-004.mp3",
+      "destinations": 4
+    },
+    {
+      "id": "INS-005",
+      "src": "/audio/instrucciones/INS-005.mp3",
+      "destinations": 4
+    },
+    {
+      "id": "INS-014",
+      "src": "/audio/instrucciones/INS-014.mp3",
+      "destinations": 5
+    },
+    {
+      "id": "INS-017",
+      "src": "/audio/instrucciones/INS-017.mp3",
+      "destinations": 2
+    },
+    {
+      "id": "INS-018",
+      "src": "/audio/instrucciones/INS-018.mp3",
+      "destinations": 4
+    },
+    {
+      "id": "INS-054",
+      "src": "/audio/instrucciones/INS-054.mp3",
+      "destinations": 6
+    },
+    {
+      "id": "INS-055",
+      "src": "/audio/instrucciones/INS-055.mp3",
+      "destinations": 6
+    },
+    {
+      "id": "INS-056",
+      "src": "/audio/instrucciones/INS-056.mp3",
+      "destinations": 2
+    },
+    {
+      "id": "INS-063",
+      "src": "/audio/instrucciones/INS-063.mp3",
+      "destinations": 4
+    },
+    {
+      "id": "INS-066",
+      "src": "/audio/instrucciones/INS-066.mp3",
+      "destinations": 2
+    },
+    {
+      "id": "INS-109",
+      "src": "/audio/instrucciones/INS-109.mp3",
+      "destinations": 6
+    },
+    {
+      "id": "INS-110",
+      "src": "/audio/instrucciones/INS-110.mp3",
+      "destinations": 3
+    },
+    {
+      "id": "INS-114",
+      "src": "/audio/instrucciones/INS-114.mp3",
+      "destinations": 3
+    },
+    {
+      "id": "INS-118",
+      "src": "/audio/instrucciones/INS-118.mp3",
+      "destinations": 4
+    },
+    {
+      "id": "INS-124",
+      "src": "/audio/instrucciones/INS-124.mp3",
+      "destinations": 4
+    },
+    {
+      "id": "INS-133",
+      "src": "/audio/instrucciones/INS-133.mp3",
+      "destinations": 10
+    },
+    {
+      "id": "INS-135",
+      "src": "/audio/instrucciones/INS-135.mp3",
+      "destinations": 6
+    },
+    {
+      "id": "INS-137",
+      "src": "/audio/instrucciones/INS-137.mp3",
+      "destinations": 4
+    },
+    {
+      "id": "INS-152",
+      "src": "/audio/instrucciones/INS-152.mp3",
+      "destinations": 3
+    },
+    {
+      "id": "INS-158",
+      "src": "/audio/instrucciones/INS-158.mp3",
+      "destinations": 3
+    },
+    {
+      "id": "INS-162",
+      "src": "/audio/instrucciones/INS-162.mp3",
+      "destinations": 5
+    },
+    {
+      "id": "INS-163",
+      "src": "/audio/instrucciones/INS-163.mp3",
+      "destinations": 4
+    },
+    {
+      "id": "INS-168",
+      "src": "/audio/instrucciones/INS-168.mp3",
+      "destinations": 14
+    },
+    {
+      "id": "INS-170",
+      "src": "/audio/instrucciones/INS-170.mp3",
+      "destinations": 6
+    },
+    {
+      "id": "INS-181",
+      "src": "/audio/instrucciones/INS-181.mp3",
+      "destinations": 5
+    },
+    {
+      "id": "U6-171",
+      "src": "/audio/lecciones/ce-ci/instruccion-palabras-relato.mp3",
+      "destinations": 1
+    },
+    {
+      "id": "U6-182",
+      "src": "/audio/lecciones/ge-gi/instruccion-lista-palabras.mp3",
+      "destinations": 1
+    },
+    {
+      "id": "U6-196",
+      "src": "/audio/lecciones/fl/letra-fl.mp3",
+      "destinations": 1
+    },
+    {
+      "id": "U6-216",
+      "src": "/audio/lecciones/k/instruccion-escuchar-k.mp3",
+      "destinations": 1
+    }
+  ],
+  "unmatched": []
+}

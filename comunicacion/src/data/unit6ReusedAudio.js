@@ -1,4 +1,3 @@
-// Existing and supplied recordings distributed to their lesson destinations.
 export const unit6ReusedAudio = {
   "/audio/lecciones/abecedario/letra-a.mp3": "/audio/lecciones/vocales/A.mp3",
   "/audio/lecciones/abecedario/sonido-a.mp3": "/audio/lecciones/vocales/A.mp3",
@@ -243,5 +242,9 @@ export const unit6ReusedAudio = {
   "/audio/lecciones/abecedario/felicitacion-final.mp3": "/audio/pendientes-unidad-6/Felicitacion-final.mp3",
   "/audio/lecciones/gue-con-dieresis/felicitacion-final.mp3": "/audio/pendientes-unidad-6/Felicitacion-final..mp3",
   "/audio/lecciones/gue-con-dieresis/instruccion-lectura.mp3": "/audio/pendientes-unidad-6/Instruccion lectura..mp3",
-  "/audio/lecciones/gue-con-dieresis/instruccion-repetimos-palabras.mp3": "/audio/pendientes-unidad-6/Repetimos palabras.mp3"
+  "/audio/lecciones/gue-con-dieresis/instruccion-repetimos-palabras.mp3": "/audio/pendientes-unidad-6/Repetimos palabras.mp3",
+  "/audio/lecciones/ce-ci/instruccion-palabras-relato.mp3": "/audio/pendientes-unidad-6/U6171.mp3",
+  "/audio/lecciones/ge-gi/instruccion-lista-palabras.mp3": "/audio/pendientes-unidad-6/U6182.mp3",
+  "/audio/lecciones/fl/letra-fl.mp3": "/audio/pendientes-unidad-6/U6196.mp3",
+  "/audio/lecciones/k/instruccion-escuchar-k.mp3": "/audio/pendientes-unidad-6/U6216.mp3"
 }

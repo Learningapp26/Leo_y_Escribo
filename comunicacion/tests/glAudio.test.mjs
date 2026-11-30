@@ -1,20 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { glLesson as lesson } from '../src/data/glData.js'
 
 test('gl recordings use exact existing MP3 filenames and missing recordings stay disabled', () => {
-  const folder = new URL('../public/audio/lecciones/gl/', import.meta.url)
-  const files = readdirSync(folder)
   const enabled = new Set()
   function visit(value) {
     if (!value || typeof value !== 'object') return
     if (value.src) {
       const filename = value.src.split('/').pop()
-      assert.ok(value.src.startsWith('/audio/lecciones/gl/'))
-      assert.equal(value.available, files.includes(filename), filename)
+      assert.ok(value.src.startsWith('/audio/lecciones/gl/') || value.src.startsWith('/audio/instrucciones/'))
+      assert.equal(value.available, existsSync(new URL('../public' + value.src, import.meta.url)), filename)
       if (value.available) {
-        const bytes = readFileSync(new URL(filename, folder))
+        const bytes = readFileSync(new URL('../public' + value.src, import.meta.url))
         assert.ok(bytes.subarray(0, 3).toString() === 'ID3' || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0), filename)
         enabled.add(filename)
       }
@@ -22,7 +20,7 @@ test('gl recordings use exact existing MP3 filenames and missing recordings stay
     Object.values(value).forEach(visit)
   }
   visit(lesson)
-  assert.equal(enabled.size, 56)
+  assert.equal(enabled.size, 59)
   assert.ok(lesson.reading.audio.src.endsWith('/El globo azul.mp3'))
 })
 

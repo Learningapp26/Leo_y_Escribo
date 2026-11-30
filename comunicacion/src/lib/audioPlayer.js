@@ -1,3 +1,5 @@
+import { resolveSharedAudio } from '../data/sharedInstructionAudio.js'
+
 let currentAudio = null
 let currentSrc = null
 // Missing recordings remain silent until their files are supplied.
@@ -12,6 +14,7 @@ export function playLessonAudio(audio) {
 // - si se llama con otra `source`, para la anterior (si existe) y reproduce la nueva
 // Devuelve el objeto Audio (o null si no se proporcionó source).
 export function playAudio(source) {
+  source = resolveSharedAudio(source)
   if (!source) {
     console.warn('No se proporcionó una ruta de audio.')
     return null

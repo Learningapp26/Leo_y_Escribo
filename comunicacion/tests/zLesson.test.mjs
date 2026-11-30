@@ -43,7 +43,7 @@ test('every Z image lives in the Z folder and every audio has one transcript', (
   function walk(value) {
     if (!value || typeof value !== 'object') return
     if (value.src) {
-      assert.match(value.src, /^\/audio\/lecciones\/z\/[a-z0-9-]+\.mp3$/)
+      assert.match(value.src, /^\/audio\/(lecciones\/z\/[a-z0-9-]+|instrucciones\/INS-\d+)\.mp3$/)
       assert.ok(value.text)
       if (tracks.has(value.src)) assert.equal(tracks.get(value.src), value.text, value.src)
       tracks.set(value.src, value.text)
