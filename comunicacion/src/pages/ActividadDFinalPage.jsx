@@ -1,26 +1,35 @@
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { useEffect, useState } from 'react'
-import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonAudioButton from '../components/common/LessonAudioButton'
+import LessonInstruction from '../components/lessons/LessonInstruction'
+import BookLessonImage from '../components/lessons/BookLessonImage'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import StarsCounter from '../components/progress/StarsCounter'
-import {dPracticeWords,dSentenceCompletion,dWordImageMatch, } from '../data/dActivities'
+import {
+  asDAudio,
+  dFinalCongratulationsAudio,
+  dPracticeInstructionAudio,
+  dPracticeWords,
+  dProperNounReminderAudio,
+  dSentenceCompletion,
+  dSentenceInstructionAudio,
+  dWordImageMatch,
+  dWordImageMatchInstructionAudio,
+} from '../data/dActivities'
 import { getLessonThemeClass } from '../data/lessonColors'
-import { playAudio } from '../lib/audioPlayer'
 import { registrarLeccionCompletada, registrarProgreso } from '../lib/progreso'
 import '../styles/selection.css'
 import '../styles/completion.css'
+import '../styles/sound-intro.css'
 import { RewardBurst } from '../components/space/Reward'
 
 const PHASES = ['palabras', 'oraciones', 'relacionar']
 const totalExercises = dSentenceCompletion.length + dWordImageMatch.length
-
-function playIfAvailable(audio) {
-  if (audio) playAudio(audio)
-}
 
 function ActividadDFinalPage() {
   const [phaseIndex, setPhaseIndex] = useState(0)
@@ -41,7 +50,7 @@ function ActividadDFinalPage() {
   const matchItem = dWordImageMatch[matchIndex]
 
   const checkSentence = () => {
-    if (!selectedOption || sentenceResult === 'correct') return
+    if (!selectedOption || sentenceResult) return
     const isCorrect = selectedOption === sentence.answer
     setSentenceResult(isCorrect ? 'correct' : 'retry')
     if (isCorrect) setStars((current) => Math.min(current + 1, totalExercises))
@@ -54,6 +63,7 @@ function ActividadDFinalPage() {
   }
 
   const nextSentence = () => {
+    if (sentenceResult !== 'correct') return
     setSelectedOption('')
     setSentenceResult('')
     if (sentenceIndex === dSentenceCompletion.length - 1) {
@@ -64,7 +74,7 @@ function ActividadDFinalPage() {
   }
 
   const checkMatch = () => {
-    if (!selectedImage || matchResult === 'correct') return
+    if (!selectedImage || matchResult) return
     const isCorrect = selectedImage === matchItem.answerImage
     setMatchResult(isCorrect ? 'correct' : 'retry')
     if (isCorrect) setStars((current) => Math.min(current + 1, totalExercises))
@@ -77,6 +87,7 @@ function ActividadDFinalPage() {
   }
 
   const nextMatch = () => {
+    if (matchResult !== 'correct') return
     setSelectedImage('')
     setMatchResult('')
     if (matchIndex === dWordImageMatch.length - 1) {
@@ -98,14 +109,9 @@ function ActividadDFinalPage() {
           <h1>¡Terminaste la lección de la letra D!</h1>
           <p className="text-instruction">Aprendiste el sonido /d/, sus sílabas da, de, di, do, du y palabras nuevas.</p>
           <StarsCounter current={stars} total={totalExercises} label="Estrellas" />
-          <Button
-            variant="audio"
-            icon={Volume2}
-            fullWidth
-            onClick={() => playAudio('/audio/lecciones/d/felicitacion-final.mp3')}
-          >
+          <LessonAudioButton audio={asDAudio(dFinalCongratulationsAudio)} fullWidth>
             Escuchar felicitación
-          </Button>
+          </LessonAudioButton>
           <Button to="/lecciones/unidad/2" icon={ArrowRight} iconPosition="right" size="large" fullWidth>Volver a las lecciones</Button>
         </Card>
       </main>
@@ -125,11 +131,13 @@ function ActividadDFinalPage() {
 
       {phase === 'palabras' && (
         <Card className="selection-card">
-          <p className="text-instruction">Lee cada palabra y repítela en voz alta.</p>
-          {practiceWord.isProperNoun && <p className="text-instruction">Recuerda: los nombres propios se escriben con mayúscula.</p>}
+          <LessonInstruction audio={dPracticeInstructionAudio}>Lee cada palabra y repítela en voz alta.</LessonInstruction>
+          {practiceWord.isProperNoun && <LessonInstruction audio={dProperNounReminderAudio} audioLabel="Escuchar recordatorio">
+            Recuerda: los nombres propios se escriben con mayúscula.
+          </LessonInstruction>}
           <img className="selection-image selection-image--featured" src={practiceWord.image} alt={practiceWord.word} />
           <span className="text-word">{practiceWord.word}</span>
-          <Button variant="audio" size="large" icon={Volume2} onClick={() => playIfAvailable(practiceWord.audio)}>Escuchar {practiceWord.word}</Button>
+          <LessonAudioButton audio={asDAudio(practiceWord.audio)} size="large">Escuchar palabra</LessonAudioButton>
           <Button icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={() => {
             if (practiceIndex === dPracticeWords.length - 1) {
               setPhaseIndex(1)
@@ -144,13 +152,16 @@ function ActividadDFinalPage() {
 
       {phase === 'oraciones' && (
         <Card className="selection-card">
-          <p className="text-instruction">Elige la opción que completa la oración con mayúscula cuando corresponde.</p>
-          <p className="text-sentence completion-words-sentence">{sentence.sentence.replace('___', selectedOption || '________')}</p>
+          <LessonInstruction audio={dSentenceInstructionAudio}>Elige la opción que completa la oración con mayúscula cuando corresponde.</LessonInstruction>
+          <div className="sentence-audio">
+            <LessonAudioButton audio={asDAudio(sentence.sentenceAudio)} className="btn--audio-round sound-intro__audio" aria-label="Escuchar oración">Escuchar oración</LessonAudioButton>
+            <p className="text-sentence completion-words-sentence">{sentence.sentence.replace('___', selectedOption || '________')}</p>
+          </div>
           <div className="selection-options">
             {sentence.options.map((option) => {
               const selected = selectedOption === option
               const stateClass = sentenceResult && selected ? (sentenceResult === 'correct' ? 'selection-button--correct' : 'selection-button--incorrect') : selected ? 'selection-button--selected' : ''
-              return <button className={['selection-button', stateClass].filter(Boolean).join(' ')} type="button" key={option} aria-pressed={selected} onClick={() => { if (sentenceResult === 'correct') return; setSelectedOption(option); setSentenceResult('') }}><span className="selection-word">{option}</span></button>
+              return <button className={['selection-button', stateClass].filter(Boolean).join(' ')} type="button" key={option} aria-pressed={selected} disabled={Boolean(sentenceResult)} onClick={() => { if (sentenceResult) return; setSelectedOption(option) }}><span className="selection-word">{option}</span></button>
             })}
           </div>
           {sentenceResult === 'correct' && <ActivityFeedback correct message={<>¡Correcto! {sentence.sentence.replace('___', sentence.answer)}</>} />}
@@ -163,17 +174,15 @@ function ActividadDFinalPage() {
 
       {phase === 'relacionar' && (
         <Card className="selection-card">
-          <p className="text-instruction">Escucha la palabra y selecciona la imagen que corresponde.</p>
-          <span className="text-word">{matchItem.word}</span>
-          <Button variant="audio" icon={Volume2} onClick={() => playIfAvailable(matchItem.audio)}>Escuchar {matchItem.word}</Button>
+          <LessonInstruction audio={dWordImageMatchInstructionAudio}>Escucha la palabra y selecciona la imagen que corresponde.</LessonInstruction>
+          <LessonAudioButton audio={asDAudio(matchItem.audio)}>Escuchar palabra</LessonAudioButton>
           <div className="selection-options">
             {matchItem.options.map((option) => {
               const selected = selectedImage === option.image
               const stateClass = matchResult && selected ? (matchResult === 'correct' ? 'selection-button--correct' : 'selection-button--incorrect') : selected ? 'selection-button--selected' : ''
               return (
-                <button className={['selection-button', stateClass].filter(Boolean).join(' ')} type="button" key={option.name} aria-pressed={selected} onClick={() => { if (matchResult === 'correct') return; setSelectedImage(option.image); setMatchResult('') }}>
-                  <img className="selection-image" src={option.image} alt={option.name} />
-                  <span className="selection-word">{option.name}</span>
+                <button className={['selection-button', stateClass].filter(Boolean).join(' ')} type="button" key={option.name} aria-pressed={selected} aria-label={option.name} disabled={Boolean(matchResult)} onClick={() => { if (matchResult) return; setSelectedImage(option.image) }}>
+                  <BookLessonImage className="selection-image" src={option.image} alt={option.name} hideLabel />
                 </button>
               )
             })}

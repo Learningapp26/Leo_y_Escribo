@@ -16,6 +16,7 @@ import {
 import Button from '../components/common/Button'
 import AudioPlaceholderButton from '../components/common/AudioPlaceholderButton'
 import Card from '../components/common/Card'
+import LessonInstruction from '../components/lessons/LessonInstruction'
 import BackButton from '../components/navigation/BackButton'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
@@ -210,10 +211,9 @@ function SubidasResbalonesPage() {
       <header className="board-game-header">
         <span className="text-ui-label">Unidad 2 · Juego de palabras</span>
         <h1 id="board-game-title">Subidas y resbalones de palabras</h1>
-        <p className="text-instruction">Lanza el dado, avanza con tu ficha y supera los retos de cada casilla.</p>
-        <AudioPlaceholderButton>
-          Escuchar instrucciones
-        </AudioPlaceholderButton>
+        <LessonInstruction audioLabel="Escuchar instrucciones">
+          Lanza el dado, avanza con tu ficha y supera los retos de cada casilla.
+        </LessonInstruction>
       </header>
 
       <section className="board-game-layout" aria-label="Tablero de Subidas y resbalones de palabras">

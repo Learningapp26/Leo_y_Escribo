@@ -176,12 +176,13 @@ export async function obtenerResumenProgreso() {
 
     if (registro.actividad === 'leccion-completada') {
       if (!leccionId) continue
+      if (PARTES_REQUERIDAS[leccionId] && !registro.correcto) continue
 
       const parte = registro.detalle?.parte
       if (!parte) {
-        // Los registros antiguos de repaso podían marcar toda la unidad
-        // después de una sola letra. Se comprueban sus grupos más abajo.
-        if (!WORD_PRACTICE_REQUIREMENTS[leccionId]) completadas.add(leccionId)
+        // Las lecciones por partes y los repasos se comprueban más abajo;
+        // un registro general no reemplaza sus actividades pendientes.
+        if (!WORD_PRACTICE_REQUIREMENTS[leccionId] && !PARTES_REQUERIDAS[leccionId]) completadas.add(leccionId)
         continue
       }
 

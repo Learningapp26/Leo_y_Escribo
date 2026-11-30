@@ -1,6 +1,18 @@
+import { hasInverseSyllable } from '../lib/inverseSyllables.js'
+
 // Unidad 2: Sílabas inversas (l, s, n). Páginas 79-84 del libro.
 // Páginas 79/81/83: identificar la sílaba inversa (vocal + consonante).
 // Páginas 80/82/84: actividad de cierre distinta para cada letra.
+
+export const siIntroductionAudio = '/audio/silabas-inversas/instruccion-general.mp3'
+export const siActivitiesInstructionAudio = '/audio/silabas-inversas/instruccion-actividades.mp3'
+export const siCongratulationsAudio = '/audio/silabas-inversas/felicitacion-final.mp3'
+
+// Los archivos pendientes se agregan con estas rutas, sin modificar las páginas.
+const exampleWords = (letter, words) => words.map((word) => ({
+  word,
+  audio: `/audio/silabas-inversas/${letter}/${word.toLocaleLowerCase('es')}.mp3`,
+}))
 
 // ============================================================
 // L — al, el, il, ol, ul (páginas 79-80)
@@ -13,7 +25,7 @@ export const siLCombinations = [
   { syllable: 'ul', audio: '/audio/silabas-inversas/l/silaba-ul.mp3' },
 ]
 
-export const siLExampleWords = ['alma', 'Elsa', 'altar', 'almuerzo', 'olvido']
+export const siLExampleWords = exampleWords('l', ['alma', 'Elsa', 'altar', 'almuerzo', 'olvido'])
 
 export const siLInstructionAudio = '/audio/silabas-inversas/l/instruccion-letra.mp3'
 
@@ -53,6 +65,8 @@ export const siLSoundInstructionAudio =
   '/audio/silabas-inversas/l/instruccion-sonido.mp3'
 
 export const siLReading = {
+  instructionAudio: '/audio/silabas-inversas/l/instruccion-lectura.mp3',
+  selectionInstructionAudio: '/audio/silabas-inversas/l/instruccion-palabras-relato.mp3',
   paragraphs: [
     'Al final de la semana vino el cartero con la carta que esperaba Elmo, el sobrino de mi tía Ilse.',
     'Elmo abrió rápido la carta. La leyó y, de último, brincó por la emoción. Nos dijo:',
@@ -76,7 +90,7 @@ export const siLReadingWords = [
   { word: 'emoción', hasSound: false },
   { word: 'Olga', hasSound: true },
   { word: 'premio', hasSound: false },
-]
+].map((item) => ({ ...item, hasSound: hasInverseSyllable(item.word, 'l') }))
 
 export const siLTraceWords = [
   {
@@ -144,7 +158,7 @@ export const siSCombinations = [
   { syllable: 'us', audio: '/audio/silabas-inversas/s/silaba-us.mp3' },
 ]
 
-export const siSExampleWords = ['este', 'usted', 'oscuro', 'esquina', 'asma', 'espalda']
+export const siSExampleWords = exampleWords('s', ['este', 'usted', 'oscuro', 'esquina', 'asma', 'espalda'])
 
 export const siSInstructionAudio = '/audio/silabas-inversas/s/instruccion-letra.mp3'
 
@@ -183,6 +197,8 @@ export const siSSoundInstructionAudio =
   '/audio/silabas-inversas/s/instruccion-sonido.mp3'
 
 export const siSReading = {
+  instructionAudio: '/audio/silabas-inversas/s/instruccion-lectura.mp3',
+  selectionInstructionAudio: '/audio/silabas-inversas/s/instruccion-palabras-relato.mp3',
   paragraphs: [
     'Estela es una niña que vive en una isla. Ella tiene seis años. Es muy especial.',
     'Estela espera un barco todos los días. Le gusta viajar por el mar hasta que oscurece.',
@@ -198,13 +214,13 @@ export const siSReadingWords = [
   { word: 'niña', hasSound: false },
   { word: 'isla', hasSound: true },
   { word: 'seis', hasSound: true },
-  { word: 'años', hasSound: false },
+  { word: 'años', hasSound: true },
   { word: 'especial', hasSound: true },
   { word: 'barco', hasSound: false },
-  { word: 'días', hasSound: false },
+  { word: 'días', hasSound: true },
   { word: 'ustedes', hasSound: true },
   { word: 'mar', hasSound: false },
-]
+].map((item) => ({ ...item, hasSound: hasInverseSyllable(item.word, 's') }))
 
 export const siSTraceWords = [
   {
@@ -285,7 +301,7 @@ export const siNCombinations = [
   { syllable: 'un', audio: '/audio/silabas-inversas/n/silaba-un.mp3' },
 ]
 
-export const siNExampleWords = ['encontrar', 'inventar', 'andar', 'antes', 'ancho', 'onzas', 'onda']
+export const siNExampleWords = exampleWords('n', ['encontrar', 'inventar', 'andar', 'antes', 'ancho', 'onzas', 'onda'])
 
 export const siNInstructionAudio = '/audio/silabas-inversas/n/instruccion-letra.mp3'
 
@@ -324,6 +340,8 @@ export const siNSoundInstructionAudio =
   '/audio/silabas-inversas/n/instruccion-sonido.mp3'
 
 export const siNReading = {
+  instructionAudio: '/audio/silabas-inversas/n/instruccion-lectura.mp3',
+  selectionInstructionAudio: '/audio/silabas-inversas/n/instruccion-palabras-relato.mp3',
   paragraphs: [
     'Antonio es un niño indígena que vive en La Antigua.',
     'Al salir de la escuela, antes de ir a su casa, entra a la casa de su tío Enrique.',
@@ -345,7 +363,7 @@ export const siNReadingWords = [
   { word: 'encontró', hasSound: true },
   { word: 'insecto', hasSound: true },
   { word: 'once', hasSound: true },
-]
+].map((item) => ({ ...item, hasSound: hasInverseSyllable(item.word, 'n') }))
 
 export const siNTraceWords = [
   {
@@ -420,3 +438,64 @@ export const siNNamePicture = [
 
 export const siNSentenceInstructionAudio =
   '/audio/silabas-inversas/n/instruccion-oraciones.mp3'
+
+
+export const siNNameInstructionAudio = '/audio/silabas-inversas/n/instruccion-nombrar.mp3'
+
+// Configuración compartida; cada cierre conserva el ejercicio propio del libro.
+const activity = (part, config) => ({
+  part,
+  route: `/actividad/silabas-inversas-${part}`,
+  exampleInstructionAudio: `/audio/silabas-inversas/${part}/instruccion-ejemplos.mp3`,
+  reminderAudio: `/audio/silabas-inversas/${part}/recordatorio-mayusculas.mp3`,
+  completionAudio: `/audio/silabas-inversas/${part}/felicitacion-actividad.mp3`,
+  ...config,
+})
+
+export const inverseSyllableActivities = {
+  l: activity('l', {
+    combinations: siLCombinations,
+    examples: siLExampleWords,
+    instructionAudio: siLInstructionAudio,
+    soundImages: siLSoundImages,
+    soundInstructionAudio: siLSoundInstructionAudio,
+    reading: siLReading,
+    readingWords: siLReadingWords,
+    traceWords: siLTraceWords,
+    traceInstructionAudio: siLTraceInstructionAudio,
+    sentenceType: 'blanks',
+    sentences: siLSentences,
+    wordOptions: siLWordOptions,
+    sentenceInstructionAudio: siLSentenceInstructionAudio,
+  }),
+  s: activity('s', {
+    combinations: siSCombinations,
+    examples: siSExampleWords,
+    instructionAudio: siSInstructionAudio,
+    soundImages: siSSoundImages,
+    soundInstructionAudio: siSSoundInstructionAudio,
+    reading: siSReading,
+    readingWords: siSReadingWords,
+    traceWords: siSTraceWords,
+    traceInstructionAudio: siSTraceInstructionAudio,
+    sentenceType: 'images',
+    sentences: siSSentenceMatch,
+    sentenceInstructionAudio: siSSentenceInstructionAudio,
+  }),
+  n: activity('n', {
+    combinations: siNCombinations,
+    examples: siNExampleWords,
+    instructionAudio: siNInstructionAudio,
+    soundImages: siNSoundImages,
+    soundInstructionAudio: siNSoundInstructionAudio,
+    reading: siNReading,
+    readingWords: siNReadingWords,
+    traceWords: siNTraceWords,
+    traceInstructionAudio: siNTraceInstructionAudio,
+    sentenceType: 'choices',
+    sentences: siNSentenceCompletion,
+    sentenceInstructionAudio: siNSentenceInstructionAudio,
+    naming: siNNamePicture,
+    namingInstructionAudio: siNNameInstructionAudio,
+  }),
+}

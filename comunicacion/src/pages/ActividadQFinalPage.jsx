@@ -1,19 +1,30 @@
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { formatLetterGroup } from '../data/lessonLabels'
 import { useEffect, useState } from 'react'
-import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw } from 'lucide-react'
 
 import Button from '../components/common/Button'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import Card from '../components/common/Card'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import StarsCounter from '../components/progress/StarsCounter'
 import { getLessonThemeClass } from '../data/lessonColors'
-import {qFinalWords,qFinalWordsInstructionAudio,qSentenceExercises,qSentenceInstructionAudio,} from '../data/qData'
+import {
+  asQAudio,
+  qFinalCongratulationsAudio,
+  qFinalWords,
+  qFinalWordsInstructionAudio,
+  qSentenceExercises,
+  qSentenceInstructionAudio,
+} from '../data/qData'
+import BookLessonImage from '../components/lessons/BookLessonImage'
 import { playAudio } from '../lib/audioPlayer'
 import { registrarLeccionCompletada, registrarProgreso } from '../lib/progreso'
 import '../styles/selection.css'
 import '../styles/completion.css'
+import '../styles/sound-intro.css'
+import '../styles/q-activities.css'
 import { RewardBurst } from '../components/space/Reward'
 
 const PHASES = ['palabras', 'oraciones']
@@ -33,7 +44,7 @@ function ActividadQFinalPage() {
   const isLastSentence = sentenceIndex === qSentenceExercises.length - 1
 
   const checkAnswer = () => {
-    if (!selectedAnswer) return
+    if (!selectedAnswer || feedback) return
 
     const isCorrect = selectedAnswer === sentence.answer
 
@@ -47,11 +58,12 @@ function ActividadQFinalPage() {
 
     if (isCorrect) {
       setStars((current) => current + 1)
-      playAudio(sentence.completedAudio)
+      if (sentence.completedAudio) playAudio(sentence.completedAudio)
     }
   }
 
   const nextSentence = () => {
+    if (feedback !== 'correct') return
     setSelectedAnswer('')
     setFeedback('')
 
@@ -70,7 +82,7 @@ function ActividadQFinalPage() {
   if (finished) {
     return (
       <main
-        className={`page completion-page ${themeClass}`}
+        className={`page completion-page q-activity-page ${themeClass}`}
         aria-labelledby="q-finished-title"
       >
         <Card className="completion-card">
@@ -90,16 +102,9 @@ function ActividadQFinalPage() {
             label="Estrellas"
           />
 
-          <Button
-            variant="audio"
-            icon={Volume2}
-            fullWidth
-            onClick={() =>
-              playAudio('/audio/lecciones/q/felicitacion-final.mp3')
-            }
-          >
+          <LessonAudioButton audio={asQAudio(qFinalCongratulationsAudio)} fullWidth>
             Escuchar felicitación
-          </Button>
+          </LessonAudioButton>
 
           <Button
             to="/lecciones/unidad/2"
@@ -117,7 +122,7 @@ function ActividadQFinalPage() {
 
   return (
     <main
-      className={`page completion-page ${themeClass}`}
+      className={`page completion-page q-activity-page ${themeClass}`}
       aria-labelledby="q-final-title"
     >
       <BackButton label="Volver a la lección" to="/lecciones/q" />
@@ -147,13 +152,9 @@ function ActividadQFinalPage() {
               Observa cada imagen, lee su nombre y escucha la palabra.
             </p>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qFinalWordsInstructionAudio)}
-            >
+            <LessonAudioButton audio={asQAudio(qFinalWordsInstructionAudio)}>
               Escuchar instrucción
-            </Button>
+            </LessonAudioButton>
           </div>
 
           <div className="selection-options">
@@ -164,14 +165,9 @@ function ActividadQFinalPage() {
                 imageAlt={item.word}
                 title={item.word}
                 footer={
-                  <Button
-                    variant="audio"
-                    icon={Volume2}
-                    fullWidth
-                    onClick={() => playAudio(item.audio)}
-                  >
+                  <LessonAudioButton audio={asQAudio(item.audio)} fullWidth>
                     Escuchar
-                  </Button>
+                  </LessonAudioButton>
                 }
               />
             ))}
@@ -193,31 +189,27 @@ function ActividadQFinalPage() {
         <Card className="completion-card">
           <div className="completion-instructions">
             <p className="text-instruction">
-              Lee y escucha la oración. Después, elige el dibujo que
+              Lee y escucha la oración. Después, elige la palabra que
               completa correctamente la oración.
             </p>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qSentenceInstructionAudio)}
-            >
+            <LessonAudioButton audio={asQAudio(qSentenceInstructionAudio)}>
               Escuchar instrucción
-            </Button>
+            </LessonAudioButton>
           </div>
 
-          <Button
-            variant="audio"
-            size="large"
-            icon={Volume2}
-            onClick={() => playAudio(sentence.sentenceAudio)}
-          >
-            Escuchar oración
-          </Button>
+          {sentence.image && <BookLessonImage key={sentence.image} featured
+            className="q-sentence-clue" src={sentence.image} alt={sentence.imageAlt} />}
 
-          <p className="completion-words-sentence">
-            {sentence.sentence.replace('___', selectedAnswer || '________')}
-          </p>
+          <div className="q-audio-prompt q-audio-prompt--sentence">
+            <LessonAudioButton audio={asQAudio(sentence.sentenceAudio)}
+              className="btn--audio-round sound-intro__audio" aria-label="Escuchar oración">
+              Escuchar oración
+            </LessonAudioButton>
+            <p className="completion-words-sentence">
+              {sentence.sentence.replace('___', selectedAnswer || '________')}
+            </p>
+          </div>
 
           <div className="selection-options">
             {sentence.options.map((option) => {
@@ -240,21 +232,15 @@ function ActividadQFinalPage() {
                     .filter(Boolean)
                     .join(' ')}
                   aria-pressed={selected}
+                  disabled={Boolean(feedback)}
                   onClick={() => {
+                    if (feedback) return
                     setSelectedAnswer(option.name)
                     setFeedback('')
-                    playAudio(option.audio)
+                    if (option.audio) playAudio(option.audio)
                   }}
                 >
-                  <span className="app-card__content">
-                    <img
-                      className="selection-image"
-                      src={option.image}
-                      alt={option.name}
-                    />
-
-                    <span className="selection-word">{option.name}</span>
-                  </span>
+                  <span className="selection-word">{option.name}</span>
                 </Button>
               )
             })}
@@ -268,7 +254,7 @@ function ActividadQFinalPage() {
 
           {feedback === 'retry' && (
             <ActivityFeedback correct={false} message={<>
-              Esa imagen no completa la oración. Escucha de nuevo e
+              Esa palabra no completa la oración. Escucha de nuevo e
               inténtalo otra vez.
             </>} />
           )}

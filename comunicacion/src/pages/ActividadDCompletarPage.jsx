@@ -4,14 +4,18 @@ import {
   ArrowRight,
   Check,
   RotateCcw,
-  Volume2,
 } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonInstruction from '../components/lessons/LessonInstruction'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import {
+  asDAudio,
+  dCompletionInstructionAudio,
+  dJoinInstructionAudio,
   dSyllableJoin,
   dSyllableOptions,
   dWordCompletion,
@@ -24,13 +28,7 @@ import '../styles/completion.css'
 
 const PHASES = ['completar', 'unir']
 
-const rightOptions = [
-  dSyllableJoin[2].second,
-  dSyllableJoin[4].second,
-  dSyllableJoin[0].second,
-  dSyllableJoin[3].second,
-  dSyllableJoin[1].second,
-]
+const rightOptions = [...dSyllableJoin].reverse().map((item) => item.second)
 
 function playIfAvailable(audio) {
   if (audio) playAudio(audio)
@@ -64,7 +62,7 @@ function ActividadDCompletarPage() {
     matchedPairs.length === dSyllableJoin.length
 
   const checkCompletion = () => {
-    if (!selectedSyllable) return
+    if (!selectedSyllable || completionResult) return
     const isCorrect =
       selectedSyllable === currentWord.answer
 
@@ -89,6 +87,7 @@ function ActividadDCompletarPage() {
   }
 
   const nextWord = () => {
+    if (completionResult !== 'correct') return
     setSelectedSyllable('')
     setCompletionResult('')
 
@@ -113,7 +112,7 @@ function ActividadDCompletarPage() {
     })
 
   const checkJoin = () => {
-    if (!selectedLeft || !selectedRight) return
+    if (!selectedLeft || !selectedRight || joinFeedback || isMatched(selectedLeft.id) || isMatched(selectedRight.id)) return
 
     const matchingPair = dSyllableJoin.find(
       (item) =>
@@ -139,10 +138,7 @@ function ActividadDCompletarPage() {
       return
     }
 
-    setMatchedPairs((current) => [
-      ...current,
-      matchingPair.id,
-    ])
+    setMatchedPairs((current) => current.includes(matchingPair.id) ? current : [...current, matchingPair.id])
 
     setCompletedPair(matchingPair)
     setJoinFeedback('correct')
@@ -183,9 +179,9 @@ function ActividadDCompletarPage() {
 
       {phase === 'completar' && (
         <Card className="completion-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={dCompletionInstructionAudio}>
             Escucha la palabra y elige la sílaba que falta.
-          </p>
+          </LessonInstruction>
 
           <img
             className="completion-word-image"
@@ -193,15 +189,7 @@ function ActividadDCompletarPage() {
             alt={currentWord.word}
           />
 
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(currentWord.audio)
-            }
-          >
-            Escuchar {currentWord.word}
-          </Button>
+          <LessonAudioButton audio={asDAudio(currentWord.audio)}>Escuchar palabra</LessonAudioButton>
 
           <p className="completion-word-pattern">
             {visiblePattern}
@@ -241,7 +229,7 @@ function ActividadDCompletarPage() {
                   key={syllable}
                   aria-pressed={isSelected}
                   disabled={
-                    completionResult === 'correct'
+                    Boolean(completionResult)
                   }
                   onClick={() => {
                     setSelectedSyllable(syllable)
@@ -310,13 +298,12 @@ function ActividadDCompletarPage() {
 
       {phase === 'unir' && (
         <Card className="selection-card">
-          <p className="text-instruction">
-            Relaciona las sílabas para formar palabras.
-          </p>
+          <LessonInstruction audio={dJoinInstructionAudio}>
+            Toca una sílaba de cada columna para formar una palabra.
+          </LessonInstruction>
 
-          <p className="text-ui-label">
-            Has formado {matchedPairs.length} de{' '}
-            {dSyllableJoin.length} palabras
+          <p aria-live="polite" className="completion-word-pattern">
+            {selectedLeft?.syllable ?? '__'}{selectedRight?.syllable ?? '__'}
           </p>
 
           <div className="selection-columns">
@@ -347,7 +334,7 @@ function ActividadDCompletarPage() {
                       key={item.first.id}
                       aria-pressed={selected}
                       disabled={
-                        joinFeedback === 'correct'
+                        Boolean(joinFeedback)
                       }
                       onClick={() => {
                         setSelectedLeft(item.first)
@@ -388,7 +375,7 @@ function ActividadDCompletarPage() {
                       key={item.id}
                       aria-pressed={selected}
                       disabled={
-                        joinFeedback === 'correct'
+                        Boolean(joinFeedback)
                       }
                       onClick={() => {
                         setSelectedRight(item)
@@ -404,14 +391,6 @@ function ActividadDCompletarPage() {
             </section>
           </div>
 
-          <p
-            aria-live="polite"
-            className="text-word"
-          >
-            {selectedLeft?.syllable ?? '__'}
-            {selectedRight?.syllable ?? '__'}
-          </p>
-
           {joinFeedback === 'correct' &&
             completedPair && (
               <div className="join-result" role="status">
@@ -420,15 +399,6 @@ function ActividadDCompletarPage() {
                   {completedPair.word}.
                 </>} />
 
-                <img
-                  className="join-result__image"
-                  src={completedPair.image}
-                  alt={`Ilustración de ${completedPair.word}`}
-                />
-
-                <p className="join-result__word">
-                  {completedPair.word}
-                </p>
               </div>
             )}
 
@@ -481,10 +451,6 @@ function ActividadDCompletarPage() {
 
           {isJoinFinished && (
             <>
-              <ActivityFeedback correct message={<>
-                ¡Excelente! Formaste todas las palabras.
-              </>} />
-
               <Button
                 to="/actividad/d-final"
                 icon={ArrowRight}

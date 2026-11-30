@@ -1,3 +1,5 @@
+export const asQAudio = (src) => ({ src, available: Boolean(src) })
+
 export const qReading = {
   title: 'El queso viajero',
   paragraphs: [
@@ -60,26 +62,26 @@ export const qComprehensionQuestions = [
 
 // Fase 1: escuchar la palabra queso y el sonido /q/
 export const qSoundIntro = {
-  instructionAudio: '/audio/lecciones/q/instruccion-sonido-q.mp3',
+  instructionAudio: null /* Pendiente: /audio/lecciones/q/instruccion-sonido-q.mp3 */,
   mainWord: {
     name: 'queso',
     image: '/images/lecciones/q/queso.png',
     audio: '/audio/lecciones/q/queso.mp3',
   },
-  soundAudio: '/audio/lecciones/q/sonido-q.mp3',
+  soundAudio: null /* Pendiente: /audio/lecciones/q/sonido-q.mp3 */,
 }
 
 // Palabras de ejemplo de la página 67 para escuchar y repetir
 export const qSoundExamples = [
-  { word: 'quilete', audio: '/audio/lecciones/q/quilete.mp3' },
-  { word: 'quemada', audio: '/audio/lecciones/q/quemada.mp3' },
-  { word: 'esquina', audio: '/audio/lecciones/q/esquina.mp3' },
+  { word: 'quilete',  audio: null /* Pendiente: /audio/lecciones/q/quilete.mp3 */ },
+  { word: 'quemada',audio: null /* Pendiente: /audio/lecciones/q/quemada.mp3 */ },
+  { word: 'esquina', audio: null /* Pendiente: /audio/lecciones/q/esquina.mp3 */ },
 ]
 
 // Fase 2 (página 66): tocar los dibujos que empiezan con el mismo
 // sonido que queso. quince y quetzal sí comienzan igual; silla y mano no.
 export const qInitialSoundInstructionAudio =
-  '/audio/lecciones/q/instruccion-seleccion-inicial-q.mp3'
+  null /* Pendiente: /audio/lecciones/q/instruccion-seleccion-inicial-q.mp3 */
 
 export const qInitialSoundImages = [
   {
@@ -93,14 +95,14 @@ export const qInitialSoundImages = [
     id: 'quetzal',
     name: 'quetzal',
     image: '/images/lecciones/q/quetzal.png',
-    audio: '/audio/lecciones/q/quetzal.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/quetzal.mp3 */,
     startsWithQ: true,
   },
   {
     id: 'silla',
     name: 'silla',
     image: '/images/lecciones/q/silla.png',
-    audio: '/audio/lecciones/q/silla.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/silla.mp3 */,
     startsWithQ: false,
   },
   {
@@ -113,7 +115,7 @@ export const qInitialSoundImages = [
 ]
 
 export const qMiddleSoundInstructionAudio =
-  '/audio/lecciones/q/instruccion-sonido-silaba-q.mp3'
+  null /* Pendiente: /audio/lecciones/q/instruccion-sonido-silaba-q.mp3 */
 
 export const qMiddleSoundWords = [
   {
@@ -128,14 +130,14 @@ export const qMiddleSoundWords = [
     word: 'tanque',
     syllables: ['tan', 'que'],
     answerIndex: 1,
-    audio: '/audio/lecciones/q/tanque.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/tanque.mp3 */,
   },
   {
     id: 'cheque',
     word: 'cheque',
     syllables: ['che', 'que'],
     answerIndex: 1,
-    audio: '/audio/lecciones/q/cheque.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/cheque.mp3 */,
   },
   {
     id: 'guisquil',
@@ -156,19 +158,21 @@ export const qMiddleSoundWords = [
     word: 'bosque',
     syllables: ['bos', 'que'],
     answerIndex: 1,
-    audio: '/audio/lecciones/q/bosque.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/bosque.mp3 */,
   },
 ]
 
 export const qLetterExplanation =
-  'La letra q siempre está acompañada de una u para que suene, y solo se combina con la e y la i: que, qui. La letra c, cuando se combina con o, a o u, tiene el mismo sonido que la q.'
+  'La q se escribe con una u: que, qui. En estas sílabas, la u no suena. Ca, co y cu tienen el mismo sonido inicial.'
+
+export const qLetterExplanationAudio = null // Pendiente: explicación de la q.
 
 export const qSyllableInstructionAudio =
-  '/audio/lecciones/q/instruccion-silabas-q.mp3'
+  null /* Pendiente: /audio/lecciones/q/instruccion-silabas-q.mp3 */
 
 export const qSyllableAudios = {
-  que: '/audio/lecciones/q/silaba-que.mp3',
-  qui: '/audio/lecciones/q/silaba-qui.mp3',
+  que: '/audio/lecciones/enie/silaba-que.mp3',
+  qui: null /* Pendiente: /audio/lecciones/q/silaba-qui.mp3 */,
 }
 
 // Página 67: quilete, quemada y Quique (esquina no se usa aquí porque
@@ -179,27 +183,27 @@ export const qSyllableImageExercises = [
     word: 'quilete',
     syllable: 'qui',
     image: '/images/lecciones/q/quilete.png',
-    audio: '/audio/lecciones/q/quilete.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/quilete.mp3 */,
   },
   {
     id: 'quemada',
     word: 'quemada',
     syllable: 'que',
     image: '/images/lecciones/q/quemada.png',
-    audio: '/audio/lecciones/q/quemada.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/quemada.mp3 */,
   },
   {
     id: 'quique',
     word: 'Quique',
     syllable: 'qui',
     image: '/images/lecciones/q/quique.png',
-    audio: '/audio/lecciones/q/quique.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/quique.mp3 */,
     isProperNoun: true,
   },
 ]
 
 export const qDiscriminationInstructionAudio =
-  '/audio/lecciones/q/instruccion-discriminar-silabas-q.mp3'
+  null /* Pendiente: /audio/lecciones/q/instruccion-discriminar-silabas-q.mp3 */
 
 export const qDiscriminationExercises = [
   {
@@ -249,7 +253,7 @@ export const qDiscriminationExercises = [
 // dos opciones para cada dibujo. Repasa ca, co, cu, que y qui juntas,
 // tal como en el libro.
 export const qCompletionInstructionAudio =
-  '/audio/lecciones/q/instruccion-completar-palabras-q.mp3'
+  null /* Pendiente: /audio/lecciones/q/instruccion-completar-palabras-q.mp3 */
 
 export const qCompletionExercises = [
   {
@@ -259,7 +263,7 @@ export const qCompletionExercises = [
     word: 'conejo',
     answer: 'co',
     options: ['que', 'co'],
-    audio: '/audio/lecciones/q/conejo.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/conejo.mp3 */,
   },
   {
     id: 'quita',
@@ -268,7 +272,7 @@ export const qCompletionExercises = [
     word: 'quita',
     answer: 'qui',
     options: ['qui', 'cu'],
-    audio: '/audio/lecciones/q/quita.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/quita.mp3 */,
   },
   {
     id: 'cuna',
@@ -286,7 +290,7 @@ export const qCompletionExercises = [
     word: 'raqueta',
     answer: 'que',
     options: ['ca', 'que'],
-    audio: '/audio/lecciones/q/raqueta.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/raqueta.mp3 */,
   },
   {
     id: 'caballo',
@@ -311,7 +315,7 @@ export const qCompletionExercises = [
 // Fase 2 (página 69, segundo bloque): unir sílabas para formar
 // palabras. que+ma=quema, que+so=queso, qui+ta=quita, qui+se=quise.
 export const qJoinInstructionAudio =
-  '/audio/lecciones/q/instruccion-unir-silabas-q.mp3'
+  null /* Pendiente: /audio/lecciones/q/instruccion-unir-silabas-q.mp3 */
 
 export const qJoinExercises = [
   {
@@ -322,7 +326,7 @@ export const qJoinExercises = [
     answer: 'ma',
     options: ['ma', 'so', 'ta'],
     word: 'quema',
-    audio: '/audio/lecciones/q/quema.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/quema.mp3 */,
   },
   {
     id: 'queso-unir',
@@ -342,7 +346,7 @@ export const qJoinExercises = [
     answer: 'ta',
     options: ['ma', 'ta', 'se'],
     word: 'quita',
-    audio: '/audio/lecciones/q/quita.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/quita.mp3 */,
   },
   {
     id: 'quise',
@@ -352,7 +356,7 @@ export const qJoinExercises = [
     answer: 'se',
     options: ['so', 'ta', 'se'],
     word: 'quise',
-    audio: '/audio/lecciones/q/quise.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/quise.mp3 */,
   },
 ]
 
@@ -361,24 +365,24 @@ export const qJoinExercises = [
 
 // Fase 1: repasar palabras con q (Paquita, paquete, mosquito)
 export const qFinalWordsInstructionAudio =
-  '/audio/lecciones/q/instruccion-palabras-finales-q.mp3'
+  null /* Pendiente: /audio/lecciones/q/instruccion-palabras-finales-q.mp3 */
 
 export const qFinalWords = [
   {
     word: 'Paquita',
     image: '/images/lecciones/q/paquita.png',
-    audio: '/audio/lecciones/q/paquita.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/paquita.mp3 */,
     isProperNoun: true,
   },
   {
     word: 'paquete',
     image: '/images/lecciones/q/paquete.png',
-    audio: '/audio/lecciones/q/paquete.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/paquete.mp3 */,
   },
   {
     word: 'mosquito',
     image: '/images/lecciones/q/mosquito.png',
-    audio: '/audio/lecciones/q/mosquito.mp3',
+    audio: null /* Pendiente: /audio/lecciones/q/mosquito.mp3 */,
   },
 ]
 
@@ -386,53 +390,57 @@ export const qFinalWords = [
 // oraciones a la línea según la imagen. Aquí se adapta a elegir la
 // palabra con q que completa cada oración, entre dos imágenes.
 export const qSentenceInstructionAudio =
-  '/audio/lecciones/q/instruccion-oraciones-q.mp3'
+  null /* Pendiente: /audio/lecciones/q/instruccion-oraciones-q.mp3 */
 
 export const qSentenceExercises = [
   {
     id: 'mosquitos-pican',
     sentence: 'Los ___ me pican.',
     answer: 'mosquitos',
-    sentenceAudio: '/audio/lecciones/q/oracion-los-mosquitos.mp3',
-    completedAudio: '/audio/lecciones/q/los-mosquitos-me-pican.mp3',
+    sentenceAudio: null /* Pendiente: /audio/lecciones/q/oracion-los-mosquitos.mp3 */,
+    completedAudio: null /* Pendiente: /audio/lecciones/q/los-mosquitos-me-pican.mp3 */,
     options: [
       {
         name: 'mosquitos',
         image: '/images/lecciones/q/mosquito.png',
-        audio: '/audio/lecciones/q/mosquito.mp3',
+        audio: null /* Pendiente: /audio/lecciones/q/mosquito.mp3 */,
       },
       {
         name: 'perros',
         image: '/images/lecciones/q/perro.png',
-        audio: '/audio/lecciones/q/perro.mp3',
+        audio: null /* Pendiente: /audio/lecciones/q/perro.mp3 */,
       },
     ],
   },
   {
     id: 'quique-raqueta',
+    image: '/images/lecciones/q/raqueta.png',
+    imageAlt: 'Imagen de referencia: raqueta',
     sentence: 'Quique usa la ___.',
     answer: 'raqueta',
-    sentenceAudio: '/audio/lecciones/q/oracion-quique-usa.mp3',
-    completedAudio: '/audio/lecciones/q/quique-usa-la-raqueta.mp3',
+    sentenceAudio: null /* Pendiente: /audio/lecciones/q/oracion-quique-usa.mp3 */,
+    completedAudio: null /* Pendiente: /audio/lecciones/q/quique-usa-la-raqueta.mp3 */,
     options: [
       {
         name: 'pelota',
         image: '/images/lecciones/q/pelota.png',
-        audio: '/audio/lecciones/q/pelota.mp3',
+        audio: null /* Pendiente: /audio/lecciones/q/pelota.mp3 */,
       },
       {
         name: 'raqueta',
         image: '/images/lecciones/q/raqueta.png',
-        audio: '/audio/lecciones/q/raqueta.mp3',
+        audio: null /* Pendiente: /audio/lecciones/q/raqueta.mp3 */,
       },
     ],
   },
   {
     id: 'queli-queso',
+    image: '/images/lecciones/q/queso.png',
+    imageAlt: 'Imagen de referencia: queso',
     sentence: 'Queli come ___.',
     answer: 'queso',
-    sentenceAudio: '/audio/lecciones/q/oracion-queli-come.mp3',
-    completedAudio: '/audio/lecciones/q/queli-come-queso.mp3',
+    sentenceAudio: null /* Pendiente: /audio/lecciones/q/oracion-queli-come.mp3 */,
+    completedAudio: null /* Pendiente: /audio/lecciones/q/queli-come-queso.mp3 */,
     options: [
       {
         name: 'queso',
@@ -442,27 +450,31 @@ export const qSentenceExercises = [
       {
         name: 'pan',
         image: '/images/lecciones/q/pan.png',
-        audio: '/audio/lecciones/q/pan.mp3',
+        audio: null /* Pendiente: /audio/lecciones/q/pan.mp3 */,
       },
     ],
   },
   {
     id: 'queta-quiletes',
+    image: '/images/lecciones/q/quiletes.png',
+    imageAlt: 'Imagen de referencia: quiletes',
     sentence: 'Queta corta los ___.',
     answer: 'quiletes',
-    sentenceAudio: '/audio/lecciones/q/oracion-queta-corta.mp3',
-    completedAudio: '/audio/lecciones/q/queta-corta-los-quiletes.mp3',
+    sentenceAudio: null /* Pendiente: /audio/lecciones/q/oracion-queta-corta.mp3 */,
+    completedAudio: null /* Pendiente: /audio/lecciones/q/queta-corta-los-quiletes.mp3 */,
     options: [
       {
         name: 'tomates',
         image: '/images/lecciones/q/tomates.png',
-        audio: '/audio/lecciones/q/tomates.mp3',
+        audio: null /* Pendiente: /audio/lecciones/q/tomates.mp3 */,
       },
       {
         name: 'quiletes',
         image: '/images/lecciones/q/quiletes.png',
-        audio: '/audio/lecciones/q/quiletes.mp3',
+        audio: null /* Pendiente: /audio/lecciones/q/quiletes.mp3 */,
       },
     ],
   },
 ]
+
+export const qFinalCongratulationsAudio = null // Pendiente: felicitación de la lección Q.

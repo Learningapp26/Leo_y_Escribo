@@ -1,4 +1,5 @@
 .board-game-page {
+  --board-game-panel: color-mix(in srgb, var(--lesson-secondary) 70%, #dfcdbf);
   gap: var(--space-lg);
   background: var(--lesson-background);
 }
@@ -7,7 +8,7 @@
   padding: var(--space-lg) var(--space-xl);
   border: 2px solid var(--lesson-border);
   border-radius: var(--radius-lg);
-  background: var(--lesson-surface);
+  background: var(--board-game-panel);
   box-shadow: var(--shadow-sm);
   text-align: center;
 }
@@ -16,6 +17,26 @@
 .board-game-header p {
   max-width: 50rem;
   margin-inline: auto;
+}
+
+.board-game-header .selection-instructions {
+  margin: var(--space-lg) auto 0;
+}
+
+.board-game-header,
+.board-game-turn,
+.board-game-challenge,
+.board-game-finish-card {
+  color: #111;
+}
+
+.board-game-page .board-game-header h1,
+.board-game-page .board-game-header .text-ui-label,
+.board-game-page .board-game-header .selection-instructions > .text-instruction,
+.board-game-page .board-game-challenge h2,
+.board-game-page .board-game-challenge .text-ui-label,
+.board-game-page .board-game-finish-card h1 {
+  color: #111;
 }
 
 .board-game-layout {
@@ -119,24 +140,24 @@
   padding: var(--space-xl);
   border: 2px solid var(--lesson-border);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, var(--lesson-surface), color-mix(in srgb, var(--lesson-secondary) 20%, var(--lesson-surface)));
+  background: linear-gradient(180deg, var(--board-game-panel), color-mix(in srgb, var(--lesson-secondary) 60%, #d6c1b2));
   box-shadow: var(--shadow-sm);
   text-align: center;
 }
 
 .board-game-turn--slide {
   border-color: var(--color-retry);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent-soft) 42%, var(--lesson-surface)), var(--lesson-surface));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent-soft) 42%, var(--board-game-panel)), var(--board-game-panel));
 }
 
 .board-game-turn--ladder {
   border-color: var(--color-success);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-support) 46%, var(--lesson-surface)), var(--lesson-surface));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-support) 46%, var(--board-game-panel)), var(--board-game-panel));
 }
 
 .board-game-turn--challenge {
   border-color: var(--lesson-primary);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--lesson-accent) 20%, var(--lesson-surface)), var(--lesson-surface));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lesson-accent) 20%, var(--board-game-panel)), var(--board-game-panel));
 }
 
 .board-game-turn p { min-height: 4.8rem; }
@@ -148,7 +169,7 @@
   place-items: center;
   border: 3px solid var(--lesson-primary);
   border-radius: var(--radius-md);
-  color: var(--lesson-primary);
+  color: #111;
   background: color-mix(in srgb, var(--lesson-secondary) 28%, var(--lesson-surface));
 }
 
@@ -187,7 +208,7 @@
   align-items: center;
   gap: var(--space-lg);
   border: 2px solid var(--lesson-border);
-  background: var(--lesson-surface);
+  background: var(--board-game-panel);
   box-shadow: var(--shadow-md);
   text-align: center;
 }
@@ -202,7 +223,7 @@
 .board-game-challenge__heading > svg { width: 2.5rem; height: 2.5rem; color: var(--lesson-primary); }
 .board-game-challenge__heading h2 { margin-top: var(--space-xs); }
 .board-game-challenge__image { width: min(13rem, 100%); height: 10rem; object-fit: contain; }
-.board-game-challenge__hint { max-width: 40rem; color: var(--lesson-text); }
+.board-game-challenge__hint { max-width: 40rem; color: #111; }
 
 .board-game-choices {
   display: grid;
@@ -264,4 +285,30 @@
   .board-square { min-height: 5.25rem; }
   .board-square__destination { font-size: 0.7rem; }
   .board-game-choices { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .board-game-header .selection-instructions {
+    grid-template-columns: 44px minmax(0, 1fr) 52px;
+    gap: 8px;
+  }
+
+  .board-game-header .selection-instructions::before {
+    display: block;
+    width: 44px;
+    height: 64px;
+  }
+
+  .board-game-page .board-game-header .selection-instructions > p.text-instruction {
+    grid-column: 2;
+    padding: 12px;
+    font-size: 18px;
+  }
+
+  .board-game-header .selection-instructions > .btn--audio {
+    grid-column: 3;
+    width: 52px;
+    height: 52px;
+    min-height: 52px;
+  }
 }

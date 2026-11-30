@@ -389,10 +389,12 @@ function ActividadPrSonidosPage() {
                 <img
                   className="selection-image"
                   src={item.image}
-                  alt={item.text}
+                  alt="Ilustración del trabalenguas"
                 />
 
-                <span className="selection-word">{item.text}</span>
+                {(Array.isArray(item.text) ? item.text : [item.text]).map((line, index) => (
+                  <span className="selection-word" key={index}>{line}</span>
+                ))}
 
                 <Button
                   variant="audio"

@@ -26,6 +26,7 @@ import { registrarProgreso } from '../lib/progreso'
 import '../styles/selection.css'
 import '../styles/syllables.css'
 import '../styles/completion.css'
+import '../styles/syllable-reading.css'
 
 const PHASES = ['letra', 'buscar', 'completar', 'banco']
 
@@ -439,16 +440,16 @@ function ActividadPlSilabasPage() {
             </Button>
           </div>
 
-          <span className="text-syllable">{bankItem.syllable}</span>
-
-          <Button
-            variant="audio"
-            size="large"
-            icon={Volume2}
-            onClick={() => playAudio(bankItem.syllableAudio)}
-          >
-            Escuchar la sílaba {bankItem.syllable}
-          </Button>
+          <div className="syllable-reading__row">
+            <Button
+              variant="audio"
+              className="btn--audio-round sound-intro__audio"
+              icon={Volume2}
+              aria-label={`Escuchar la sílaba ${bankItem.syllable}`}
+              onClick={() => playAudio(bankItem.syllableAudio)}
+            />
+            <span className="text-syllable">{bankItem.syllable}</span>
+          </div>
 
           <div className="selection-options">
             {bankItem.options.map((word) => {

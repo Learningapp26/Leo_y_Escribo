@@ -1,16 +1,19 @@
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { useState } from 'react'
-import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw } from 'lucide-react'
 
 import Button from '../components/common/Button'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import Card from '../components/common/Card'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
+  asQAudio,
   qDiscriminationExercises,
   qDiscriminationInstructionAudio,
   qLetterExplanation,
+  qLetterExplanationAudio,
   qSyllableAudios,
   qSyllableImageExercises,
   qSyllableInstructionAudio,
@@ -18,6 +21,8 @@ import {
 import { playAudio } from '../lib/audioPlayer'
 import { registrarProgreso } from '../lib/progreso'
 import '../styles/selection.css'
+import '../styles/sound-intro.css'
+import '../styles/q-activities.css'
 
 const PHASES = ['reconocer', 'discriminar']
 const syllableOptions = ['que', 'qui']
@@ -44,7 +49,7 @@ function ActividadQSilabasPage() {
     discriminationIndex === qDiscriminationExercises.length - 1
 
   const checkImageSyllable = () => {
-    if (!selectedSyllable) return
+    if (!selectedSyllable || imageFeedback) return
 
     const isCorrect = selectedSyllable === imageExercise.syllable
 
@@ -62,6 +67,7 @@ function ActividadQSilabasPage() {
   }
 
   const nextImageExercise = () => {
+    if (imageFeedback !== 'correct') return
     setSelectedSyllable('')
     setImageFeedback('')
 
@@ -74,9 +80,9 @@ function ActividadQSilabasPage() {
   }
 
   const toggleDiscriminationItem = (item) => {
-    if (discriminationFeedback === 'correct') return
+    if (discriminationFeedback) return
 
-    playAudio(qSyllableAudios[item.syllable])
+    if (qSyllableAudios[item.syllable]) playAudio(qSyllableAudios[item.syllable])
     setDiscriminationFeedback('')
 
     setSelectedItemIds((current) =>
@@ -87,6 +93,7 @@ function ActividadQSilabasPage() {
   }
 
   const checkDiscrimination = () => {
+    if (!selectedItemIds.length || discriminationFeedback) return
     const answers = discriminationExercise.answerIds
 
     const isCorrect =
@@ -118,7 +125,7 @@ function ActividadQSilabasPage() {
 
   return (
     <main
-      className={`page selection-page ${themeClass}`}
+      className={`page selection-page q-activity-page ${themeClass}`}
       aria-labelledby="q-silabas-title"
     >
       <BackButton label="Volver a la lección" to="/lecciones/q" />
@@ -136,154 +143,148 @@ function ActividadQSilabasPage() {
       />
 
       {phase === 'reconocer' && (
-        <Card className="selection-card">
-          <div className="selection-instructions">
-            <p className="text-instruction">{qLetterExplanation}</p>
+        <>
+          <Card className="selection-card q-letter-explanation">
+            <h2>Conoce la Q</h2>
+            <div className="selection-instructions">
+              <p className="text-instruction">{qLetterExplanation}</p>
+              <LessonAudioButton audio={asQAudio(qLetterExplanationAudio)}>Escuchar explicación</LessonAudioButton>
+            </div>
+          </Card>
+          <Card className="selection-card">
+            <div className="selection-instructions">
+              <p className="text-instruction">
+                Observa la imagen, escucha la palabra y selecciona la sílaba
+                con la que comienza.
+              </p>
 
-            <p className="text-instruction">
-              Observa la imagen, escucha la palabra y selecciona la sílaba
-              con la que comienza.
-            </p>
+              <LessonAudioButton audio={asQAudio(qSyllableInstructionAudio)}>
+                Escuchar instrucción
+              </LessonAudioButton>
+            </div>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qSyllableInstructionAudio)}
-            >
-              Escuchar instrucción
-            </Button>
-          </div>
+            <img
+              className="selection-image selection-image--featured"
+              src={imageExercise.image}
+              alt={imageExercise.word}
+            />
 
-          <img
-            className="selection-image selection-image--featured"
-            src={imageExercise.image}
-            alt={imageExercise.word}
-          />
+            {imageFeedback === 'correct' && <span className="text-word">{imageExercise.word}</span>}
 
-          <span className="text-word">{imageExercise.word}</span>
+            <LessonAudioButton audio={asQAudio(imageExercise.audio)}>
+              Escuchar palabra
+            </LessonAudioButton>
 
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() => playAudio(imageExercise.audio)}
-          >
-            Escuchar palabra
-          </Button>
+            <div className="selection-options">
+              {syllableOptions.map((syllable) => {
+                const selected = selectedSyllable === syllable
 
-          <div className="selection-options">
-            {syllableOptions.map((syllable) => {
-              const selected = selectedSyllable === syllable
+                const stateClass =
+                  selected && imageFeedback === 'correct'
+                    ? 'selection-button--correct'
+                    : selected && imageFeedback === 'retry'
+                      ? 'selection-button--incorrect'
+                      : selected
+                        ? 'selection-button--selected'
+                        : ''
 
-              const stateClass =
-                selected && imageFeedback === 'correct'
-                  ? 'selection-button--correct'
-                  : selected && imageFeedback === 'retry'
-                    ? 'selection-button--incorrect'
-                    : selected
-                      ? 'selection-button--selected'
-                      : ''
+                return (
+                  <Button
+                    key={syllable}
+                    variant="secondary"
+                    className={['selection-button', stateClass]
+                      .filter(Boolean)
+                      .join(' ')}
+                    aria-pressed={selected}
+                    disabled={Boolean(imageFeedback)}
+                    onClick={() => {
+                      if (imageFeedback) return
+                      setSelectedSyllable(syllable)
+                      setImageFeedback('')
+                      if (qSyllableAudios[syllable]) playAudio(qSyllableAudios[syllable])
+                    }}
+                  >
+                    <span className="selection-word">{syllable}</span>
+                  </Button>
+                )
+              })}
+            </div>
 
-              return (
-                <Button
-                  key={syllable}
-                  variant="secondary"
-                  className={['selection-button', stateClass]
-                    .filter(Boolean)
-                    .join(' ')}
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setSelectedSyllable(syllable)
-                    setImageFeedback('')
-                    playAudio(qSyllableAudios[syllable])
-                  }}
-                >
-                  <span className="selection-word">{syllable}</span>
-                </Button>
-              )
-            })}
-          </div>
+            {imageFeedback === 'correct' && (
+              <ActivityFeedback correct message={<>
+                ¡Correcto! {imageExercise.word} comienza con{' '}
+                {imageExercise.syllable}.
+              </>} />
+            )}
 
-          {imageFeedback === 'correct' && (
-            <ActivityFeedback correct message={<>
-              ¡Correcto! {imageExercise.word} comienza con{' '}
-              {imageExercise.syllable}.
-            </>} />
-          )}
+            {imageFeedback === 'retry' && (
+              <ActivityFeedback correct={false} message={<>
+                Escucha la palabra otra vez y prueba con otra sílaba.
+              </>} />
+            )}
 
-          {imageFeedback === 'retry' && (
-            <ActivityFeedback correct={false} message={<>
-              Escucha la palabra otra vez y prueba con otra sílaba.
-            </>} />
-          )}
+            {!imageFeedback && (
+              <Button
+                icon={Check}
+                size="large"
+                fullWidth
+                disabled={!selectedSyllable}
+                onClick={checkImageSyllable}
+              >
+                Comprobar
+              </Button>
+            )}
 
-          {!imageFeedback && (
-            <Button
-              icon={Check}
-              size="large"
-              fullWidth
-              disabled={!selectedSyllable}
-              onClick={checkImageSyllable}
-            >
-              Comprobar
-            </Button>
-          )}
+            {imageFeedback === 'retry' && (
+              <Button
+                variant="retry"
+                icon={RotateCcw}
+                size="large"
+                fullWidth
+                onClick={() => {
+                  setSelectedSyllable('')
+                  setImageFeedback('')
+                }}
+              >
+                Intentar nuevamente
+              </Button>
+            )}
 
-          {imageFeedback === 'retry' && (
-            <Button
-              variant="retry"
-              icon={RotateCcw}
-              size="large"
-              fullWidth
-              onClick={() => {
-                setSelectedSyllable('')
-                setImageFeedback('')
-              }}
-            >
-              Intentar nuevamente
-            </Button>
-          )}
-
-          {imageFeedback === 'correct' && (
-            <Button
-              icon={ArrowRight}
-              iconPosition="right"
-              size="large"
-              fullWidth
-              onClick={nextImageExercise}
-            >
-              {isLastImage ? 'Continuar' : 'Siguiente palabra'}
-            </Button>
-          )}
-        </Card>
+            {imageFeedback === 'correct' && (
+              <Button
+                icon={ArrowRight}
+                iconPosition="right"
+                size="large"
+                fullWidth
+                onClick={nextImageExercise}
+              >
+                {isLastImage ? 'Continuar' : 'Siguiente palabra'}
+              </Button>
+            )}
+          </Card>
+        </>
       )}
 
       {phase === 'discriminar' && (
         <Card className="selection-card">
           <div className="selection-instructions">
             <p className="text-instruction">
-              Busca en la fila todas las sílabas iguales a{' '}
-              <strong>{discriminationExercise.target}</strong> y tócalas.
+              Toca todas las sílabas{' '}
+              <strong className="q-highlight-syllable">{discriminationExercise.target}</strong> que encuentres.
             </p>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qDiscriminationInstructionAudio)}
-            >
+            <LessonAudioButton audio={asQAudio(qDiscriminationInstructionAudio)}>
               Escuchar instrucción
-            </Button>
+            </LessonAudioButton>
           </div>
 
-          <Button
-            variant="audio"
-            size="large"
-            icon={Volume2}
-            onClick={() =>
-              playAudio(qSyllableAudios[discriminationExercise.target])
-            }
-          >
-            Escuchar {discriminationExercise.target}
-          </Button>
+          <div className="q-audio-prompt">
+            <LessonAudioButton audio={asQAudio(qSyllableAudios[discriminationExercise.target])}
+              className="btn--audio-round sound-intro__audio" aria-label={`Escuchar ${discriminationExercise.target}`}>
+              Escuchar
+            </LessonAudioButton>
+            <span className="text-syllable">{discriminationExercise.target}</span>
+          </div>
 
           <div className="selection-options">
             {discriminationExercise.items.map((item) => {
@@ -313,6 +314,7 @@ function ActividadQSilabasPage() {
                     .filter(Boolean)
                     .join(' ')}
                   aria-pressed={selected}
+                  disabled={Boolean(discriminationFeedback)}
                   onClick={() => toggleDiscriminationItem(item)}
                 >
                   <span className="selection-word">{item.syllable}</span>

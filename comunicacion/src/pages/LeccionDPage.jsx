@@ -1,42 +1,18 @@
 import { getLessonHeading } from '../data/lessonLabels'
-import { useState } from 'react'
-import {ArrowRight,Images,ListMusic,PenLine,Sparkles,Volume2,} from 'lucide-react'
+import { ArrowRight, Images, ListMusic, PenLine, Sparkles } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
 import BackButton from '../components/navigation/BackButton'
 import { getLessonThemeClass } from '../data/lessonColors'
-import {dComprehensionQuestions,dOralQuestion,dReading,} from '../data/dLectura'
-import { playAudio } from '../lib/audioPlayer'
+import { dComprehensionQuestions, dReading } from '../data/dLectura'
+import { dActivitiesInstructionAudio } from '../data/dActivities'
+import LessonInstruction from '../components/lessons/LessonInstruction'
 import '../styles/reading.css'
 import StoryCard from '../components/lessons/StoryCard'
 
 function LeccionDPage() {
   const themeClass = getLessonThemeClass('d')
-
-  const [answers, setAnswers] = useState({})
-  const [checkedQuestions, setCheckedQuestions] = useState({})
-
-  const handleSelectAnswer = (questionId, answer) => {
-    setAnswers((previous) => ({
-      ...previous,
-      [questionId]: answer,
-    }))
-
-    setCheckedQuestions((previous) => ({
-      ...previous,
-      [questionId]: false,
-    }))
-  }
-
-  const handleCheckAnswer = (question) => {
-    if (!answers[question.id]) return
-
-    setCheckedQuestions((previous) => ({
-      ...previous,
-      [question.id]: true,
-    }))
-  }
 
   return (
     <main
@@ -50,20 +26,9 @@ function LeccionDPage() {
 
         <h1 id="d-lesson-title">{getLessonHeading('d')}</h1>
 
-        <div className="selection-instructions">
-          <p className="text-instruction">
-            Escucha la historia con atención y descubre el sonido de la letra D.
-          </p>
-
-          <Button
-            variant="audio"
-            size="large"
-            icon={Volume2}
-            onClick={() => playAudio(dReading.instructionAudio)}
-          >
-            Escuchar instrucción
-          </Button>
-        </div>
+        <LessonInstruction audio={dReading.instructionAudio}>
+          Escucha la historia con atención y descubre el sonido de la letra D.
+        </LessonInstruction>
       </header>
 
       <StoryCard lessonId="d" title={dReading.title} paragraphs={dReading.paragraphs} image={dReading.image} imageAlt={dReading.imageAlt} audio={dReading.readingAudio} />
@@ -72,92 +37,19 @@ function LeccionDPage() {
         className="comprehension-section"
         aria-labelledby="d-comprehension-title"
       >
-        <h2 id="d-comprehension-title">
-          Comprendamos el cuento
-        </h2>
-
+        <h2 id="d-comprehension-title">Conversemos</h2>
         <p className="text-instruction">
-          Escoge la respuesta correcta para cada pregunta.
+          Estas preguntas se trabajan de forma oral, guiadas por la maestra.
+          No es necesario responderlas por escrito.
         </p>
-
         <div className="comprehension-grid">
-          {dComprehensionQuestions.map((question, index) => {
-            const selectedAnswer = answers[question.id]
-            const wasChecked = checkedQuestions[question.id]
-            const isCorrect =
-              selectedAnswer === question.correctAnswer
-
-            return (
-              <Card
-                className="comprehension-grid__item"
-                key={question.id}
-              >
-                <span
-                  className="comprehension-list__number"
-                  aria-hidden="true"
-                >
-                  {index + 1}
-                </span>
-
-                <p className="text-reading">
-                  {question.question}
-                </p>
-
-                <div className="comprehension-options">
-                  {question.options.map((option) => (
-                    <button
-                      type="button"
-                      key={option}
-                      className={
-                        selectedAnswer === option
-                          ? 'comprehension-option comprehension-option--selected'
-                          : 'comprehension-option'
-                      }
-                      onClick={() =>
-                        handleSelectAnswer(question.id, option)
-                      }
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-
-                <Button
-                  onClick={() => handleCheckAnswer(question)}
-                  disabled={!selectedAnswer}
-                >
-                  Comprobar
-                </Button>
-
-                {wasChecked && (
-                  <p
-                    className={
-                      isCorrect
-                        ? 'comprehension-feedback comprehension-feedback--correct'
-                        : 'comprehension-feedback comprehension-feedback--incorrect'
-                    }
-                  >
-                    {isCorrect
-                      ? '¡Muy bien!'
-                      : 'Intenta nuevamente.'}
-                  </p>
-                )}
-              </Card>
-            )
-          })}
+          {dComprehensionQuestions.map((question, index) => (
+            <Card className="comprehension-grid__item" key={question}>
+              <span className="comprehension-list__number" aria-hidden="true">{index + 1}</span>
+              <p className="text-reading">{question}</p>
+            </Card>
+          ))}
         </div>
-
-        <Card className="comprehension-grid__item">
-          <h3>Ahora conversemos</h3>
-
-          <p className="text-reading">
-            {dOralQuestion}
-          </p>
-
-          <p className="text-instruction">
-            Comenta tu respuesta con tu maestra y tus compañeros.
-          </p>
-        </Card>
       </section>
 
       <section aria-labelledby="d-activities-title">

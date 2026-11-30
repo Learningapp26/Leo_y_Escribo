@@ -181,7 +181,7 @@ export const plWordCompletion = [
   {
     id: 'plomero',
     word: 'plomero',
-    pattern: '__mero',
+    pattern: '___mero',
     image: '/images/lecciones/pl/plomero.png',
     audio: '/audio/lecciones/pl/plomero.mp3',
     answer: 'plo',
@@ -189,7 +189,7 @@ export const plWordCompletion = [
   {
     id: 'platano',
     word: 'plátano',
-    pattern: '__tano',
+    pattern: '___tano',
     image: '/images/lecciones/pl/platano.png',
     audio: '/audio/lecciones/pl/platano.mp3',
     answer: 'pla',
@@ -197,7 +197,7 @@ export const plWordCompletion = [
   {
     id: 'soplete',
     word: 'soplete',
-    pattern: 'so__te',
+    pattern: 'so___te',
     image: '/images/lecciones/pl/soplete.png',
     audio: '/audio/lecciones/pl/soplete.mp3',
     answer: 'ple',
@@ -205,7 +205,7 @@ export const plWordCompletion = [
   {
     id: 'plumero',
     word: 'plumero',
-    pattern: '__mero',
+    pattern: '___mero',
     image: '/images/lecciones/pl/plumero.png',
     audio: '/audio/lecciones/pl/plumero.mp3',
     answer: 'plu',

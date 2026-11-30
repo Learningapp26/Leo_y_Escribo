@@ -1,6 +1,6 @@
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { fillBlank } from '../lib/fillBlank'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
 
 import Button from '../components/common/Button'
@@ -38,27 +38,32 @@ function ActividadPlFinalPage() {
   const themeClass = getLessonThemeClass('pl')
 
   // Fase 1: formar palabras — "pla" + terminación del banco
-  const [joinIndex, setJoinIndex] = useState(0)
+  const [formedWordIds, setFormedWordIds] = useState([])
   const [selectedEnding, setSelectedEnding] = useState('')
   const [joinFeedback, setJoinFeedback] = useState('')
 
-  const joinItem = plSyllableJoin[joinIndex]
-  const isLastJoin = joinIndex === plSyllableJoin.length - 1
+  const answerLock = useRef(false)
+  const joinItem = plSyllableJoin.find((item) => item.answer === selectedEnding) ?? plSyllableJoin[0]
+  const isLastJoin = formedWordIds.length === plSyllableJoin.length
 
   const pickEnding = (ending) => {
-    if (joinFeedback === 'correct') return
+    if (joinFeedback || plSyllableJoin.some((item) => item.answer === ending && formedWordIds.includes(item.id))) return
 
     setJoinFeedback('')
     setSelectedEnding(ending)
   }
 
   const checkJoin = () => {
-    if (!selectedEnding) return
+    if (!selectedEnding || joinFeedback || answerLock.current) return
 
-    const isCorrect = selectedEnding === joinItem.answer
+    const formedItem = plSyllableJoin.find((item) => fillBlank(item.pattern, selectedEnding) === item.word)
+    if (formedItem && formedWordIds.includes(formedItem.id)) return
+    answerLock.current = true
+    const isCorrect = Boolean(formedItem)
 
     if (isCorrect) {
-      playAudio(joinItem.wordAudio)
+      playAudio(formedItem.wordAudio)
+      setFormedWordIds((current) => current.includes(formedItem.id) ? current : [...current, formedItem.id])
       setStars((current) => current + 1)
     }
 
@@ -67,16 +72,19 @@ function ActividadPlFinalPage() {
     registrarProgreso({
       actividad: 'pl-final',
       correcto: isCorrect,
-      detalle: { leccionId: 'pl', fase: 'formar', ejercicioId: joinItem.id },
+      detalle: { leccionId: 'pl', fase: 'formar', ejercicioId: formedItem?.id ?? fillBlank(joinItem.pattern, selectedEnding) },
     })
   }
 
   const retryJoin = () => {
+    answerLock.current = false
     setSelectedEnding('')
     setJoinFeedback('')
   }
 
   const nextJoinItem = () => {
+    if (joinFeedback !== 'correct') return
+    answerLock.current = false
     setSelectedEnding('')
     setJoinFeedback('')
 
@@ -84,8 +92,6 @@ function ActividadPlFinalPage() {
       setPhaseIndex((current) => current + 1)
       return
     }
-
-    setJoinIndex((current) => current + 1)
   }
 
   // Fase 2: completar la oración con una palabra del banco
@@ -97,7 +103,7 @@ function ActividadPlFinalPage() {
   const isLastSentence = sentenceIndex === plSentenceCompletion.length - 1
 
   const pickWord = (word) => {
-    if (sentenceFeedback === 'correct') return
+    if (sentenceFeedback) return
 
     playAudio(sentenceItem.audio)
     setSentenceFeedback('')
@@ -105,7 +111,8 @@ function ActividadPlFinalPage() {
   }
 
   const checkSentence = () => {
-    if (!selectedWord) return
+    if (!selectedWord || sentenceFeedback || answerLock.current) return
+    answerLock.current = true
 
     const isCorrect = selectedWord === sentenceItem.answer
 
@@ -121,11 +128,14 @@ function ActividadPlFinalPage() {
   }
 
   const retrySentence = () => {
+    answerLock.current = false
     setSelectedWord('')
     setSentenceFeedback('')
   }
 
   const nextSentence = () => {
+    if (sentenceFeedback !== 'correct') return
+    answerLock.current = false
     setSelectedWord('')
     setSentenceFeedback('')
 
@@ -207,8 +217,8 @@ function ActividadPlFinalPage() {
         <Card className="completion-card">
           <div className="selection-instructions">
             <p className="text-instruction">
-              Toca la terminación correcta para formar la palabra junto a
-              "pla".
+              Forma las tres palabras con «pla» en el orden que quieras.
+              Toca una terminación para completar cada palabra.
             </p>
 
             <Button
@@ -223,29 +233,34 @@ function ActividadPlFinalPage() {
           <p className="completion-word-pattern">{fillBlank(joinItem.pattern, selectedEnding)}</p>
 
           <div className="completion-bank">
-            {plSyllableJoinOptions.map((ending) => (
-              <button
-                className={[
-                  'completion-chip',
-                  'text-syllable',
-                  selectedEnding === ending ? 'completion-active' : '',
-                  joinFeedback === 'correct' && selectedEnding === ending
-                    ? 'completion-correct'
-                    : '',
-                  joinFeedback === 'retry' && selectedEnding === ending
-                    ? 'completion-incorrect'
-                    : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                type="button"
-                key={ending}
-                aria-pressed={selectedEnding === ending}
-                onClick={() => pickEnding(ending)}
-              >
-                {ending}
-              </button>
-            ))}
+            {plSyllableJoinOptions.map((ending) => {
+              const used = plSyllableJoin.some((item) => item.answer === ending && formedWordIds.includes(item.id))
+              return (
+                <button
+                  className={[
+                    'completion-chip',
+                    'text-syllable',
+                    selectedEnding === ending ? 'completion-active' : '',
+                    used
+                      ? 'completion-correct'
+                      : '',
+                    joinFeedback === 'retry' && selectedEnding === ending
+                      ? 'completion-incorrect'
+                      : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  type="button"
+                  key={ending}
+                  aria-pressed={selectedEnding === ending}
+                  aria-label={`${ending}${used ? ', palabra ya formada' : ''}`}
+                  disabled={Boolean(joinFeedback) || used}
+                  onClick={() => pickEnding(ending)}
+                >
+                  {ending}
+                </button>
+              )
+            })}
           </div>
 
           {joinFeedback === 'correct' && (
@@ -256,7 +271,7 @@ function ActividadPlFinalPage() {
 
           {joinFeedback === 'retry' && (
             <ActivityFeedback correct={false} message={<>
-              Esa terminación no forma {joinItem.word}. Inténtalo de nuevo.
+              Esa terminación no forma una de las palabras. Inténtalo de nuevo.
             </>} />
           )}
 
@@ -349,7 +364,7 @@ function ActividadPlFinalPage() {
                     .join(' ')}
                   type="button"
                   key={word}
-                  disabled={sentenceFeedback === 'correct' && !isSelected}
+                  disabled={Boolean(sentenceFeedback)}
                   aria-pressed={isSelected}
                   onClick={() => pickWord(word)}
                 >

@@ -1,0 +1,19 @@
+.inverse-syllables-page .inverse-syllables-clear {
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 0 4px 0 #dcd5f3;
+}
+
+.inverse-syllables-error {
+  margin: 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--peach);
+  color: var(--ink);
+}
+
+.inverse-syllables-menu-progress {
+  color: var(--ink);
+  font-weight: 700;
+}

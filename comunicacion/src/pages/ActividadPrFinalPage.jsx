@@ -240,12 +240,6 @@ function ActividadPrFinalPage() {
             </Button>
           </div>
 
-          <img
-            className="selection-image selection-image--featured"
-            src={joinItem.image}
-            alt={joinItem.word}
-          />
-
           <Button
             variant="audio"
             icon={Volume2}

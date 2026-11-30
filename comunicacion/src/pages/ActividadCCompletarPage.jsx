@@ -222,7 +222,7 @@ function ActividadCCompletarPage() {
                   .filter(Boolean)
                   .join(' ')}
               >
-                {selectedCompletion || '___'}
+                {selectedCompletion || '__'}
               </span>
 
               {completionExercise.suffix}
@@ -377,7 +377,7 @@ function ActividadCCompletarPage() {
               </span>
 
               <span aria-hidden="true">
-                {' '}+{' '}
+                {' '} {' '}
               </span>
 
               <span
@@ -390,7 +390,7 @@ function ActividadCCompletarPage() {
                   .filter(Boolean)
                   .join(' ')}
               >
-                {selectedJoin || '___'}
+                {selectedJoin || '__'}
               </span>
             </p>
 

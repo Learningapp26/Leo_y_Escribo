@@ -343,7 +343,7 @@ function ActividadCSilabasPage() {
               y selecciona todas las que la
               contienen.
             </p>
-
+            
             <Button
               variant="audio"
               icon={Volume2}
@@ -356,6 +356,10 @@ function ActividadCSilabasPage() {
               Escuchar instrucción
             </Button>
           </div>
+
+            <p className="text-syllable">
+              {searchExercise.target}
+            </p>
 
           <Button
             variant="audio"

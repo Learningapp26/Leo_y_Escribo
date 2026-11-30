@@ -213,3 +213,24 @@ export const unit2WordPracticeConfig = {
   completionAudio: null,
   instructionAudios: { leer: null, buscar: null, corta: null, silabas: null },
 }
+
+function shuffleOptions(options, random) {
+  const shuffled = [...options]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(random() * (index + 1))
+    ;[shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]]
+  }
+  return shuffled
+}
+
+// Mezcla solo las opciones de las partes 2 y 3 al iniciar el repaso.
+export function createUnit2WordPracticeConfig(random = Math.random) {
+  return {
+    ...unit2WordPracticeConfig,
+    groups: unit2PracticeGroups.map((group) => ({
+      ...group,
+      find: { ...group.find, options: shuffleOptions(group.find.options, random) },
+      shortest: { ...group.shortest, options: shuffleOptions(group.shortest.options, random) },
+    })),
+  }
+}

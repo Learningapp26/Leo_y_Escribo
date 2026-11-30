@@ -23,34 +23,10 @@ export const dReading = {
   readingAudio: '/audio/lecciones/d/cual-dedo-mas-importante.mp3',
 }
 
+// Preguntas orales del libro, guiadas por la maestra.
 export const dComprehensionQuestions = [
-  {
-    id: 'dedo-mas-pequeno',
-    question: '¿Quién era el dedo más pequeño?',
-    options: ['Meñique', 'Pulgar', 'Índice'],
-    correctAnswer: 'Meñique',
-  },
-  {
-    id: 'dedos-discusion',
-    question: '¿De qué hablaban los dedos?',
-    options: [
-      'De cuál era el más importante',
-      'De cuál era el más rápido',
-      'De cuál llevaba zapatos',
-    ],
-    correctAnswer: 'De cuál era el más importante',
-  },
-  {
-    id: 'mensaje-cuento',
-    question: '¿Qué aprendieron al final?',
-    options: [
-      'Que todos son importantes',
-      'Que solo Pulgar importa',
-      'Que no deben hablar',
-    ],
-    correctAnswer: 'Que todos son importantes',
-  },
+  '¿Quiénes son los personajes de la historia? Di sus nombres.',
+  '¿Acerca de qué platicaban los dedos de la mano?',
+  '¿A qué se refiere Meñique al decir «somos un equipo»?',
+  'Menciona qué cosas puedes hacer con una mano y para qué cosas necesitas ambas manos. Explica.',
 ]
-
-export const dOralQuestion =
-  '¿Por qué crees que todos los dedos son importantes para la mano?'

@@ -1,6 +1,20 @@
 const dImage = (name) => `/images/lecciones/d/${name}.png`
 const dAudio = (name) => `/audio/lecciones/d/${name}.mp3`
 
+// Rutas definitivas: agregar los archivos con estos nombres sin cambiar las páginas.
+export const asDAudio = (src) => ({ src, available: Boolean(src) })
+export const dActivitiesInstructionAudio = dAudio('instruccion-actividades-d')
+export const dSyllableCountInstructionAudio = dAudio('instruccion-contar-silabas-d')
+export const dSyllableSearchInstructionAudio = dAudio('instruccion-buscar-silabas-d')
+export const dSyllableAssociationInstructionAudio = dAudio('instruccion-asociar-silabas-d')
+export const dCompletionInstructionAudio = dAudio('instruccion-completar-palabras-d')
+export const dJoinInstructionAudio = dAudio('instruccion-unir-silabas-d')
+export const dPracticeInstructionAudio = dAudio('instruccion-palabras-finales-d')
+export const dProperNounReminderAudio = dAudio('recordatorio-mayusculas-d')
+export const dSentenceInstructionAudio = dAudio('instruccion-oraciones-d')
+export const dWordImageMatchInstructionAudio = dAudio('instruccion-relacionar-imagenes-d')
+export const dFinalCongratulationsAudio = dAudio('felicitacion-final')
+
 export const dSoundIntro = {
   instructionAudio: dAudio('instruccion-sonido-d'), // TODO: Agregar audio de instrucción
   letterAudio: dAudio('sonido-d'), // TODO: Agregar audio del sonido /d/
@@ -182,6 +196,7 @@ export const dSyllableCountWords = [
     id: 'dado',
     name: 'dado',
     image: dImage('dado'),
+    syllableAudio: dAudio('dado-silabas'),
     audio: dAudio('dado'), // TODO: Agregar audio de "dado"
     syllables: ['da', 'do'],
     options: [1, 2, 3],
@@ -190,6 +205,7 @@ export const dSyllableCountWords = [
     id: 'nudo',
     name: 'nudo',
     image: dImage('nudo'),
+    syllableAudio: dAudio('nudo-silabas'),
     audio: dAudio('nudo'), // TODO: Agregar audio de "nudo"
     syllables: ['nu', 'do'],
     options: [1, 2, 3],
@@ -198,6 +214,7 @@ export const dSyllableCountWords = [
     id: 'dona',
     name: 'dona',
     image: dImage('dona'),
+    syllableAudio: dAudio('dona-silabas'),
     audio: dAudio('dona'), // TODO: Agregar audio de "dona"
     syllables: ['do', 'na'],
     options: [1, 2, 3],
@@ -206,6 +223,7 @@ export const dSyllableCountWords = [
     id: 'doctora',
     name: 'doctora',
     image: dImage('doctora'),
+    syllableAudio: dAudio('doctora-silabas'),
     audio: dAudio('doctora'), // TODO: Agregar audio de "doctora"
     syllables: ['doc', 'to', 'ra'],
     options: [2, 3, 4],
@@ -214,6 +232,7 @@ export const dSyllableCountWords = [
     id: 'helado',
     name: 'helado',
     image: dImage('helado'),
+    syllableAudio: dAudio('helado-silabas'),
     audio: dAudio('helado'), // TODO: Agregar audio de "helado"
     syllables: ['he', 'la', 'do'],
     options: [2, 3, 4],
@@ -256,7 +275,7 @@ export const dSyllableSearch = {
       id: 'se',
       syllable: 'se',
       isTarget: false,
-      audio: null,
+      audio: dAudio('silaba-se'),
     },
     {
       id: 'do',
@@ -268,7 +287,7 @@ export const dSyllableSearch = {
       id: 'pa',
       syllable: 'pa',
       isTarget: false,
-      audio: null,
+      audio: dAudio('silaba-pa'),
     },
     {
       id: 'de',
@@ -280,12 +299,13 @@ export const dSyllableSearch = {
       id: 'nu',
       syllable: 'nu',
       isTarget: false,
-      audio: null,
+      audio: dAudio('silaba-nu'),
     },
   ],
 }
 
 export const dLetterPresentation = {
+  instructionAudio: dAudio('instruccion-letra-d'),
   soundAudio: dAudio('sonido-d'), // TODO: Agregar audio del sonido /d/
   combinations: ['da', 'de', 'di', 'do', 'du'].map((syllable) => ({
     syllable,
@@ -348,27 +368,16 @@ export const dWordCompletion = [
 }))
 
 export const dSyllableJoin = [
-  ['da', 'to', 'dato', 'dato'],
-  ['de', 'dal', 'dedal', 'dedal'],
-  ['di', 'go', 'digo', 'digo'],
-  ['do', 'sis', 'dosis', 'dosis'],
-  ['du', 'dar', 'dudar', 'dudar'],
-].map(([first, second, word, fileName]) => ({
+  ['di', 'me', 'dime'],
+  ['do', 'na', 'dona'],
+  ['da', 'ma', 'dama'],
+  ['to', 'do', 'todo'],
+].map(([first, second, word]) => ({
   id: word,
-
-  first: {
-    id: `${word}-first`,
-    syllable: first,
-  },
-
-  second: {
-    id: `${word}-second`,
-    syllable: second,
-  },
-
+  first: { id: `${word}-first`, syllable: first },
+  second: { id: `${word}-second`, syllable: second },
   word,
-  image: dImage(fileName),
-  wordAudio: dAudio(fileName),
+  wordAudio: dAudio(word),
 }))
 
 export const dPracticeWords = [
@@ -407,17 +416,23 @@ export const dPracticeWords = [
 
 export const dSentenceCompletion = [
   {
+    id: 'dina-pasea',
     sentence: '___ pasea con la dama.',
+    sentenceAudio: dAudio('oracion-dina-pasea'),
     options: ['Dina', 'dina'],
     answer: 'Dina',
   },
   {
+    id: 'dona-deliciosa',
     sentence: '___ dona se ve deliciosa.',
+    sentenceAudio: dAudio('oracion-dona-deliciosa'),
     options: ['La', 'la'],
     answer: 'La',
   },
   {
+    id: 'dados-danilo',
     sentence: '___ los dados de Danilo.',
+    sentenceAudio: dAudio('oracion-dados-danilo'),
     options: ['Dame', 'dame'],
     answer: 'Dame',
   },

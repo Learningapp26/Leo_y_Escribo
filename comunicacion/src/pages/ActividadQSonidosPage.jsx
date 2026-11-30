@@ -2,15 +2,17 @@ import ActivityFeedback from '../components/common/ActivityFeedback'
 import ListeningWords from '../components/lessons/ListeningWords'
 import SoundIntroduction from '../components/lessons/SoundIntroduction'
 import { useState } from 'react'
-import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw } from 'lucide-react'
 
 import Button from '../components/common/Button'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import Card from '../components/common/Card'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import StarsCounter from '../components/progress/StarsCounter'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
+  asQAudio,
   qInitialSoundImages,
   qInitialSoundInstructionAudio,
   qMiddleSoundInstructionAudio,
@@ -56,9 +58,9 @@ function ActividadQSonidosPage() {
   const goToNextPhase = () => setPhaseIndex((current) => current + 1)
 
   const toggleInitialImage = (item) => {
-    if (initialFeedback === 'correct') return
+    if (initialFeedback) return
 
-    playAudio(item.audio)
+    if (item.audio) playAudio(item.audio)
     setInitialFeedback('')
 
     setSelectedInitialIds((current) =>
@@ -69,6 +71,7 @@ function ActividadQSonidosPage() {
   }
 
   const checkInitialImages = () => {
+    if (!selectedInitialIds.length || initialFeedback) return
     const isCorrect =
       selectedInitialIds.length === initialSoundAnswers.length &&
       selectedInitialIds.every((id) => initialSoundAnswers.includes(id))
@@ -90,7 +93,7 @@ function ActividadQSonidosPage() {
   }
 
   const checkMiddleSound = () => {
-    if (selectedMiddleIndex === null) return
+    if (selectedMiddleIndex === null || middleFeedback) return
 
     const isCorrect = selectedMiddleIndex === middleExercise.answerIndex
 
@@ -148,13 +151,9 @@ function ActividadQSonidosPage() {
               Repítelo varias veces.
             </p>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qSoundIntro.instructionAudio)}
-            >
+            <LessonAudioButton audio={asQAudio(qSoundIntro.instructionAudio)}>
               Escuchar instrucción
-            </Button>
+            </LessonAudioButton>
           </div>
 
           <SoundIntroduction
@@ -184,13 +183,9 @@ function ActividadQSonidosPage() {
               palabra queso.
             </p>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qInitialSoundInstructionAudio)}
-            >
+            <LessonAudioButton audio={asQAudio(qInitialSoundInstructionAudio)}>
               Escuchar instrucción
-            </Button>
+            </LessonAudioButton>
           </div>
 
           <div className="selection-options">
@@ -206,6 +201,7 @@ function ActividadQSonidosPage() {
                     .filter(Boolean)
                     .join(' ')}
                   aria-pressed={selected}
+                  disabled={Boolean(initialFeedback)}
                   onClick={() => toggleInitialImage(item)}
                 >
                   <span className="app-card__content">
@@ -281,25 +277,16 @@ function ActividadQSonidosPage() {
               cada palabra y toca la sílaba donde aparece.
             </p>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qMiddleSoundInstructionAudio)}
-            >
+            <LessonAudioButton audio={asQAudio(qMiddleSoundInstructionAudio)}>
               Escuchar instrucción
-            </Button>
+            </LessonAudioButton>
           </div>
 
           <span className="text-word">{middleExercise.word}</span>
 
-          <Button
-            variant="audio"
-            size="large"
-            icon={Volume2}
-            onClick={() => playAudio(middleExercise.audio)}
-          >
+          <LessonAudioButton audio={asQAudio(middleExercise.audio)} size="large">
             Escuchar palabra
-          </Button>
+          </LessonAudioButton>
 
           <div className="completion-bank">
             {middleExercise.syllables.map((syllable, index) => {
@@ -322,7 +309,9 @@ function ActividadQSonidosPage() {
                     .filter(Boolean)
                     .join(' ')}
                   aria-pressed={selected}
+                  disabled={Boolean(middleFeedback)}
                   onClick={() => {
+                    if (middleFeedback) return
                     setSelectedMiddleIndex(index)
                     setMiddleFeedback('')
                   }}

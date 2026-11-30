@@ -6,14 +6,16 @@ import {
   ArrowRight,
   Check,
   RotateCcw,
-  Volume2,
 } from 'lucide-react'
 
 import Button from '../components/common/Button'
+import LessonAudioButton from '../components/common/LessonAudioButton'
+import LessonInstruction from '../components/lessons/LessonInstruction'
 import Card from '../components/common/Card'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import {
+  asDAudio,
   dImagePool,
   dPairInstructionAudio,
   dSelectionInstructionAudio,
@@ -70,8 +72,8 @@ function ActividadDImagenesPage() {
     useState('')
 
   // Parte 4: parejas
-  const [firstPick, setFirstPick] = useState(null)
-  const [secondPick, setSecondPick] = useState(null)
+  const [pairSelection, setPairSelection] = useState([])
+  const [firstPick = null, secondPick = null] = pairSelection
   const [matchedIds, setMatchedIds] = useState([])
   const [pairFeedback, setPairFeedback] = useState('')
 
@@ -83,7 +85,7 @@ function ActividadDImagenesPage() {
     matchedIds.length === dSoundPairMatching.length
 
   const toggleSelected = (item) => {
-    if (selectionFeedback === 'correct') return
+    if (selectionFeedback) return
 
     playIfAvailable(item.audio)
     setSelectionFeedback('')
@@ -97,6 +99,7 @@ function ActividadDImagenesPage() {
   }
 
   const checkSelection = () => {
+    if (!selectedIds.length || selectionFeedback) return
     const selectedIncorrectWord = selectedIds.some(
       (id) => !dSoundSelectionAnswerIds.includes(id),
     )
@@ -155,7 +158,7 @@ function ActividadDImagenesPage() {
   }
 
   const toggleSyllable = (syllable) => {
-    if (syllableFeedback === 'correct') return
+    if (syllableFeedback) return
 
     setSyllableFeedback('')
 
@@ -169,6 +172,7 @@ function ActividadDImagenesPage() {
   }
 
   const checkSyllable = () => {
+    if (!selectedSyllables.length || syllableFeedback) return
     const isCorrect =
       selectedSyllables.length ===
       syllableItem.answers.length &&
@@ -216,11 +220,7 @@ function ActividadDImagenesPage() {
 
     playIfAvailable(item.audio)
 
-    const [nextFirst = null, nextSecond = null] = togglePairSelection(
-      [firstPick, secondPick], item,
-    )
-    setFirstPick(nextFirst)
-    setSecondPick(nextSecond)
+    setPairSelection((current) => togglePairSelection(current, item))
   }
 
   const checkPair = () => {
@@ -252,8 +252,7 @@ function ActividadDImagenesPage() {
     setPairFeedback('retry')
   }
   const continuePair = () => {
-    setFirstPick(null)
-    setSecondPick(null)
+    setPairSelection([])
     setPairFeedback('')
   }
 
@@ -285,22 +284,10 @@ function ActividadDImagenesPage() {
 
       {phase === 'sonido' && (
         <Card className="selection-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={dSoundIntro.instructionAudio}>
             Escucha el sonido de la letra D y la
             palabra dedo.
-          </p>
-
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(
-                dSoundIntro.instructionAudio,
-              )
-            }
-          >
-            Escuchar instrucción
-          </Button>
+          </LessonInstruction>
 
           <SoundIntroduction
             sounds={[{ letter: 'd', audioSrc: dSoundIntro.letterAudio }]}
@@ -321,22 +308,10 @@ function ActividadDImagenesPage() {
 
       {phase === 'seleccion' && (
         <Card className="selection-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={dSelectionInstructionAudio}>
             Toca las imágenes cuyo nombre comienza
             con el sonido /d/.
-          </p>
-
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(
-                dSelectionInstructionAudio,
-              )
-            }
-          >
-            Escuchar instrucción
-          </Button>
+          </LessonInstruction>
 
           <div className="selection-options">
             {dImagePool.map((item) => {
@@ -428,21 +403,9 @@ function ActividadDImagenesPage() {
 
       {phase === 'silabas' && (
         <Card className="syllables-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={dSyllableHearingInstructionAudio}>
             ¿En qué sílaba escuchas /d/?
-          </p>
-
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(
-                dSyllableHearingInstructionAudio,
-              )
-            }
-          >
-            Escuchar instrucción
-          </Button>
+          </LessonInstruction>
 
           <img
             className="selection-image selection-image--featured"
@@ -454,15 +417,9 @@ function ActividadDImagenesPage() {
             {syllableItem.word}
           </span>
 
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(syllableItem.audio)
-            }
-          >
+          <LessonAudioButton audio={asDAudio(syllableItem.audio)}>
             Escuchar {syllableItem.word}
-          </Button>
+          </LessonAudioButton>
 
           <div className="syllables-options">
             {syllableItem.syllables.map(
@@ -501,9 +458,9 @@ function ActividadDImagenesPage() {
             </>} />
           )}
 
-          {selectionFeedback === 'retry' && (
+          {syllableFeedback === 'retry' && (
             <ActivityFeedback correct={false} message={<>
-              {selectionError}
+              Escucha otra vez y busca las sílabas con D.
             </>} />
           )}
 
@@ -552,20 +509,10 @@ function ActividadDImagenesPage() {
 
       {phase === 'parejas' && (
         <Card className="selection-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={dPairInstructionAudio}>
             Relaciona palabras que empiezan con la
             misma sílaba.
-          </p>
-
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(dPairInstructionAudio)
-            }
-          >
-            Escuchar instrucción
-          </Button>
+          </LessonInstruction>
 
           <div className="selection-options selection-options--pairs">
             {dSoundPairMatching

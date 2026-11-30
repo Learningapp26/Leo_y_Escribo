@@ -1,14 +1,16 @@
 import '../styles/syllable-reading.css'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { useState } from 'react'
-import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw } from 'lucide-react'
 
 import Button from '../components/common/Button'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import Card from '../components/common/Card'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
+  asQAudio,
   qCompletionExercises,
   qCompletionInstructionAudio,
   qJoinExercises,
@@ -18,6 +20,7 @@ import { playAudio } from '../lib/audioPlayer'
 import { registrarProgreso } from '../lib/progreso'
 import '../styles/completion.css'
 import '../styles/selection.css'
+import '../styles/q-activities.css'
 
 const PHASES = ['completar', 'unir']
 
@@ -43,7 +46,7 @@ function ActividadQCompletarPage() {
   const isLastJoin = joinIndex === qJoinExercises.length - 1
 
   const checkCompletion = () => {
-    if (!selectedCompletion) return
+    if (!selectedCompletion || completionFeedback) return
 
     const isCorrect = selectedCompletion === completionExercise.answer
 
@@ -59,10 +62,11 @@ function ActividadQCompletarPage() {
       },
     })
 
-    if (isCorrect) playAudio(completionExercise.audio)
+    if (isCorrect && completionExercise.audio) playAudio(completionExercise.audio)
   }
 
   const nextCompletion = () => {
+    if (completionFeedback !== 'correct') return
     setSelectedCompletion('')
     setCompletionFeedback('')
 
@@ -75,7 +79,7 @@ function ActividadQCompletarPage() {
   }
 
   const checkJoin = () => {
-    if (!selectedJoin) return
+    if (!selectedJoin || joinFeedback) return
 
     const isCorrect = selectedJoin === joinExercise.answer
 
@@ -87,7 +91,7 @@ function ActividadQCompletarPage() {
       detalle: { leccionId: 'q', fase: 'unir', ejercicioId: joinExercise.id },
     })
 
-    if (isCorrect) playAudio(joinExercise.audio)
+    if (isCorrect && joinExercise.audio) playAudio(joinExercise.audio)
   }
 
   const nextJoin = () => {
@@ -98,7 +102,7 @@ function ActividadQCompletarPage() {
 
   return (
     <main
-      className={`page completion-page ${themeClass}`}
+      className={`page completion-page q-activity-page ${themeClass}`}
       aria-labelledby="q-completar-title"
     >
       <BackButton label="Volver a la lección" to="/lecciones/q" />
@@ -123,13 +127,9 @@ function ActividadQCompletarPage() {
               sílabas co, ca, cu, que o qui y elige la que corresponde.
             </p>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qCompletionInstructionAudio)}
-            >
+            <LessonAudioButton audio={asQAudio(qCompletionInstructionAudio)}>
               Escuchar instrucción
-            </Button>
+            </LessonAudioButton>
           </div>
 
           <div className="completion-content">
@@ -164,7 +164,9 @@ function ActividadQCompletarPage() {
                       .filter(Boolean)
                       .join(' ')}
                     aria-pressed={selected}
+                    disabled={Boolean(completionFeedback)}
                     onClick={() => {
+                      if (completionFeedback) return
                       setSelectedCompletion(syllable)
                       setCompletionFeedback('')
                     }}
@@ -239,13 +241,9 @@ function ActividadQCompletarPage() {
               falta para formar la palabra.
             </p>
 
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(qJoinInstructionAudio)}
-            >
+            <LessonAudioButton audio={asQAudio(qJoinInstructionAudio)}>
               Escuchar instrucción
-            </Button>
+            </LessonAudioButton>
           </div>
 
           <div className="completion-content">
@@ -255,12 +253,10 @@ function ActividadQCompletarPage() {
               alt={joinExercise.imageAlt}
             />
 
-            <p className="completion-words-sentence">
+            <p className="completion-words-sentence q-word-builder" aria-live="polite">
               <span className="syllable-reading__part">
                 {joinExercise.firstSyllable}
               </span>
-
-              <span aria-hidden="true"> + </span>
 
               <span
                 className={[
@@ -270,7 +266,7 @@ function ActividadQCompletarPage() {
                   .filter(Boolean)
                   .join(' ')}
               >
-                {selectedJoin || '___'}
+                {selectedJoin || '__'}
               </span>
             </p>
 
@@ -299,7 +295,9 @@ function ActividadQCompletarPage() {
                       .filter(Boolean)
                       .join(' ')}
                     aria-pressed={selected}
+                    disabled={Boolean(joinFeedback)}
                     onClick={() => {
+                      if (joinFeedback) return
                       setSelectedJoin(syllable)
                       setJoinFeedback('')
                     }}
@@ -313,8 +311,7 @@ function ActividadQCompletarPage() {
 
           {joinFeedback === 'correct' && (
             <ActivityFeedback correct message={<>
-              ¡Muy bien! {joinExercise.firstSyllable} + {joinExercise.answer}{' '}
-              forma {joinExercise.word}.
+              ¡Muy bien! Formaste la palabra {joinExercise.word}.
             </>} />
           )}
 
