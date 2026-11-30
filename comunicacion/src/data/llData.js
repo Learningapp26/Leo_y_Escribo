@@ -53,7 +53,8 @@ export const llLesson = {
   activities: [
     { id: 'sonidos', title: 'Escuchamos la doble Ll', exercises: [
       present('sonido-ll', 196, 'Observa la lluvia. Escucha y repite su sonido inicial. Repite las palabras y di otras que comiencen con el mismo sonido.',
-        words(['lleno', 'llama', 'llega']), { prompt: pic('lluvia'), sound: audio('sonido-ll', 'll', 'Sonidos') }),
+        words(['lleno', 'llama', 'llega']), { prompt: pic('lluvia'), sound: audio('sonido-ll', 'll', 'Sonidos'),
+          listeningInstructionAudio: instruction('palabras-ll', 'Ahora escucha estas palabras con la letra Ll.') }),
       select('sonido-inicial', 196, 'Nombra cada dibujo. Selecciona los que comienzan con el mismo sonido que lluvia.',
         pics(['llave', 'llorar', 'tapadera', 'llanta']), ['llave', 'llorar', 'llanta'], { multiple: true, showOptionLabels: true }),
       present('escuchar-silabas', 196, 'Escucha y repite. En gallina, avellana, pollero, pellejo y pellizco, el sonido ll está en la sílaba de en medio. En sombrilla, membrillo, cepillo, cartilla y costilla, está en la última sílaba.',
