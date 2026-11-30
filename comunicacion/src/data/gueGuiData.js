@@ -2,7 +2,10 @@ import { createBookContent } from './bookLessonHelpers.js'
 
 const content = createBookContent('gue-con-dieresis')
 // Keep audio buttons prepared while recordings are pending.
-const audio = (...args) => ({ ...content.audio(...args), available: false })
+const audio = (...args) => {
+  const value = content.audio(...args)
+  return { ...value, available: value.available === true }
+}
 const word = (text) => ({ ...content.word(text), audio: audio(content.word(text).id, text, 'Palabras') })
 const pic = (text) => ({ ...word(text), image: content.word(text, true).image })
 const words = (values) => values.map(word)

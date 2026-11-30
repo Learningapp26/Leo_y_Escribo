@@ -91,6 +91,7 @@ const recordings = [
   "Wu.mp3"
 ]
 const recordingAliases = {
+  "silaba-ve.mp3": "Voz 261129_140404.mp3",
   "felicitacion-final.mp3": "Felicitaci\u00f3n-fina.mp3",
   "oracion-completa-kiwi.mp3": "Oracion-conpleta-kiwi.mp3",
   "wafle.mp3": "Waffle.mp3",

@@ -49,7 +49,7 @@ const audio = (...args) => {
   const value = content.audio(...args)
   const expected = value.src.split('/').pop().toLowerCase()
   const file = recordedFiles.get((aliases[expected] ?? expected).toLowerCase())
-  return { ...value, ...(file ? { src: `/audio/lecciones/y-letra/${file}` } : {}), available: Boolean(file) }
+  return { ...value, ...(file ? { src: `/audio/lecciones/y-letra/${file}` } : {}), available: Boolean(file || value.available) }
 }
 const word = (text) => ({ ...content.word(text), audio: audio(content.word(text).id, text, 'Palabras') })
 const syllable = (text) => ({ ...content.syllable(text), audio: audio(`silaba-${text}`, text, 'Sílabas') })

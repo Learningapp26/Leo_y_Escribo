@@ -50,7 +50,7 @@ export const nSoundIntro = {
   exampleWords: [
     { id: 'nena', name: 'nena', image: nImage('nena'), audio: null },
     { id: 'nene', name: 'nene', image: nImage('nene'), audio: null },
-    { id: 'nube', name: 'nube', image: nImage('nube'), audio: null },
+    { id: 'nube', name: 'nube', image: nImage('nube'), audio: "/audio/lecciones/b/Nube.mp3" },
   ],
 }
 
@@ -60,10 +60,10 @@ export const nInitialSelection = {
   instructionAudio: null, // TODO
   items: [
     { id: 'nido', name: 'nido', image: nImage('nido'), audio: null, startsWithN: true },
-    { id: 'carro', name: 'carro', image: nImage('carro'), audio: null, startsWithN: false },
+    { id: 'carro', name: 'carro', image: nImage('carro'), audio: "/audio/lecciones/c/Carro.mp3", startsWithN: false },
     { id: 'nudo', name: 'nudo', image: nImage('nudo'), audio: null, startsWithN: true },
-    { id: 'mesa', name: 'mesa', image: nImage('mesa'), audio: null, startsWithN: false },
-    { id: 'nube-sel', name: 'nube', image: nImage('nube'), audio: null, startsWithN: true },
+    { id: 'mesa', name: 'mesa', image: nImage('mesa'), audio: "/audio/lecciones/m/mesa.mp3", startsWithN: false },
+    { id: 'nube-sel', name: 'nube', image: nImage('nube'), audio: "/audio/lecciones/b/Nube.mp3", startsWithN: true },
   ],
 }
 
@@ -74,7 +74,7 @@ export const nInitialPairMatching = {
     { id: 'nena', name: 'nena', image: nImage('nena'), audio: null, startsWithN: true },
     { id: 'pino', name: 'pino', image: nImage('pino'), audio: null, startsWithN: false },
     { id: 'nene', name: 'nene', image: nImage('nene'), audio: null, startsWithN: true },
-    { id: 'mono', name: 'mono', image: nImage('mono'), audio: null, startsWithN: false },
+    { id: 'mono', name: 'mono', image: nImage('mono'), audio: "/audio/lecciones/m/mono.mp3", startsWithN: false },
     { id: 'naranja', name: 'naranja', image: nImage('naranja'), audio: null, startsWithN: true },
     { id: 'nariz', name: 'nariz', image: nImage('nariz'), audio: null, startsWithN: true },
   ],
@@ -91,8 +91,8 @@ export const nFinalPairMatching = {
     { id: 'camion', name: 'camión', image: nImage('camion'), audio: null, pairId: 'on' },
     { id: 'sarten', name: 'sartén', image: nImage('sarten'), audio: null, pairId: 'en' },
     { id: 'raton', name: 'ratón', image: nImage('raton'), audio: null, pairId: 'on' },
-    { id: 'corazon', name: 'corazón', image: nImage('corazon'), audio: null, pairId: 'on' },
-    { id: 'limon', name: 'limón', image: nImage('limon'), audio: null, pairId: 'on' },
+    { id: 'corazon', name: 'corazón', image: nImage('corazon'), audio: "/audio/lecciones/c/Corazón.mp3", pairId: 'on' },
+    { id: 'limon', name: 'limón', image: nImage('limon'), audio: "/audio/lecciones/m/limon.mp3", pairId: 'on' },
     { id: 'tren', name: 'tren', image: nImage('tren'), audio: null, pairId: 'en' },
   ],
 }
@@ -105,10 +105,10 @@ export const nLetterPresentation = {
   instructionAudio: null, // TODO
   soundAudio: null, // TODO
   combinations: [
-    { syllable: 'na', audio: null },
-    { syllable: 'ne', audio: null },
+    { syllable: 'na', audio: "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-na.mp3" },
+    { syllable: 'ne', audio: "/audio/lecciones/escritura-vocales-juntas/Silaba-ne.mp3" },
     { syllable: 'ni', audio: null },
-    { syllable: 'no', audio: null },
+    { syllable: 'no', audio: "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-no.mp3" },
     { syllable: 'nu', audio: null },
   ],
 }
@@ -117,10 +117,10 @@ export const nLetterPresentation = {
 export const nSyllableWordsInstructionAudio = null // TODO
 
 export const nSyllableWords = [
-  { id: 'nena', word: 'nena', highlighted: 'ne', rest: 'na', image: nImage('nena'), syllableAudio: null, wordAudio: null },
-  { id: 'nene', word: 'nene', highlighted: 'ne', rest: 'ne', image: nImage('nene'), syllableAudio: null, wordAudio: null },
-  { id: 'naranja', word: 'naranja', highlighted: 'na', rest: 'ranja', image: nImage('naranja'), syllableAudio: null, wordAudio: null },
-  { id: 'nube', word: 'nube', highlighted: 'nu', rest: 'be', image: nImage('nube'), syllableAudio: null, wordAudio: null },
+  { id: 'nena', word: 'nena', highlighted: 'ne', rest: 'na', image: nImage('nena'), syllableAudio: "/audio/lecciones/gr/silaba-ne.mp3", wordAudio: null },
+  { id: 'nene', word: 'nene', highlighted: 'ne', rest: 'ne', image: nImage('nene'), syllableAudio: "/audio/lecciones/gr/silaba-ne.mp3", wordAudio: null },
+  { id: 'naranja', word: 'naranja', highlighted: 'na', rest: 'ranja', image: nImage('naranja'), syllableAudio: "/audio/lecciones/enie/silaba-na.mp3", wordAudio: null },
+  { id: 'nube', word: 'nube', highlighted: 'nu', rest: 'be', image: nImage('nube'), syllableAudio: null, wordAudio: "/audio/lecciones/b/Nube.mp3" },
 ]
 
 // Parte 4: elegir la sílaba con la que inicia el nombre del dibujo
@@ -137,16 +137,16 @@ export const nSyllableSearch = {
   instructionAudio: null, // TODO
   targetSyllables: ['na', 'ne', 'ni', 'no', 'nu'],
   options: [
-    { syllable: 'na', audio: null },
-    { syllable: 'mi', audio: null },
-    { syllable: 'no', audio: null },
+    { syllable: 'na', audio: "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-na.mp3" },
+    { syllable: 'mi', audio: "/audio/lecciones/m/silaba-mi.mp3" },
+    { syllable: 'no', audio: "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-no.mp3" },
     { syllable: 'nu', audio: null },
-    { syllable: 'me', audio: null },
-    { syllable: 'ne', audio: null },
+    { syllable: 'me', audio: "/audio/lecciones/m/silaba-me.mp3" },
+    { syllable: 'ne', audio: "/audio/lecciones/escritura-vocales-juntas/Silaba-ne.mp3" },
     { syllable: 'ni', audio: null },
-    { syllable: 'ma', audio: null },
-    { syllable: 'mu', audio: null },
-    { syllable: 'lo', audio: null },
+    { syllable: 'ma', audio: "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-ma.mp3" },
+    { syllable: 'mu', audio: "/audio/lecciones/m/silaba-mu.mp3" },
+    { syllable: 'lo', audio: "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3" },
   ],
 }
 
@@ -161,10 +161,10 @@ export const nCompletionInstructionAudio = null // TODO
 
 export const nWordCompletion = [
   { id: 'panes', word: 'panes', pattern: 'pa__s', image: nImage('panes'), audio: null, answer: 'ne' },
-  { id: 'nube', word: 'nube', pattern: '__be', image: nImage('nube'), audio: null, answer: 'nu' },
+  { id: 'nube', word: 'nube', pattern: '__be', image: nImage('nube'), audio: "/audio/lecciones/b/Nube.mp3", answer: 'nu' },
   { id: 'nido', word: 'nido', pattern: '__do', image: nImage('nido'), audio: null, answer: 'ni' },
   { id: 'pino', word: 'pino', pattern: 'pi__', image: nImage('pino'), audio: null, answer: 'no' },
-  { id: 'mono', word: 'mono', pattern: 'mo__', image: nImage('mono'), audio: null, answer: 'no' },
+  { id: 'mono', word: 'mono', pattern: 'mo__', image: nImage('mono'), audio: "/audio/lecciones/m/mono.mp3", answer: 'no' },
 ]
 
 // Parte 2: combinar cada sílaba con «no». En el libro «To» lleva mayúscula
@@ -176,9 +176,9 @@ export const nJoinSyllable = 'no'
 export const nSyllableJoin = [
   { id: 'pi-no', first: 'pi', word: 'pino', wordAudio: null },
   { id: 'to-no', first: 'To', word: 'Tono', wordAudio: null, isProperNoun: true },
-  { id: 'ma-no', first: 'ma', word: 'mano', wordAudio: null },
+  { id: 'ma-no', first: 'ma', word: 'mano', wordAudio: "/audio/lecciones/m/mano.mp3" },
   { id: 'sa-no', first: 'sa', word: 'sano', wordAudio: null },
-  { id: 'mo-no', first: 'mo', word: 'mono', wordAudio: null },
+  { id: 'mo-no', first: 'mo', word: 'mono', wordAudio: "/audio/lecciones/m/mono.mp3" },
 ]
 
 // ============================================================
@@ -190,10 +190,10 @@ export const nPracticeInstructionAudio = null // TODO
 export const nPracticeWords = [
   { id: 'nena', word: 'nena', image: nImage('nena'), audio: null },
   { id: 'nene', word: 'nene', image: nImage('nene'), audio: null },
-  { id: 'mono', word: 'mono', image: nImage('mono'), audio: null },
-  { id: 'mano', word: 'mano', image: nImage('mano'), audio: null },
+  { id: 'mono', word: 'mono', image: nImage('mono'), audio: "/audio/lecciones/m/mono.mp3" },
+  { id: 'mano', word: 'mano', image: nImage('mano'), audio: "/audio/lecciones/m/mano.mp3" },
   { id: 'pino', word: 'pino', image: nImage('pino'), audio: null },
-  { id: 'nube', word: 'nube', image: nImage('nube'), audio: null },
+  { id: 'nube', word: 'nube', image: nImage('nube'), audio: "/audio/lecciones/b/Nube.mp3" },
   { id: 'naranja', word: 'naranja', image: nImage('naranja'), audio: null },
 ]
 

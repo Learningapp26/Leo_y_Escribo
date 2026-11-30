@@ -243,7 +243,7 @@ export const jSyllableSearch = {
       id: 'me',
       syllable: 'me',
       isTarget: false,
-      audio: null,
+      audio: "/audio/lecciones/m/silaba-me.mp3",
     },
     {
       id: 'ji',
@@ -255,7 +255,7 @@ export const jSyllableSearch = {
       id: 'lo',
       syllable: 'lo',
       isTarget: false,
-      audio: null,
+      audio: "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3",
     },
     {
       id: 'ju',

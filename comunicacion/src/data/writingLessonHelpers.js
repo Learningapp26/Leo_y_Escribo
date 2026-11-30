@@ -10,7 +10,7 @@ export function createWritingContent(id, title, page, introduction, recordings =
     if (value.src) {
       const expected = value.src.split('/').pop().toLowerCase()
       const file = recordedFiles.get((aliases[expected] ?? expected).toLowerCase())
-      value.available = Boolean(file)
+      value.available = Boolean(file || value.available)
       if (file) value.src = `/audio/lecciones/${id}/${file}`
     }
     Object.values(value).forEach(pending)

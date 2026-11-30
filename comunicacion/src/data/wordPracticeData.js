@@ -70,7 +70,7 @@ export const wordPracticeGroups = [
     label: 'S',
     title: 'Palabras con S',
     words: [
-      { id: 'sol', word: 'sol', audio: null },
+      { id: 'sol', word: 'sol', audio: "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-sol.mp3" },
       { id: 'sala', word: 'sala', audio: null },
       { id: 'sapo', word: 'sapo', audio: null },
       { id: 'suma', word: 'suma', audio: null },

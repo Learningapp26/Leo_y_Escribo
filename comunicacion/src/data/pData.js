@@ -232,7 +232,7 @@ export const pFindSyllableWords = [
   { id: 'piso', word: 'piso', audio: null, answer: 'pi' },
   { id: 'ropa', word: 'ropa', audio: null, answer: 'pa' },
   { id: 'sapo', word: 'sapo', audio: null, answer: 'po' },
-  { id: 'pera', word: 'pera', audio: null, answer: 'pe' },
+  { id: 'pera', word: 'pera', audio: "/audio/lecciones/m/pera.mp3", answer: 'pe' },
   { id: 'pala-find', word: 'pala', audio: null, answer: 'pa' },
   { id: 'puma-find', word: 'puma', audio: null, answer: 'pu' },
   { id: 'topo-find', word: 'topo', audio: null, answer: 'po' },
@@ -272,7 +272,7 @@ export const pWordCompletion = [
     // igual que en el libro.
     pattern: 'luna',
     image: '/images/lecciones/l/luna.png',
-    audio: null,
+    audio: "/audio/lecciones/abecedario/luna.mp3",
     answer: null,
   },
   {

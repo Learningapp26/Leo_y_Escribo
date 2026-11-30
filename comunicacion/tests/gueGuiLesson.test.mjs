@@ -65,7 +65,7 @@ test('all six illustrations exist and unavailable recordings have consistent exa
     }
     if (value.src) {
       assert.match(value.src, /^\/audio\/lecciones\/gue-con-dieresis\/[a-z0-9-]+\.mp3$/)
-      assert.equal(value.available, false)
+      assert.equal(value.available, existsSync(new URL(`../public${value.src}`, import.meta.url)))
       assert.equal(value.speechFallback, undefined)
       assert.ok(value.text)
       if (tracks.has(value.src)) assert.equal(tracks.get(value.src), value.text, value.src)

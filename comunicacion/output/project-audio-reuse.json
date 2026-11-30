@@ -1,0 +1,1309 @@
+{
+  "copied": 0,
+  "connected": 3,
+  "totalCopies": 224,
+  "recordings": [
+    {
+      "destination": "/audio/lecciones/bl/martillo.mp3",
+      "source": "/audio/lecciones/dr/martillo.mp3",
+      "text": "martillo"
+    },
+    {
+      "destination": "/audio/lecciones/br/nube.mp3",
+      "source": "/audio/lecciones/b/Nube.mp3",
+      "text": "nube"
+    },
+    {
+      "destination": "/audio/lecciones/br/brazo.mp3",
+      "source": "/audio/lecciones/repaso-unidad-5/Brazo.mp3",
+      "text": "brazo"
+    },
+    {
+      "destination": "/audio/lecciones/br/libro.mp3",
+      "source": "/audio/lecciones/l/libro.mp3",
+      "text": "libro"
+    },
+    {
+      "destination": "/audio/lecciones/br/olla.mp3",
+      "source": "/audio/lecciones/fr/olla.mp3",
+      "text": "olla"
+    },
+    {
+      "destination": "/audio/lecciones/ch/mochila.mp3",
+      "source": "/audio/lecciones/m/mochila.mp3",
+      "text": "mochila"
+    },
+    {
+      "destination": "/audio/lecciones/ch/chaleco.mp3",
+      "source": "/audio/lecciones/escritura-q-c/Chaleco.mp3",
+      "text": "chaleco"
+    },
+    {
+      "destination": "/audio/lecciones/ch/flecha.mp3",
+      "source": "/audio/lecciones/fl/Flecha.mp3",
+      "text": "flecha"
+    },
+    {
+      "destination": "/audio/lecciones/ch/lechuga.mp3",
+      "source": "/audio/lecciones/l/lechuga.mp3",
+      "text": "lechuga"
+    },
+    {
+      "destination": "/audio/lecciones/cr/collar.mp3",
+      "source": "/audio/lecciones/escritura-ll-y/Collar.mp3",
+      "text": "collar"
+    },
+    {
+      "destination": "/audio/lecciones/cr/cama.mp3",
+      "source": "/audio/lecciones/c/Cama.mp3",
+      "text": "cama"
+    },
+    {
+      "destination": "/audio/lecciones/d/dulce.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Dulce.mp3",
+      "text": "dulce"
+    },
+    {
+      "destination": "/audio/lecciones/d/gorra.mp3",
+      "source": "/audio/lecciones/g/gorra.mp3",
+      "text": "gorra"
+    },
+    {
+      "destination": "/audio/lecciones/d/helado.mp3",
+      "source": "/audio/lecciones/h/helado.mp3",
+      "text": "helado"
+    },
+    {
+      "destination": "/audio/lecciones/dr/respuesta-correcta.mp3",
+      "source": "/audio/lecciones/abecedario/respuesta-correcta.mp3",
+      "text": "¡Correcto! Puedes continuar."
+    },
+    {
+      "destination": "/audio/lecciones/dr/intenta-otra-vez.mp3",
+      "source": "/audio/lecciones/abecedario/intenta-otra-vez.mp3",
+      "text": "Escucha de nuevo e inténtalo otra vez."
+    },
+    {
+      "destination": "/audio/lecciones/dr/sonido-a.mp3",
+      "source": "/audio/lecciones/vocales/A.mp3",
+      "text": "a"
+    },
+    {
+      "destination": "/audio/lecciones/dr/sonido-e.mp3",
+      "source": "/audio/lecciones/vocales/E.mp3",
+      "text": "e"
+    },
+    {
+      "destination": "/audio/lecciones/dr/sonido-i.mp3",
+      "source": "/audio/lecciones/vocales/I.mp3",
+      "text": "i"
+    },
+    {
+      "destination": "/audio/lecciones/dr/perro.mp3",
+      "source": "/audio/lecciones/c/Perro.mp3",
+      "text": "perro"
+    },
+    {
+      "destination": "/audio/lecciones/enie/respuesta-correcta.mp3",
+      "source": "/audio/lecciones/abecedario/respuesta-correcta.mp3",
+      "text": "¡Correcto! Puedes continuar."
+    },
+    {
+      "destination": "/audio/lecciones/enie/intenta-otra-vez.mp3",
+      "source": "/audio/lecciones/abecedario/intenta-otra-vez.mp3",
+      "text": "Escucha de nuevo e inténtalo otra vez."
+    },
+    {
+      "destination": "/audio/lecciones/enie/banano.mp3",
+      "source": "/audio/lecciones/abecedario/banano.mp3",
+      "text": "banano"
+    },
+    {
+      "destination": "/audio/lecciones/enie/munieca.mp3",
+      "source": "/audio/lecciones/m/muñeca.mp3",
+      "text": "muñeca"
+    },
+    {
+      "destination": "/audio/lecciones/enie/monio.mp3",
+      "source": "/audio/lecciones/m/moño.mp3",
+      "text": "moño"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-a.mp3",
+      "source": "/audio/lecciones/vocales/A.mp3",
+      "text": "a"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-ra.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-ra.mp3",
+      "text": "ra"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-ta.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-ta.mp3",
+      "text": "ta"
+    },
+    {
+      "destination": "/audio/lecciones/enie/instruccion-ordenar-silabas.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Instruccion-ordenar-silabas.mp3",
+      "text": "Selecciona las sílabas en orden para formar la palabra. Puedes quitar la última sílaba para corregir."
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-lo.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3",
+      "text": "lo"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-na.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-na.mp3",
+      "text": "na"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-ma.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-ma.mp3",
+      "text": "ma"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-re.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-re.mp3",
+      "text": "re"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-ba.mp3",
+      "source": "/audio/lecciones/b/Ba.mp3",
+      "text": "ba"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-pe.mp3",
+      "source": "/audio/lecciones/abecedario/letra-p.mp3",
+      "text": "pe"
+    },
+    {
+      "destination": "/audio/lecciones/enie/silaba-que.mp3",
+      "source": "/audio/lecciones/k/Ke.mp3",
+      "text": "que"
+    },
+    {
+      "destination": "/audio/lecciones/enie/instruccion-ordenar-oracion.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Instruccion-ordenar-oracion.mp3",
+      "text": "Selecciona las palabras en orden para formar una oración. Comienza con mayúscula y termina con punto. Puedes quitar la última palabra para corregir."
+    },
+    {
+      "destination": "/audio/lecciones/enie/la.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/La.mp3",
+      "text": "la"
+    },
+    {
+      "destination": "/audio/lecciones/enie/come.mp3",
+      "source": "/audio/lecciones/c/Come.mp3",
+      "text": "come"
+    },
+    {
+      "destination": "/audio/lecciones/enie/el.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/El.mp3",
+      "text": "el"
+    },
+    {
+      "destination": "/audio/lecciones/f/respuesta-correcta.mp3",
+      "source": "/audio/lecciones/abecedario/respuesta-correcta.mp3",
+      "text": "¡Correcto! Puedes continuar."
+    },
+    {
+      "destination": "/audio/lecciones/f/intenta-otra-vez.mp3",
+      "source": "/audio/lecciones/abecedario/intenta-otra-vez.mp3",
+      "text": "Escucha de nuevo e inténtalo otra vez."
+    },
+    {
+      "destination": "/audio/lecciones/f/fuego.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Fuego.mp3",
+      "text": "fuego"
+    },
+    {
+      "destination": "/audio/lecciones/f/pie.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Pie.mp3",
+      "text": "pie"
+    },
+    {
+      "destination": "/audio/lecciones/f/flecha.mp3",
+      "source": "/audio/lecciones/fl/Flecha.mp3",
+      "text": "flecha"
+    },
+    {
+      "destination": "/audio/lecciones/f/mochila.mp3",
+      "source": "/audio/lecciones/m/mochila.mp3",
+      "text": "mochila"
+    },
+    {
+      "destination": "/audio/lecciones/f/flor.mp3",
+      "source": "/audio/lecciones/fl/Flor.mp3",
+      "text": "flor"
+    },
+    {
+      "destination": "/audio/lecciones/f/luna.mp3",
+      "source": "/audio/lecciones/abecedario/luna.mp3",
+      "text": "Luna"
+    },
+    {
+      "destination": "/audio/lecciones/f/jirafa.mp3",
+      "source": "/audio/lecciones/abecedario/jirafa.mp3",
+      "text": "jirafa"
+    },
+    {
+      "destination": "/audio/lecciones/f/corona.mp3",
+      "source": "/audio/lecciones/c/Corona.mp3",
+      "text": "corona"
+    },
+    {
+      "destination": "/audio/lecciones/f/flauta.mp3",
+      "source": "/audio/lecciones/fl/Flauta.mp3",
+      "text": "flauta"
+    },
+    {
+      "destination": "/audio/lecciones/f/elefante.mp3",
+      "source": "/audio/lecciones/vocales/elefante.mp3",
+      "text": "elefante"
+    },
+    {
+      "destination": "/audio/lecciones/f/foco.mp3",
+      "source": "/audio/lecciones/c/Foco.mp3",
+      "text": "foco"
+    },
+    {
+      "destination": "/audio/lecciones/f/silaba-fa.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-fa.mp3",
+      "text": "fa"
+    },
+    {
+      "destination": "/audio/lecciones/f/fuente.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Fuente.mp3",
+      "text": "fuente"
+    },
+    {
+      "destination": "/audio/lecciones/f/instruccion-ordenar-silabas.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Instruccion-ordenar-silabas.mp3",
+      "text": "Selecciona las sílabas en orden para formar la palabra. Puedes quitar la última sílaba para corregir."
+    },
+    {
+      "destination": "/audio/lecciones/f/silaba-co.mp3",
+      "source": "/audio/lecciones/k/Ko.mp3",
+      "text": "co"
+    },
+    {
+      "destination": "/audio/lecciones/f/silaba-lo.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3",
+      "text": "lo"
+    },
+    {
+      "destination": "/audio/lecciones/f/silaba-me.mp3",
+      "source": "/audio/lecciones/m/silaba-me.mp3",
+      "text": "me"
+    },
+    {
+      "destination": "/audio/lecciones/f/silaba-sa.mp3",
+      "source": "/audio/lecciones/m/silaba-sa.mp3",
+      "text": "sa"
+    },
+    {
+      "destination": "/audio/lecciones/g/fuego.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Fuego.mp3",
+      "text": "fuego"
+    },
+    {
+      "destination": "/audio/lecciones/g/leon.mp3",
+      "source": "/audio/lecciones/l/leon.mp3",
+      "text": "león"
+    },
+    {
+      "destination": "/audio/lecciones/g/lechuga.mp3",
+      "source": "/audio/lecciones/l/lechuga.mp3",
+      "text": "lechuga"
+    },
+    {
+      "destination": "/audio/lecciones/g/banco.mp3",
+      "source": "/audio/lecciones/b/Banco.mp3",
+      "text": "banco"
+    },
+    {
+      "destination": "/audio/lecciones/g/gorro.mp3",
+      "source": "/audio/lecciones/ge-gi/Gorro.mp3",
+      "text": "gorro"
+    },
+    {
+      "destination": "/audio/lecciones/gl/mango.mp3",
+      "source": "/audio/lecciones/m/mango.mp3",
+      "text": "mango"
+    },
+    {
+      "destination": "/audio/lecciones/gr/respuesta-correcta.mp3",
+      "source": "/audio/lecciones/abecedario/respuesta-correcta.mp3",
+      "text": "¡Correcto! Puedes continuar."
+    },
+    {
+      "destination": "/audio/lecciones/gr/intenta-otra-vez.mp3",
+      "source": "/audio/lecciones/abecedario/intenta-otra-vez.mp3",
+      "text": "Escucha de nuevo e inténtalo otra vez."
+    },
+    {
+      "destination": "/audio/lecciones/gr/silaba-ti.mp3",
+      "source": "/audio/lecciones/escritura-ll-y/Silaba-ti.mp3",
+      "text": "ti"
+    },
+    {
+      "destination": "/audio/lecciones/gr/sonido-e.mp3",
+      "source": "/audio/lecciones/vocales/E.mp3",
+      "text": "e"
+    },
+    {
+      "destination": "/audio/lecciones/gr/sonido-g.mp3",
+      "source": "/audio/lecciones/g/sonido-g.mp3",
+      "text": "g"
+    },
+    {
+      "destination": "/audio/lecciones/gr/sonido-i.mp3",
+      "source": "/audio/lecciones/vocales/I.mp3",
+      "text": "i"
+    },
+    {
+      "destination": "/audio/lecciones/gr/silaba-ne.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-ne.mp3",
+      "text": "ne"
+    },
+    {
+      "destination": "/audio/lecciones/gr/sonido-o.mp3",
+      "source": "/audio/lecciones/vocales/O.mp3",
+      "text": "o"
+    },
+    {
+      "destination": "/audio/lecciones/gr/sonido-a.mp3",
+      "source": "/audio/lecciones/vocales/A.mp3",
+      "text": "a"
+    },
+    {
+      "destination": "/audio/lecciones/h/respuesta-correcta.mp3",
+      "source": "/audio/lecciones/abecedario/respuesta-correcta.mp3",
+      "text": "¡Correcto! Puedes continuar."
+    },
+    {
+      "destination": "/audio/lecciones/h/intenta-otra-vez.mp3",
+      "source": "/audio/lecciones/abecedario/intenta-otra-vez.mp3",
+      "text": "Escucha de nuevo e inténtalo otra vez."
+    },
+    {
+      "destination": "/audio/lecciones/h/humo.mp3",
+      "source": "/audio/lecciones/escritura-h/Humo.mp3",
+      "text": "humo"
+    },
+    {
+      "destination": "/audio/lecciones/h/hormiga.mp3",
+      "source": "/audio/lecciones/abecedario/hormiga.mp3",
+      "text": "hormiga"
+    },
+    {
+      "destination": "/audio/lecciones/h/huevo.mp3",
+      "source": "/audio/lecciones/escritura-h/Huevo.mp3",
+      "text": "huevo"
+    },
+    {
+      "destination": "/audio/lecciones/h/mesa.mp3",
+      "source": "/audio/lecciones/m/mesa.mp3",
+      "text": "mesa"
+    },
+    {
+      "destination": "/audio/lecciones/h/luna.mp3",
+      "source": "/audio/lecciones/abecedario/luna.mp3",
+      "text": "luna"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-ho.mp3",
+      "source": "/audio/lecciones/escritura-ll-y/Silaba-ho.mp3",
+      "text": "ho"
+    },
+    {
+      "destination": "/audio/lecciones/h/hamaca.mp3",
+      "source": "/audio/lecciones/c/Hamaca.mp3",
+      "text": "hamaca"
+    },
+    {
+      "destination": "/audio/lecciones/h/harina.mp3",
+      "source": "/audio/lecciones/escritura-h/Harina.mp3",
+      "text": "harina"
+    },
+    {
+      "destination": "/audio/lecciones/h/instruccion-ordenar-silabas.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Instruccion-ordenar-silabas.mp3",
+      "text": "Selecciona las sílabas en orden para formar la palabra. Puedes quitar la última sílaba para corregir."
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-la.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/La.mp3",
+      "text": "la"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-ga.mp3",
+      "source": "/audio/lecciones/gue-con-dieresis/silaba-ga.mp3",
+      "text": "ga"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-no.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-no.mp3",
+      "text": "no"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-ma.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-ma.mp3",
+      "text": "ma"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-tro.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-tro.mp3",
+      "text": "tro"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-na.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-na.mp3",
+      "text": "na"
+    },
+    {
+      "destination": "/audio/lecciones/h/hielo.mp3",
+      "source": "/audio/lecciones/escritura-h/Hielo.mp3",
+      "text": "hielo"
+    },
+    {
+      "destination": "/audio/lecciones/h/habas.mp3",
+      "source": "/audio/lecciones/escritura-h/Habas.mp3",
+      "text": "habas"
+    },
+    {
+      "destination": "/audio/lecciones/h/instruccion-ordenar-oracion.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Instruccion-ordenar-oracion.mp3",
+      "text": "Selecciona las palabras en orden para formar una oración. Comienza con mayúscula y termina con punto. Puedes quitar la última palabra para corregir."
+    },
+    {
+      "destination": "/audio/lecciones/h/hermana.mp3",
+      "source": "/audio/lecciones/ge-gi/Hermana.mp3",
+      "text": "hermana"
+    },
+    {
+      "destination": "/audio/lecciones/h/el.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/El.mp3",
+      "text": "el"
+    },
+    {
+      "destination": "/audio/lecciones/h/a.mp3",
+      "source": "/audio/lecciones/vocales/A.mp3",
+      "text": "a"
+    },
+    {
+      "destination": "/audio/lecciones/h/hipopotamo.mp3",
+      "source": "/audio/lecciones/escritura-h/Hipopótamo.mp3",
+      "text": "hipopótamo"
+    },
+    {
+      "destination": "/audio/lecciones/j/queso.mp3",
+      "source": "/audio/lecciones/abecedario/queso.mp3",
+      "text": "queso"
+    },
+    {
+      "destination": "/audio/lecciones/j/muneca.mp3",
+      "source": "/audio/lecciones/m/muñeca.mp3",
+      "text": "muñeca"
+    },
+    {
+      "destination": "/audio/lecciones/j/jirafa.mp3",
+      "source": "/audio/lecciones/abecedario/jirafa.mp3",
+      "text": "jirafa"
+    },
+    {
+      "destination": "/audio/lecciones/j/jalea.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Jalea.mp3",
+      "text": "jalea"
+    },
+    {
+      "destination": "/audio/lecciones/j/jeringa.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Jeringa.mp3",
+      "text": "jeringa"
+    },
+    {
+      "destination": "/audio/lecciones/j/hoja.mp3",
+      "source": "/audio/lecciones/h/hoja.mp3",
+      "text": "hoja"
+    },
+    {
+      "destination": "/audio/lecciones/j/ceja.mp3",
+      "source": "/audio/lecciones/ce-ci/Ceja.mp3",
+      "text": "ceja"
+    },
+    {
+      "destination": "/audio/lecciones/ll/respuesta-correcta.mp3",
+      "source": "/audio/lecciones/abecedario/respuesta-correcta.mp3",
+      "text": "¡Correcto! Puedes continuar."
+    },
+    {
+      "destination": "/audio/lecciones/ll/intenta-otra-vez.mp3",
+      "source": "/audio/lecciones/abecedario/intenta-otra-vez.mp3",
+      "text": "Escucha de nuevo e inténtalo otra vez."
+    },
+    {
+      "destination": "/audio/lecciones/ll/silabas-cepillo.mp3",
+      "source": "/audio/lecciones/ce-ci/Silabas-cepillo.mp3",
+      "text": "ce-pi-llo. cepillo."
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-lla.mp3",
+      "source": "/audio/lecciones/escritura-ll-y/Silaba-lla.mp3",
+      "text": "lla"
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-lle.mp3",
+      "source": "/audio/lecciones/escritura-ll-y/Silaba-lle.mp3",
+      "text": "lle"
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-llo.mp3",
+      "source": "/audio/lecciones/escritura-ll-y/Silaba-llo.mp3",
+      "text": "llo"
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-llu.mp3",
+      "source": "/audio/lecciones/escritura-ll-y/Silaba-llu.mp3",
+      "text": "llu"
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-lo.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3",
+      "text": "lo"
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-li.mp3",
+      "source": "/audio/lecciones/l/silaba-li.mp3",
+      "text": "li"
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-le.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-le.mp3",
+      "text": "le"
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-la.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/La.mp3",
+      "text": "la"
+    },
+    {
+      "destination": "/audio/lecciones/ll/caballo.mp3",
+      "source": "/audio/lecciones/c/Caballo.mp3",
+      "text": "caballo"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-e.mp3",
+      "source": "/audio/lecciones/vocales/E.mp3",
+      "text": "e"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-a.mp3",
+      "source": "/audio/lecciones/vocales/A.mp3",
+      "text": "a"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-o.mp3",
+      "source": "/audio/lecciones/vocales/O.mp3",
+      "text": "o"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-i.mp3",
+      "source": "/audio/lecciones/vocales/I.mp3",
+      "text": "i"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-s.mp3",
+      "source": "/audio/lecciones/abecedario/sonido-s.mp3",
+      "text": "s"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-g.mp3",
+      "source": "/audio/lecciones/g/sonido-g.mp3",
+      "text": "g"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sonido-u.mp3",
+      "source": "/audio/lecciones/vocales/U.mp3",
+      "text": "u"
+    },
+    {
+      "destination": "/audio/lecciones/ll/sol.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-sol.mp3",
+      "text": "sol"
+    },
+    {
+      "destination": "/audio/lecciones/ll/luna.mp3",
+      "source": "/audio/lecciones/abecedario/luna.mp3",
+      "text": "luna"
+    },
+    {
+      "destination": "/audio/lecciones/ll/limon.mp3",
+      "source": "/audio/lecciones/m/limon.mp3",
+      "text": "limón"
+    },
+    {
+      "destination": "/audio/lecciones/ll/escoba.mp3",
+      "source": "/audio/lecciones/b/Escoba.mp3",
+      "text": "escoba"
+    },
+    {
+      "destination": "/audio/lecciones/p/pie.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Pie.mp3",
+      "text": "pie"
+    },
+    {
+      "destination": "/audio/lecciones/pr/peine.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Peine.mp3",
+      "text": "peine"
+    },
+    {
+      "destination": "/audio/lecciones/q/cuna.mp3",
+      "source": "/audio/lecciones/c/Cuna.mp3",
+      "text": "cuna"
+    },
+    {
+      "destination": "/audio/lecciones/q/caballo.mp3",
+      "source": "/audio/lecciones/c/Caballo.mp3",
+      "text": "caballo"
+    },
+    {
+      "destination": "/audio/lecciones/q/queso.mp3",
+      "source": "/audio/lecciones/abecedario/queso.mp3",
+      "text": "queso"
+    },
+    {
+      "destination": "/audio/lecciones/q/quince.mp3",
+      "source": "/audio/lecciones/escritura-q-c/Quince.mp3",
+      "text": "quince"
+    },
+    {
+      "destination": "/audio/lecciones/q/mano.mp3",
+      "source": "/audio/lecciones/m/mano.mp3",
+      "text": "mano"
+    },
+    {
+      "destination": "/audio/lecciones/q/guisquil.mp3",
+      "source": "/audio/lecciones/gue-con-dieresis/guisquil.mp3",
+      "text": "güisquil"
+    },
+    {
+      "destination": "/audio/lecciones/q/parque.mp3",
+      "source": "/audio/lecciones/escritura-q-c/Parque.mp3",
+      "text": "parque"
+    },
+    {
+      "destination": "/audio/lecciones/rr/respuesta-correcta.mp3",
+      "source": "/audio/lecciones/abecedario/respuesta-correcta.mp3",
+      "text": "¡Correcto! Puedes continuar."
+    },
+    {
+      "destination": "/audio/lecciones/rr/intenta-otra-vez.mp3",
+      "source": "/audio/lecciones/abecedario/intenta-otra-vez.mp3",
+      "text": "Escucha de nuevo e inténtalo otra vez."
+    },
+    {
+      "destination": "/audio/lecciones/rr/carro.mp3",
+      "source": "/audio/lecciones/c/Carro.mp3",
+      "text": "carro"
+    },
+    {
+      "destination": "/audio/lecciones/rr/burro.mp3",
+      "source": "/audio/lecciones/b/Burro.mp3",
+      "text": "burro"
+    },
+    {
+      "destination": "/audio/lecciones/rr/perro.mp3",
+      "source": "/audio/lecciones/c/Perro.mp3",
+      "text": "perro"
+    },
+    {
+      "destination": "/audio/lecciones/rr/pera.mp3",
+      "source": "/audio/lecciones/m/pera.mp3",
+      "text": "pera"
+    },
+    {
+      "destination": "/audio/lecciones/rr/gorra.mp3",
+      "source": "/audio/lecciones/g/gorra.mp3",
+      "text": "gorra"
+    },
+    {
+      "destination": "/audio/lecciones/rr/instruccion-ordenar-oracion.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Instruccion-ordenar-oracion.mp3",
+      "text": "Selecciona las palabras en orden para formar una oración. Comienza con mayúscula y termina con punto. Puedes quitar la última palabra para corregir."
+    },
+    {
+      "destination": "/audio/lecciones/rr/la.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/La.mp3",
+      "text": "la"
+    },
+    {
+      "destination": "/audio/lecciones/rr/sube.mp3",
+      "source": "/audio/lecciones/ce-ci/Sube.mp3",
+      "text": "sube"
+    },
+    {
+      "destination": "/audio/lecciones/rr/a.mp3",
+      "source": "/audio/lecciones/vocales/A.mp3",
+      "text": "a"
+    },
+    {
+      "destination": "/audio/silabas-inversas/s/escuela.mp3",
+      "source": "/audio/lecciones/ce-ci/Escuela.mp3",
+      "text": "escuela"
+    },
+    {
+      "destination": "/audio/lecciones/t/tomate.mp3",
+      "source": "/audio/lecciones/b/Tomate.mp3",
+      "text": "tomate"
+    },
+    {
+      "destination": "/audio/lecciones/t/bigote.mp3",
+      "source": "/audio/lecciones/repaso-unidad-5/Bigote.mp3",
+      "text": "bigote"
+    },
+    {
+      "destination": "/audio/lecciones/t/pastel.mp3",
+      "source": "/audio/lecciones/b/Pastel.mp3",
+      "text": "pastel"
+    },
+    {
+      "destination": "/audio/lecciones/tr/manzana.mp3",
+      "source": "/audio/lecciones/repaso-unidad-5/Manzana..mp3",
+      "text": "manzana"
+    },
+    {
+      "destination": "/audio/lecciones/v/vaca.mp3",
+      "source": "/audio/lecciones/abecedario/vaca.mp3",
+      "text": "vaca"
+    },
+    {
+      "destination": "/audio/lecciones/v/avion.mp3",
+      "source": "/audio/lecciones/vocales/avion.mp3",
+      "text": "avión"
+    },
+    {
+      "destination": "/audio/lecciones/y/tambor.mp3",
+      "source": "/audio/lecciones/escritura-mp-mb/Tambor.mp3",
+      "text": "tambor"
+    },
+    {
+      "destination": "/audio/lecciones/y/manzana.mp3",
+      "source": "/audio/lecciones/repaso-unidad-5/Manzana..mp3",
+      "text": "manzana"
+    },
+    {
+      "destination": "/audio/lecciones/y/banano.mp3",
+      "source": "/audio/lecciones/abecedario/banano.mp3",
+      "text": "banano"
+    },
+    {
+      "destination": "/audio/lecciones/y/sol.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-sol.mp3",
+      "text": "sol"
+    },
+    {
+      "destination": "/audio/lecciones/z/respuesta-correcta.mp3",
+      "source": "/audio/lecciones/abecedario/respuesta-correcta.mp3",
+      "text": "¡Correcto! Puedes continuar."
+    },
+    {
+      "destination": "/audio/lecciones/z/intenta-otra-vez.mp3",
+      "source": "/audio/lecciones/abecedario/intenta-otra-vez.mp3",
+      "text": "Escucha de nuevo e inténtalo otra vez."
+    },
+    {
+      "destination": "/audio/lecciones/z/lapiz.mp3",
+      "source": "/audio/lecciones/l/lapiz.mp3",
+      "text": "lápiz"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-ga.mp3",
+      "source": "/audio/lecciones/gue-con-dieresis/silaba-ga.mp3",
+      "text": "ga"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-go.mp3",
+      "source": "/audio/lecciones/gue-con-dieresis/silaba-go.mp3",
+      "text": "go"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-gu.mp3",
+      "source": "/audio/lecciones/abecedario/sonido-w.mp3",
+      "text": "gu"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-ma.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-ma.mp3",
+      "text": "ma"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-sa.mp3",
+      "source": "/audio/lecciones/m/silaba-sa.mp3",
+      "text": "sa"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-que.mp3",
+      "source": "/audio/lecciones/k/Ke.mp3",
+      "text": "que"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-ta.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-ta.mp3",
+      "text": "ta"
+    },
+    {
+      "destination": "/audio/lecciones/v/veinte.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Veinte.mp3",
+      "text": "veinte"
+    },
+    {
+      "destination": "/audio/lecciones/v/instruccion-completar-palabras-v.mp3",
+      "source": "/audio/lecciones/b/Instruccion-formar-palabra-b.mp3",
+      "text": "Nombra el dibujo lentamente y elige la sílaba que falta para completar la palabra."
+    },
+    {
+      "destination": "/audio/lecciones/v/silaba-va.mp3",
+      "source": "/audio/lecciones/w/Va.mp3",
+      "text": "va"
+    },
+    {
+      "destination": "/audio/lecciones/v/silaba-ve.mp3",
+      "source": "/audio/lecciones/w/Voz 261129_140404.mp3",
+      "text": "ve"
+    },
+    {
+      "destination": "/audio/lecciones/v/silaba-vi.mp3",
+      "source": "/audio/lecciones/w/Vi.mp3",
+      "text": "vi"
+    },
+    {
+      "destination": "/audio/lecciones/v/silaba-vo.mp3",
+      "source": "/audio/lecciones/w/Vo.mp3",
+      "text": "vo"
+    },
+    {
+      "destination": "/audio/lecciones/v/silaba-vu.mp3",
+      "source": "/audio/lecciones/w/Vu.mp3",
+      "text": "vu"
+    },
+    {
+      "destination": "/audio/lecciones/cr/instruccion-completar-cr.mp3",
+      "source": "/audio/lecciones/m/instruccion-completar-m.mp3",
+      "text": "Escucha la palabra y elige la sílaba que falta."
+    },
+    {
+      "destination": "/audio/lecciones/cr/silaba-ci.mp3",
+      "source": "/audio/lecciones/ce-ci/Ci.mp3",
+      "text": "ci"
+    },
+    {
+      "destination": "/audio/lecciones/ch/instruccion-completar-palabras-ch.mp3",
+      "source": "/audio/lecciones/b/Instruccion-formar-palabra-b.mp3",
+      "text": "Nombra el dibujo lentamente y elige la sílaba que falta para completar la palabra."
+    },
+    {
+      "destination": "/audio/lecciones/br/instruccion-completar-br.mp3",
+      "source": "/audio/lecciones/m/instruccion-completar-m.mp3",
+      "text": "Escucha la palabra y elige la sílaba que falta."
+    },
+    {
+      "destination": "/audio/lecciones/br/silaba-li.mp3",
+      "source": "/audio/lecciones/l/silaba-li.mp3",
+      "text": "li"
+    },
+    {
+      "destination": "/audio/lecciones/br/silaba-pe.mp3",
+      "source": "/audio/lecciones/abecedario/letra-p.mp3",
+      "text": "pe"
+    },
+    {
+      "destination": "/audio/lecciones/br/silaba-le.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-le.mp3",
+      "text": "le"
+    },
+    {
+      "destination": "/audio/lecciones/br/silaba-ba.mp3",
+      "source": "/audio/lecciones/b/Ba.mp3",
+      "text": "ba"
+    },
+    {
+      "destination": "/audio/lecciones/bl/instruccion-completar-bl.mp3",
+      "source": "/audio/lecciones/m/instruccion-completar-m.mp3",
+      "text": "Escucha la palabra y elige la sílaba que falta."
+    },
+    {
+      "destination": "/audio/lecciones/bl/silaba-la.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/La.mp3",
+      "text": "la"
+    },
+    {
+      "destination": "/audio/lecciones/bl/silaba-ta.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-ta.mp3",
+      "text": "ta"
+    },
+    {
+      "destination": "/audio/lecciones/bl/silaba-ca.mp3",
+      "source": "/audio/lecciones/k/Ka.mp3",
+      "text": "ca"
+    },
+    {
+      "destination": "/audio/lecciones/tr/silaba-tra.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-tra.mp3",
+      "text": "tra"
+    },
+    {
+      "destination": "/audio/lecciones/tr/silaba-tro.mp3",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-tro.mp3",
+      "text": "tro"
+    },
+    {
+      "destination": "/audio/lecciones/pr/instruccion-completar-pr.mp3",
+      "source": "/audio/lecciones/m/instruccion-completar-m.mp3",
+      "text": "Escucha la palabra y elige la sílaba que falta."
+    },
+    {
+      "destination": "/audio/lecciones/pr/silaba-la.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/La.mp3",
+      "text": "la"
+    },
+    {
+      "destination": "/audio/lecciones/pr/silaba-ta.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-ta.mp3",
+      "text": "ta"
+    },
+    {
+      "destination": "/audio/lecciones/pr/silaba-ca.mp3",
+      "source": "/audio/lecciones/k/Ka.mp3",
+      "text": "ca"
+    },
+    {
+      "destination": "/audio/lecciones/pl/instruccion-completar-pl.mp3",
+      "source": "/audio/lecciones/m/instruccion-completar-m.mp3",
+      "text": "Escucha la palabra y elige la sílaba que falta."
+    },
+    {
+      "destination": "/audio/lecciones/pl/silaba-la.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/La.mp3",
+      "text": "la"
+    },
+    {
+      "destination": "/audio/lecciones/pl/silaba-ta.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-ta.mp3",
+      "text": "ta"
+    },
+    {
+      "destination": "/audio/lecciones/pl/silaba-ca.mp3",
+      "source": "/audio/lecciones/k/Ka.mp3",
+      "text": "ca"
+    },
+    {
+      "destination": "/audio/silabas-inversas/l/silaba-el.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/El.mp3",
+      "text": "el"
+    },
+    {
+      "destination": "/audio/silabas-inversas/n/silaba-in.mp3",
+      "source": "/audio/lecciones/escritura-ll-y/Silaba-in.mp3",
+      "text": "in"
+    },
+    {
+      "destination": "/audio/silabas-inversas/n/instruccion-oraciones.mp3",
+      "source": "/audio/lecciones/l/instruccion-oraciones-l.mp3",
+      "text": "Escucha la oración y elige la imagen que la completa."
+    },
+    {
+      "destination": "/audio/silabas-inversas/s/silaba-es.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Es.mp3",
+      "text": "es"
+    },
+    {
+      "destination": "/audio/lecciones/t/instruccion-asociar-t.mp3",
+      "source": "/audio/lecciones/l/instruccion-asociar-silabas-l.mp3",
+      "text": "Toca la sílaba resaltada o la palabra completa para escucharlas."
+    },
+    {
+      "destination": "/audio/lecciones/t/instruccion-completar-t.mp3",
+      "source": "/audio/lecciones/m/instruccion-completar-m.mp3",
+      "text": "Escucha la palabra y elige la sílaba que falta."
+    },
+    {
+      "destination": "/audio/lecciones/t/silaba-te.mp3",
+      "source": "/audio/lecciones/abecedario/letra-t.mp3",
+      "text": "te"
+    },
+    {
+      "destination": "/audio/lecciones/t/instruccion-parejas-inicio-t.mp3",
+      "source": "/audio/lecciones/l/instruccion-parejas-inicio-l.mp3",
+      "text": "Selecciona dos imágenes que empiecen con el mismo sonido."
+    },
+    {
+      "destination": "/audio/lecciones/p/silaba-pe.mp3",
+      "source": "/audio/lecciones/abecedario/letra-p.mp3",
+      "text": "pe"
+    },
+    {
+      "destination": "/audio/lecciones/p/instruccion-repasar-p.mp3",
+      "source": "/audio/lecciones/l/instruccion-asociar-silabas-l.mp3",
+      "text": "Toca la sílaba resaltada o la palabra completa para escucharlas."
+    },
+    {
+      "destination": "/audio/lecciones/bl/silaba-da.mp3",
+      "source": "/audio/lecciones/m/silaba-da.mp3",
+      "text": "da"
+    },
+    {
+      "destination": "/audio/lecciones/d/silaba-da.mp3",
+      "source": "/audio/lecciones/m/silaba-da.mp3",
+      "text": "da"
+    },
+    {
+      "destination": "/audio/lecciones/f/silaba-mo.mp3",
+      "source": "/audio/lecciones/m/silaba-mo.mp3",
+      "text": "mo"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-da.mp3",
+      "source": "/audio/lecciones/m/silaba-da.mp3",
+      "text": "da"
+    },
+    {
+      "destination": "/audio/lecciones/g/silaba-lu.mp3",
+      "source": "/audio/lecciones/m/silaba-lu.mp3",
+      "text": "lu"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-mi.mp3",
+      "source": "/audio/lecciones/m/silaba-mi.mp3",
+      "text": "mi"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-ri.mp3",
+      "source": "/audio/lecciones/r/ri.mp3",
+      "text": "ri"
+    },
+    {
+      "destination": "/audio/lecciones/h/silaba-da.mp3",
+      "source": "/audio/lecciones/m/silaba-da.mp3",
+      "text": "da"
+    },
+    {
+      "destination": "/audio/lecciones/h/mi.mp3",
+      "source": "/audio/lecciones/m/silaba-mi.mp3",
+      "text": "Mi"
+    },
+    {
+      "destination": "/audio/lecciones/j/silaba-je.mp3",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-je.mp3",
+      "text": "je"
+    },
+    {
+      "destination": "/audio/lecciones/ll/silaba-lu.mp3",
+      "source": "/audio/lecciones/m/silaba-lu.mp3",
+      "text": "lu"
+    },
+    {
+      "destination": "/audio/lecciones/pl/silaba-da.mp3",
+      "source": "/audio/lecciones/m/silaba-da.mp3",
+      "text": "da"
+    },
+    {
+      "destination": "/audio/lecciones/pr/silaba-da.mp3",
+      "source": "/audio/lecciones/m/silaba-da.mp3",
+      "text": "da"
+    },
+    {
+      "destination": "/audio/lecciones/t/silaba-ti.mp3",
+      "source": "/audio/lecciones/gr/silaba-ti.mp3",
+      "text": "ti"
+    },
+    {
+      "destination": "/audio/lecciones/t/silaba-to.mp3",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-to.mp3",
+      "text": "to"
+    }
+  ],
+  "slots": [
+    {
+      "file": "src/data/dActivities.js",
+      "text": "me",
+      "source": "/audio/lecciones/m/silaba-me.mp3"
+    },
+    {
+      "file": "src/data/dActivities.js",
+      "text": "lo",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3"
+    },
+    {
+      "file": "src/data/jActivities.js",
+      "text": "me",
+      "source": "/audio/lecciones/m/silaba-me.mp3"
+    },
+    {
+      "file": "src/data/jActivities.js",
+      "text": "lo",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "nube",
+      "source": "/audio/lecciones/b/Nube.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "carro",
+      "source": "/audio/lecciones/c/Carro.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mesa",
+      "source": "/audio/lecciones/m/mesa.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "nube",
+      "source": "/audio/lecciones/b/Nube.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mono",
+      "source": "/audio/lecciones/m/mono.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "corazón",
+      "source": "/audio/lecciones/c/Corazón.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "limón",
+      "source": "/audio/lecciones/m/limon.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "na",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-na.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "ne",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-ne.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "no",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-no.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "nube",
+      "source": "/audio/lecciones/b/Nube.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "na",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-na.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "no",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-no.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "me",
+      "source": "/audio/lecciones/m/silaba-me.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "ne",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-ne.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "ma",
+      "source": "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-ma.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mu",
+      "source": "/audio/lecciones/m/silaba-mu.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "lo",
+      "source": "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "nube",
+      "source": "/audio/lecciones/b/Nube.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mono",
+      "source": "/audio/lecciones/m/mono.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mano",
+      "source": "/audio/lecciones/m/mano.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mono",
+      "source": "/audio/lecciones/m/mono.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mono",
+      "source": "/audio/lecciones/m/mono.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mano",
+      "source": "/audio/lecciones/m/mano.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "nube",
+      "source": "/audio/lecciones/b/Nube.mp3"
+    },
+    {
+      "file": "src/data/pData.js",
+      "text": "pera",
+      "source": "/audio/lecciones/m/pera.mp3"
+    },
+    {
+      "file": "src/data/pData.js",
+      "text": "luna",
+      "source": "/audio/lecciones/abecedario/luna.mp3"
+    },
+    {
+      "file": "src/data/wordPracticeData.js",
+      "text": "sol",
+      "source": "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-sol.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "mi",
+      "source": "/audio/lecciones/m/silaba-mi.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "ne",
+      "source": "/audio/lecciones/gr/silaba-ne.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "ne",
+      "source": "/audio/lecciones/gr/silaba-ne.mp3"
+    },
+    {
+      "file": "src/data/nData.js",
+      "text": "na",
+      "source": "/audio/lecciones/enie/silaba-na.mp3"
+    }
+  ]
+}

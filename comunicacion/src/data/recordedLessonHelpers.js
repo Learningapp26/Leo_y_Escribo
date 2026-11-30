@@ -1,3 +1,5 @@
+import { reusedLessonAudio } from './reusedLessonAudio.js'
+
 // Enable only supplied recordings, preserving case and intentional filename aliases.
 export function connectLessonRecordings(lesson, filenames, aliases = {}) {
   const files = new Map(filenames.map(file => [file.toLowerCase(), file]))
@@ -6,7 +8,7 @@ export function connectLessonRecordings(lesson, filenames, aliases = {}) {
     if (value.src) {
       const expected = value.src.split('/').pop().toLowerCase()
       const filename = files.get((aliases[expected] ?? expected).toLowerCase())
-      value.available = Boolean(filename)
+      value.available = Boolean(filename || reusedLessonAudio[value.src])
       if (filename) value.src = `/audio/lecciones/${lesson.id}/${filename}`
     }
     Object.values(value).forEach(visit)

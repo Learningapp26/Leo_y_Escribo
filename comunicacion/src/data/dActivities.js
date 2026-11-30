@@ -232,7 +232,7 @@ export const dSyllableSearch = {
       id: 'me',
       syllable: 'me',
       isTarget: false,
-      audio: null,
+      audio: "/audio/lecciones/m/silaba-me.mp3",
     },
     {
       id: 'di',
@@ -244,7 +244,7 @@ export const dSyllableSearch = {
       id: 'lo',
       syllable: 'lo',
       isTarget: false,
-      audio: null,
+      audio: "/audio/lecciones/escritura-vocales-juntas/Silaba-lo.mp3",
     },
     {
       id: 'du',

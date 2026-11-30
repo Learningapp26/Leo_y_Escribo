@@ -1,3 +1,5 @@
+import { reusedLessonAudio } from './reusedLessonAudio.js'
+
 // Content builders shared by book-based lessons. Audio metadata is also the
 // recording script: each audio object used by a screen has its exact transcript.
 export function createBookContent(lessonId) {
@@ -5,6 +7,7 @@ export function createBookContent(lessonId) {
     .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
   const audio = (name, text, category = 'Instrucciones') => ({
     src: `/audio/lecciones/${lessonId}/${name}.mp3`, text, category,
+    ...(reusedLessonAudio[`/audio/lecciones/${lessonId}/${name}.mp3`] ? { available: true } : {}),
   })
   const word = (text, illustrated = false) => ({
     id: slug(text), label: text,

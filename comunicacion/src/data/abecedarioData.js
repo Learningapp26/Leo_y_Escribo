@@ -37,13 +37,15 @@ const rows = [
 export const alphabetEntries = rows.map(([letter, name, text, image, sound]) => {
   const id = letter === 'ñ' ? 'enie' : letter
   const letterAudio = audio(`letra-${id}`, name, 'Letras')
+  const soundInstruction = sound
+    ? `/${sound}/. Escucha ${text}. Encuentra la primera letra de su nombre.`
+    : 'La hache no tiene sonido. Encuentra la letra muda al inicio de hormiga.'
   return {
     id, letter, label: `${letter.toLocaleUpperCase('es')}${letter}`, caption: text,
     image: `/images/lecciones/${image}`, imageAlt: text,
     audio: word(text).audio, letterAudio,
-    soundAudio: audio(`sonido-${id}`, sound
-      ? `/${sound}/. Escucha ${text}. Encuentra la primera letra de su nombre.`
-      : 'La hache no tiene sonido. Encuentra la letra muda al inicio de hormiga.', 'Sonidos'),
+    soundInstruction,
+    soundAudio: audio(`sonido-${id}`, sound ?? soundInstruction, 'Sonidos'),
   }
 })
 
@@ -82,7 +84,7 @@ export function createAlphabetLesson(random = Math.random) {
   const find = (entry, mode) => ({
     ...select(`${mode}-${entry.id}`, undefined, '', alphabetEntries, [entry.id], {
       optionLayout: 'board', showOptionLabels: true, hideWord: true,
-      teacherPrompt: mode === 'letras' ? `Di el nombre de la letra: ${entry.letterAudio.text}.` : entry.soundAudio.text,
+      teacherPrompt: mode === 'letras' ? `Di el nombre de la letra: ${entry.letterAudio.text}.` : entry.soundInstruction,
       prompt: { label: entry.label, listenLabel: mode === 'letras' ? 'la letra' : 'el sonido',
         audio: mode === 'letras' ? entry.letterAudio : entry.soundAudio },
     }),

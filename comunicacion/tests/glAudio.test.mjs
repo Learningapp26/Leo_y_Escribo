@@ -22,7 +22,7 @@ test('gl recordings use exact existing MP3 filenames and missing recordings stay
     Object.values(value).forEach(visit)
   }
   visit(lesson)
-  assert.equal(enabled.size, 55)
+  assert.equal(enabled.size, 56)
   assert.ok(lesson.reading.audio.src.endsWith('/El globo azul.mp3'))
 })
 
