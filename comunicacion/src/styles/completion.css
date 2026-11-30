@@ -331,8 +331,11 @@ Sirve para sílabas, palabras, letras*/
 /* Palabra incompleta */
 .completion-word-pattern {
     font-family: var(--font-content);
-    font-size: var(--font-size-xl);
+    font-size: clamp(40px, 6vw, 56px);
     font-weight: var(--font-weight-bold);
+    line-height: 1.25;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 
     letter-spacing: .08em;
 }
@@ -426,8 +429,8 @@ Sirve para sílabas, palabras, letras*/
 .completion-words-sentence {
     text-align: center;
     font-family: var(--font-content);
-    font-size: var(--font-size-lg);
-    line-height: 2.2;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.8;
 }
 
 /* Espacio donde cae una palabra */

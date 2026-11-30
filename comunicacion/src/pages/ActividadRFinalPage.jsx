@@ -10,14 +10,19 @@ import {
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonAudioButton from '../components/common/LessonAudioButton'
+import BookLessonImage from '../components/lessons/BookLessonImage'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import StarsCounter from '../components/progress/StarsCounter'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
+  asAudio,
   rCompletionInstructionAudio,
   rCompletionExercises,
+  rFinalCongratulationsAudio,
   rSentenceExercises,
+  rSyllableOptions,
 } from '../data/rLessonData'
 import { playAudio } from '../lib/audioPlayer'
 import { registrarLeccionCompletada, registrarProgreso } from '../lib/progreso'
@@ -27,6 +32,7 @@ const exercises = [
   ...rCompletionExercises.map((exercise) => ({
     ...exercise,
     type: 'word',
+    options: rSyllableOptions,
   })),
   ...rSentenceExercises.map((exercise) => ({
     ...exercise,
@@ -43,18 +49,23 @@ function ActividadRFinalPage() {
 
   const themeClass = getLessonThemeClass('r')
   const exercise = exercises[exerciseIndex]
+  const [beforeSlot, afterSlot] = (exercise.type === 'word' ? exercise.pattern : exercise.sentence).split(/_{2,}/)
+  const exerciseAudio = exercise.type === 'word' ? exercise.audio : exercise.sentenceAudio
+  const isWord = exercise.type === 'word'
+  const partIndex = isWord ? 1 : 2
+  const isLastWord = isWord && exerciseIndex === rCompletionExercises.length - 1
 
   const isLast = exerciseIndex === exercises.length - 1
 
   const selectAnswer = (answer) => {
-    if (feedback === 'correct') return
+    if (feedback) return
 
     setSelectedAnswer(answer)
     setFeedback('')
   }
 
   const checkAnswer = () => {
-    if (!selectedAnswer) return
+    if (!selectedAnswer || feedback) return
 
     const correct =
       selectedAnswer === exercise.answer
@@ -64,11 +75,8 @@ function ActividadRFinalPage() {
     if (correct) {
       setStars((current) => current + 1)
 
-      playAudio(
-        exercise.type === 'word'
-          ? exercise.completedAudio
-          : exercise.completedAudio,
-      )
+      const answerAudio = exercise.completedAudio ?? exercise.audio
+      if (answerAudio) playAudio(answerAudio)
     }
 
     registrarProgreso({
@@ -84,6 +92,7 @@ function ActividadRFinalPage() {
   }
 
   const nextExercise = () => {
+    if (feedback !== 'correct') return
     if (isLast) {
       setFinished(true)
       return
@@ -125,18 +134,12 @@ function ActividadRFinalPage() {
             label="Estrellas"
           />
 
-          <Button
-            variant="audio"
-            icon={Volume2}
+          <LessonAudioButton
+            audio={asAudio(rFinalCongratulationsAudio)}
             fullWidth
-            onClick={() =>
-              playAudio(
-                '/audio/lecciones/r/felicitacion-final.mp3',
-              )
-            }
           >
             Escuchar felicitación
-          </Button>
+          </LessonAudioButton>
 
           <Button
             to="/lecciones/unidad/1"
@@ -173,9 +176,9 @@ function ActividadRFinalPage() {
       </header>
 
       <ProgressBar
-        value={exerciseIndex + 1}
-        max={exercises.length}
-        label={`Ejercicio ${exerciseIndex + 1} de ${exercises.length}`}
+        value={partIndex}
+        max={2}
+        label={`Parte ${partIndex} de 2`}
       />
 
       <StarsCounter
@@ -205,31 +208,26 @@ function ActividadRFinalPage() {
             </Button>
           )}
 
-          <Button
-            variant="audio"
-            icon={Volume2}
-            size="large"
-            onClick={() =>
-              playAudio(exercise.audio)
-            }
-          >
-            Escuchar ejercicio
-          </Button>
         </div>
 
         <div className="completion-content">
+          <LessonAudioButton audio={asAudio(exerciseAudio)} size="large">
+            {isWord ? 'Escuchar palabra' : 'Escuchar oración'}
+          </LessonAudioButton>
           {exercise.type === 'word' && (
             <>
               <div className="completion-word">
-                <img
+                <BookLessonImage
+                  key={exercise.image}
+                  featured
                   className="completion-word-image"
                   src={exercise.image}
-                  alt={exercise.imageAlt}
+                  alt={exercise.word}
                 />
 
                 <div className="completion-word-content">
                   <p className="completion-words-sentence">
-                    {exercise.prefix}
+                    {beforeSlot}
 
                     <span
                       className={[
@@ -239,10 +237,10 @@ function ActividadRFinalPage() {
                         .filter(Boolean)
                         .join(' ')}
                     >
-                      {selectedAnswer || '___'}
+                      {selectedAnswer || '__'}
                     </span>
 
-                    {exercise.suffix}
+                    {afterSlot}
                   </p>
                 </div>
               </div>
@@ -251,7 +249,7 @@ function ActividadRFinalPage() {
 
           {exercise.type === 'sentence' && (
             <p className="completion-words-sentence">
-              {exercise.beginning}{' '}
+              {beforeSlot}
 
               <span
                 className={[
@@ -264,9 +262,7 @@ function ActividadRFinalPage() {
                 {selectedAnswer || '________'}
               </span>
 
-              {exercise.ending
-                ? ` ${exercise.ending}`
-                : '.'}
+              {afterSlot}
             </p>
           )}
 
@@ -278,21 +274,18 @@ function ActividadRFinalPage() {
               const selected =
                 selectedAnswer === option
 
-              const incorrect =
-                feedback === 'retry' && selected
+              const stateClass = !selected ? ''
+                : feedback === 'correct' ? 'selection-button--correct'
+                  : feedback === 'retry' ? 'selection-button--incorrect'
+                    : 'selection-button--selected'
 
               return (
                 <Button
                   key={option}
-                  variant={
-                    incorrect
-                      ? 'retry'
-                      : selected
-                        ? 'primary'
-                        : 'secondary'
-                  }
-                  className="selection-button"
+                  variant="secondary"
+                  className={['selection-button', stateClass].filter(Boolean).join(' ')}
                   aria-pressed={selected}
+                  disabled={Boolean(feedback)}
                   onClick={() => selectAnswer(option)}
                 >
                   <span className="selection-word">
@@ -351,7 +344,7 @@ function ActividadRFinalPage() {
             >
               {isLast
                 ? 'Finalizar lección'
-                : 'Siguiente ejercicio'}
+                : isLastWord ? 'Continuar con las oraciones' : 'Siguiente ejercicio'}
             </Button>
           )}
         </div>

@@ -317,7 +317,7 @@ function ActividadPlFinalPage() {
             </Button>
           </div>
 
-          <p aria-live="polite" className="text-sentence">
+          <p aria-live="polite" className="text-sentence completion-words-sentence">
             {fillBlank(sentenceItem.sentence, selectedWord)}
           </p>
 

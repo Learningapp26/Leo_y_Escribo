@@ -1,247 +1,290 @@
 import ActivityFeedback from '../components/common/ActivityFeedback'
+import ListeningWords from '../components/lessons/ListeningWords'
+import SoundIntroduction from '../components/lessons/SoundIntroduction'
+import BookLessonImage from '../components/lessons/BookLessonImage'
 import { useState } from 'react'
-import {
-  ArrowRight,
-  Check,
-  RotateCcw,
-  Volume2,
-} from 'lucide-react'
+import { ArrowRight, Check, Feather, RotateCcw, Zap } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
-import StarsCounter from '../components/progress/StarsCounter'
 import { getLessonThemeClass } from '../data/lessonColors'
-import { rSoundExercises } from '../data/rLessonData'
+import {
+  asAudio,
+  rInitialSelection,
+  rSoundExercises,
+  rSoundIntro,
+  rStrengthFeedbackAudio,
+  rStrengthInstructionAudio,
+  rTongueTwisters,
+} from '../data/rLessonData'
 import { playAudio } from '../lib/audioPlayer'
 import { registrarProgreso } from '../lib/progreso'
+import '../styles/selection.css'
 
-function ActividadRSonidosPage() {
-  const [exerciseIndex, setExerciseIndex] = useState(0)
-  const [selectedAnswer, setSelectedAnswer] = useState('')
+// Páginas 30 y 32 del libro.
+const PHASES = ['sonido', 'seleccion', 'trabalenguas', 'fuerte']
+
+const STRENGTH_OPTIONS = [
+  { value: 'fuerte', label: 'R fuerte', Icon: Zap },
+  { value: 'suave', label: 'R suave', Icon: Feather },
+]
+
+function playIfAvailable(audio) {
+  if (audio) playAudio(audio)
+}
+
+function Instruction({ text, audio }) {
+  return (
+    <div className="selection-instructions">
+      <p className="text-instruction">{text}</p>
+      <LessonAudioButton audio={asAudio(audio)}>Escuchar instrucción</LessonAudioButton>
+    </div>
+  )
+}
+
+function stateClass(selected, result) {
+  if (!selected) return ''
+  if (result === 'correct') return 'selection-button--correct'
+  if (result === 'retry') return 'selection-button--incorrect'
+  return 'selection-button--selected'
+}
+
+// Parte 2: tocar los dibujos que empiezan como rosa
+function InitialSelection({ onNext }) {
+  const { items, instructionAudio } = rInitialSelection
+  const targetIds = items.filter((item) => item.startsWithR).map((item) => item.id)
+  const [selectedIds, setSelectedIds] = useState([])
   const [feedback, setFeedback] = useState('')
-  const [stars, setStars] = useState(0)
 
-  const themeClass = getLessonThemeClass('r')
-  const exercise = rSoundExercises[exerciseIndex]
-
-  const isLast =
-    exerciseIndex === rSoundExercises.length - 1
-
-  const selectAnswer = (answer) => {
-    setSelectedAnswer(answer)
-    setFeedback('')
+  const toggle = (item) => {
+    if (feedback) return
+    playIfAvailable(item.audio)
+    setSelectedIds((current) =>
+      current.includes(item.id) ? current.filter((id) => id !== item.id) : [...current, item.id],
+    )
   }
 
-  const checkAnswer = () => {
-    if (!selectedAnswer) return
-
-    const correct =
-      selectedAnswer === exercise.answer
-
-    setFeedback(correct ? 'correct' : 'retry')
-
-    if (correct) {
-      setStars((current) => current + 1)
-      playAudio(
-        exercise.answer === 'fuerte'
-          ? '/audio/lecciones/r/respuesta-r-fuerte.mp3'
-          : '/audio/lecciones/r/respuesta-r-suave.mp3',
-      )
-    }
+  const check = () => {
+    const isCorrect =
+      selectedIds.length === targetIds.length &&
+      selectedIds.every((id) => targetIds.includes(id))
+    setFeedback(isCorrect ? 'correct' : 'retry')
 
     registrarProgreso({
       actividad: 'r-sonidos',
-      correcto: correct,
-      detalle: { leccionId: 'r', ejercicioId: exercise.id },
+      correcto: isCorrect,
+      detalle: { leccionId: 'r', fase: 'seleccion' },
     })
   }
 
-  const resetAnswer = () => {
-    setSelectedAnswer('')
+  return (
+    <Card className="selection-card">
+      <Instruction
+        text="Di en voz alta lo que muestra cada figura. Toca las que empiecen con el mismo sonido que la palabra rosa."
+        audio={instructionAudio}
+      />
+
+      <div className="selection-options">
+        {items.map((item) => (
+          <button
+            className={['selection-button', stateClass(selectedIds.includes(item.id), feedback)].filter(Boolean).join(' ')}
+            type="button"
+            key={item.id}
+            aria-pressed={selectedIds.includes(item.id)}
+            onClick={() => toggle(item)}
+          >
+            <BookLessonImage className="selection-image" src={item.image} alt={item.name} hideLabel />
+            <span className="selection-word">{item.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {feedback === 'correct' && (
+        <ActivityFeedback correct message={<>¡Muy bien! Todas empiezan con el sonido de rosa.</>} />
+      )}
+      {feedback === 'retry' && (
+        <ActivityFeedback correct={false} message={<>Revisa otra vez. Algunos dibujos no empiezan con ese sonido.</>} />
+      )}
+
+      {!feedback && (
+        <Button icon={Check} size="large" fullWidth disabled={selectedIds.length === 0} onClick={check}>
+          Comprobar selección
+        </Button>
+      )}
+      {feedback === 'retry' && (
+        <Button variant="retry" icon={RotateCcw} size="large" fullWidth onClick={() => { setSelectedIds([]); setFeedback('') }}>
+          Volver a intentar
+        </Button>
+      )}
+      {feedback === 'correct' && (
+        <Button icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={onNext}>
+          Siguiente parte
+        </Button>
+      )}
+    </Card>
+  )
+}
+
+// Parte 4: ¿fuerte o suave? Un dibujo a la vez
+function StrengthPhase() {
+  const [index, setIndex] = useState(0)
+  const [selected, setSelected] = useState('')
+  const [feedback, setFeedback] = useState('')
+  const exercise = rSoundExercises[index]
+  const isLast = index === rSoundExercises.length - 1
+
+  const check = () => {
+    if (!selected) return
+    const isCorrect = selected === exercise.answer
+    setFeedback(isCorrect ? 'correct' : 'retry')
+    if (isCorrect) playIfAvailable(rStrengthFeedbackAudio[exercise.answer])
+
+    registrarProgreso({
+      actividad: 'r-sonidos',
+      correcto: isCorrect,
+      detalle: { leccionId: 'r', fase: 'fuerte', ejercicioId: exercise.id },
+    })
+  }
+
+  const reset = () => {
+    setSelected('')
     setFeedback('')
   }
 
-  const nextExercise = () => {
-    setExerciseIndex((current) => current + 1)
-    resetAnswer()
+  const next = () => {
+    reset()
+    setIndex((current) => current + 1)
   }
 
   return (
-    <main
-      className={`page selection-page ${themeClass}`}
-      aria-labelledby="r-sounds-title"
-    >
-      <BackButton
-        label="Volver a la lección"
-        to="/lecciones/r"
+    <Card className="selection-card">
+      <Instruction
+        text="Nombra el dibujo despacio. ¿La letra r suena fuerte o suave?"
+        audio={rStrengthInstructionAudio}
       />
+
+      <BookLessonImage key={exercise.image} featured src={exercise.image} alt={exercise.word} />
+
+      <h2 className="selection-word">{exercise.word}</h2>
+
+      <LessonAudioButton audio={asAudio(exercise.audio)}>Escuchar palabra</LessonAudioButton>
+
+      <div className="selection-options">
+        {STRENGTH_OPTIONS.map(({ value, label, Icon }) => {
+          const isSelected = selected === value
+          return (
+            <button
+              className={['selection-button', stateClass(isSelected, feedback)].filter(Boolean).join(' ')}
+              type="button"
+              key={value}
+              aria-pressed={isSelected}
+              onClick={() => {
+                if (feedback) return
+                setSelected(value)
+              }}
+            >
+              <Icon size={48} aria-hidden="true" />
+              <span className="selection-word">{label}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      {feedback === 'correct' && (
+        <ActivityFeedback correct message={<>¡Correcto! En {exercise.word}, la r suena {exercise.answer}.</>} />
+      )}
+      {feedback === 'retry' && (
+        <ActivityFeedback correct={false} message={<>Escucha la palabra otra vez e inténtalo de nuevo.</>} />
+      )}
+
+      {!feedback && (
+        <Button icon={Check} size="large" fullWidth disabled={!selected} onClick={check}>
+          Comprobar
+        </Button>
+      )}
+      {feedback === 'retry' && (
+        <Button variant="retry" icon={RotateCcw} size="large" fullWidth onClick={reset}>
+          Volver a intentar
+        </Button>
+      )}
+      {feedback === 'correct' && (
+        <Button to={isLast ? '/actividad/r-silabas' : undefined} icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={isLast ? undefined : next}>
+          {isLast ? 'Ir a la siguiente actividad' : 'Siguiente palabra'}
+        </Button>
+      )}
+    </Card>
+  )
+}
+
+function ActividadRSonidosPage() {
+  const [phaseIndex, setPhaseIndex] = useState(0)
+  const phase = PHASES[phaseIndex]
+  const themeClass = getLessonThemeClass('r')
+  const goToNextPhase = () => setPhaseIndex((current) => current + 1)
+
+  return (
+    <main className={`page selection-page ${themeClass}`} aria-labelledby="r-sonidos-title">
+      <BackButton label="Volver a la lección" to="/lecciones/r" />
 
       <header className="text-center">
-        <span className="text-ui-label">
-          Actividad 2
-        </span>
-
-        <h1 id="r-sounds-title">
-          R fuerte y R suave
-        </h1>
+        <span className="text-ui-label">Actividad 1</span>
+        <h1 id="r-sonidos-title">Reconozcamos el sonido de la letra r</h1>
       </header>
 
-      <ProgressBar
-        value={exerciseIndex + 1}
-        max={rSoundExercises.length}
-        label={`Palabra ${exerciseIndex + 1} de ${rSoundExercises.length}`}
-      />
+      <ProgressBar value={phaseIndex + 1} max={PHASES.length} label={`Parte ${phaseIndex + 1} de ${PHASES.length}`} />
 
-      <StarsCounter
-        current={stars}
-        total={rSoundExercises.length}
-        label="Estrellas"
-      />
+      {phase === 'sonido' && (
+        <Card className="selection-card">
+          <Instruction
+            text="Mira la rosa y di su nombre despacio. ¿Cuál es el primer sonido que escuchas? Repítelo varias veces."
+            audio={rSoundIntro.instructionAudio}
+          />
 
-      <Card className="selection-card">
-        <div className="selection-instructions">
-          <p className="text-instruction">
-            Escucha la palabra y decide si la letra R tiene
-            un sonido fuerte o un sonido suave.
-          </p>
+          <SoundIntroduction
+            sounds={[{ letter: 'r', audioSrc: rSoundIntro.soundAudio }]}
+            word={rSoundIntro.mainWord}
+          />
 
-          <Button
-            variant="audio"
-            size="large"
-            icon={Volume2}
-            onClick={() =>
-              playAudio(
-                '/audio/lecciones/r/instruccion-sonido-fuerte-suave.mp3',
-              )
-            }
-          >
-            Escuchar instrucción
+          <ListeningWords items={rSoundIntro.exampleWords} letter="R" />
+
+          <Button icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={goToNextPhase}>
+            Continuar
           </Button>
-        </div>
+        </Card>
+      )}
 
-        <img
-          className="selection-image"
-          src={exercise.image}
-          alt={exercise.imageAlt}
-        />
+      {phase === 'seleccion' && <InitialSelection onNext={goToNextPhase} />}
 
-        <h2 className="selection-word">
-          {exercise.word}
-        </h2>
+      {phase === 'trabalenguas' && (
+        <Card className="selection-card">
+          <Instruction
+            text="Escucha los siguientes trabalenguas. Practica con tu maestra. Cuando los aprendas, dilos en clase junto a tus compañeros."
+            audio={rTongueTwisters.instructionAudio}
+          />
 
-        <Button
-          variant="audio"
-          icon={Volume2}
-          onClick={() => playAudio(exercise.audio)}
-        >
-          Escuchar palabra
-        </Button>
+          <div className="selection-options">
+            {rTongueTwisters.items.map((item) => (
+              <div className="selection-button" key={item.id}>
+                <BookLessonImage className="selection-image" src={item.image} alt={item.imageAlt} hideLabel />
+                {item.lines.map((line) => (
+                  <span className="selection-word" key={line}>{line}</span>
+                ))}
+                <LessonAudioButton audio={asAudio(item.audio)}>Escuchar</LessonAudioButton>
+              </div>
+            ))}
+          </div>
 
-        <div className="selection-options">
-          {[
-            {
-              value: 'fuerte',
-              label: 'R fuerte',
-            },
-            {
-              value: 'suave',
-              label: 'R suave',
-            },
-          ].map((option) => {
-            const selected =
-              selectedAnswer === option.value
-
-            const incorrect =
-              feedback === 'retry' && selected
-
-            return (
-              <Button
-                key={option.value}
-                variant={
-                  incorrect
-                    ? 'retry'
-                    : selected
-                      ? 'primary'
-                      : 'secondary'
-                }
-                className="selection-button"
-                aria-pressed={selected}
-                onClick={() =>
-                  selectAnswer(option.value)
-                }
-              >
-                <span className="selection-word">
-                  {option.label}
-                </span>
-              </Button>
-            )
-          })}
-        </div>
-
-        {feedback === 'correct' && (
-          <ActivityFeedback correct message={<>
-            ¡Correcto! En {exercise.word}, la letra R tiene
-            sonido {exercise.answer}.
-          </>} />
-        )}
-
-        {feedback === 'retry' && (
-          <ActivityFeedback correct={false} message={<>
-            Escucha nuevamente la palabra e inténtalo otra
-            vez.
-          </>} />
-        )}
-
-        {!feedback && (
-          <Button
-            icon={Check}
-            size="large"
-            fullWidth
-            disabled={!selectedAnswer}
-            onClick={checkAnswer}
-          >
-            Comprobar respuesta
+          <Button icon={ArrowRight} iconPosition="right" size="large" fullWidth onClick={goToNextPhase}>
+            Siguiente parte
           </Button>
-        )}
+        </Card>
+      )}
 
-        {feedback === 'retry' && (
-          <Button
-            variant="retry"
-            icon={RotateCcw}
-            size="large"
-            fullWidth
-            onClick={resetAnswer}
-          >
-            Intentar nuevamente
-          </Button>
-        )}
+      {phase === 'fuerte' && <StrengthPhase />}
 
-        {feedback === 'correct' && (
-          isLast ? (
-            <Button
-              to="/actividad/r-final"
-              icon={ArrowRight}
-              iconPosition="right"
-              size="large"
-              fullWidth
-            >
-              Ir a la actividad final
-            </Button>
-          ) : (
-            <Button
-              icon={ArrowRight}
-              iconPosition="right"
-              size="large"
-              fullWidth
-              onClick={nextExercise}
-            >
-              Siguiente palabra
-            </Button>
-          )
-        )}
-      </Card>
     </main>
   )
 }

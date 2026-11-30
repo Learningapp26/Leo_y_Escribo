@@ -56,6 +56,11 @@ function LeccionYPage() {
         aria-labelledby="y-example-title"
       >
         <h2 id="y-example-title">Conversemos</h2>
+        
+        <p className="text-instruction">
+          Estas preguntas se trabajan de forma oral, guiadas por la maestra.
+          No es necesario responderlas por escrito.
+        </p>
 
         <div className="comprehension-grid">
           {yComprehensionQuestions.map((question, index) => (

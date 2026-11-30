@@ -1,0 +1,114 @@
+/* Repaso de U1: estilos limitados al juego de palabras. */
+.word-game-page > header > .selection-instructions {
+  margin: 24px auto 0;
+}
+
+.word-game-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  width: 100%;
+  padding: 20px;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.word-game-stage > svg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.word-game-stage h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+}
+
+.word-game-round {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-content);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+}
+
+.word-game-options {
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.word-game-options > .selection-button {
+  min-width: 0;
+  width: 100%;
+}
+
+.word-game-options .selection-image {
+  width: 100%;
+  max-width: 185px;
+  height: 170px;
+  object-fit: contain;
+}
+
+.word-game-options .selection-word {
+  overflow-wrap: anywhere;
+}
+
+.word-game-card--words .selection-word {
+  font-size: clamp(32px, 4vw, 44px);
+}
+
+.word-game-error {
+  margin: 0;
+  color: var(--ink);
+  background: var(--peach);
+  padding: 16px;
+  border-radius: 18px;
+}
+
+@media (max-width: 680px) {
+  .word-game-page > header > .selection-instructions {
+    grid-template-columns: 48px minmax(0, 1fr) 56px;
+    gap: 10px;
+  }
+
+  .word-game-page .selection-instructions::before {
+    display: block;
+    width: 48px;
+    height: 70px;
+  }
+
+  .word-game-page .selection-instructions > p {
+    grid-column: 2;
+    padding: 14px;
+    font-size: 20px;
+  }
+
+  .word-game-page .selection-instructions > .btn--audio {
+    grid-column: 3;
+    width: 56px;
+    height: 56px;
+    min-height: 56px;
+  }
+
+  .word-game-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .word-game-options .selection-image {
+    height: 130px;
+  }
+}
+
+@media (max-width: 380px) {
+  .word-game-options {
+    grid-template-columns: 1fr;
+  }
+}

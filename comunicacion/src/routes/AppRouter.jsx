@@ -39,6 +39,7 @@ import ActividadSFinalPage from '../pages/ActividadSFinalPage'
 import LeccionRPage from '../pages/LeccionRPage'
 import ActividadRSilabasPage from '../pages/ActividadRSilabasPage'
 import ActividadRSonidosPage from '../pages/ActividadRSonidosPage'
+import ActividadRCompletarPage from '../pages/ActividadRCompletarPage'
 import ActividadRFinalPage from '../pages/ActividadRFinalPage'
 
 import LeccionTPage from '../pages/LeccionTPage'
@@ -305,6 +306,11 @@ function AppRouter() {
           <Route
             path="/actividad/r-sonidos"
             element={<ActividadRSonidosPage />}
+          />
+
+          <Route
+            path="/actividad/r-completar"
+            element={<ActividadRCompletarPage />}
           />
 
           <Route

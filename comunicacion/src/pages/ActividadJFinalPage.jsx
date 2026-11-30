@@ -373,7 +373,7 @@ function ActividadJFinalPage() {
                         correctamente la oración.
                     </p>
 
-                    <p className="text-sentence">
+                    <p className="text-sentence completion-words-sentence">
                         {sentence.sentence.replace(
                             '___',
                             selectedOption || '________',

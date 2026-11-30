@@ -543,7 +543,7 @@ function ActividadSilabasInversasNPage() {
             Escuchar oración
           </Button>
 
-          <p className="text-sentence">
+          <p className="text-sentence completion-words-sentence">
             {sentenceItem.template.replace(
               '___',
               selectedOption || '________',

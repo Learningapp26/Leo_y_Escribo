@@ -539,7 +539,7 @@ function ActividadSilabasInversasLPage() {
             alt=""
           />
 
-          <p className="text-sentence">{renderedSentence}</p>
+          <p className="text-sentence completion-words-sentence">{renderedSentence}</p>
 
           <div className="selection-options">
             {siLWordOptions.map((word) => (

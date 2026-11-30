@@ -507,7 +507,7 @@ function ActividadSilabasInversasSPage() {
             Escuchar oración
           </Button>
 
-          <p className="text-sentence">{sentenceItem.sentence}</p>
+          <p className="text-sentence completion-words-sentence">{sentenceItem.sentence}</p>
 
           <div className="selection-options">
             {sentenceItem.options.map((option) => {

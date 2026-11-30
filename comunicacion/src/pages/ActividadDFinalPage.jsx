@@ -145,7 +145,7 @@ function ActividadDFinalPage() {
       {phase === 'oraciones' && (
         <Card className="selection-card">
           <p className="text-instruction">Elige la opción que completa la oración con mayúscula cuando corresponde.</p>
-          <p className="text-sentence">{sentence.sentence.replace('___', selectedOption || '________')}</p>
+          <p className="text-sentence completion-words-sentence">{sentence.sentence.replace('___', selectedOption || '________')}</p>
           <div className="selection-options">
             {sentence.options.map((option) => {
               const selected = selectedOption === option

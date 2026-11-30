@@ -278,7 +278,7 @@ function ActividadNFinalPage() {
             </LessonAudioButton>
           </div>
 
-          <p className="text-sentence">{matchItem.sentence}</p>
+          <p className="text-sentence completion-words-sentence">{matchItem.sentence}</p>
 
           <LessonAudioButton audio={asAudio(matchItem.audio)}>Escuchar oración</LessonAudioButton>
 

@@ -322,7 +322,7 @@ function ActividadLFinalPage() {
               data-audio-src={sentence.sentenceAudio}
               onClick={() => playAudio(sentence.sentenceAudio)}
             />
-            <p className="text-sentence">
+            <p className="text-sentence completion-words-sentence">
               {sentence.sentence.replace('___', selectedOption || '________')}
             </p>
           </div>

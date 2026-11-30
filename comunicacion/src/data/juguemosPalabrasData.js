@@ -1,189 +1,43 @@
-export const JUGUEMOS_PALABRAS_ID =
-  'juguemos-palabras'
+import { mImagePool } from './mData.js'
+import { lImagePool } from './lImagenes.js'
+import { sSoundStartChoices } from './sData.js'
+import { rSoundExercises } from './rLessonData.js'
+import { pImagePool } from './pData.js'
+import { tImagePool } from './tData.js'
+import { nInitialPairMatching, nSoundIntro } from './nData.js'
 
-const IMAGE_FOLDER =
-  '/images/lecciones/juguemos-palabras'
+export const JUGUEMOS_PALABRAS_ID = 'juguemos-palabras'
+export const JUGUEMOS_INSTRUCTION = 'Primero escucha y elige la imagen. Después, escucha y elige la palabra escrita. Puedes volver a escuchar cuando lo necesites.'
 
-export const JUGUEMOS_PICTURE_WORDS = [
-  {
-    id: 'luna',
-    word: 'luna',
-    image: `${IMAGE_FOLDER}/luna.png`,
-    imageAlt: 'La luna',
-  },
-  {
-    id: 'rosa',
-    word: 'rosa',
-    image: `${IMAGE_FOLDER}/rosa.png`,
-    imageAlt: 'Una rosa',
-  },
-  {
-    id: 'mula',
-    word: 'mula',
-    image: `${IMAGE_FOLDER}/mula.png`,
-    imageAlt: 'Una mula',
-  },
-  {
-    id: 'piso',
-    word: 'piso',
-    image: `${IMAGE_FOLDER}/piso.png`,
-    imageAlt: 'Un piso',
-  },
-  {
-    id: 'tele',
-    word: 'tele',
-    image: `${IMAGE_FOLDER}/tele.png`,
-    imageAlt: 'Un televisor',
-  },
-  {
-    id: 'oso',
-    word: 'oso',
-    image: `${IMAGE_FOLDER}/oso.png`,
-    imageAlt: 'Un oso',
-  },
-  {
-    id: 'puma',
-    word: 'puma',
-    image: `${IMAGE_FOLDER}/puma.png`,
-    imageAlt: 'Un puma',
-  },
-  {
-    id: 'loro',
-    word: 'loro',
-    image: `${IMAGE_FOLDER}/loro.png`,
-    imageAlt: 'Un loro',
-  },
-  {
-    id: 'mano',
-    word: 'mano',
-    image: `${IMAGE_FOLDER}/mano.png`,
-    imageAlt: 'Una mano',
-  },
-  {
-    id: 'rata',
-    word: 'rata',
-    image: `${IMAGE_FOLDER}/rata.png`,
-    imageAlt: 'Una rata',
-  },
-  {
-    id: 'rama',
-    word: 'rama',
-    image: `${IMAGE_FOLDER}/rama.png`,
-    imageAlt: 'Una rama',
-  },
-  {
-    id: 'topo',
-    word: 'topo',
-    image: `${IMAGE_FOLDER}/topo.png`,
-    imageAlt: 'Un topo',
-  },
-  {
-    id: 'pino',
-    word: 'pino',
-    image: `${IMAGE_FOLDER}/pino.png`,
-    imageAlt: 'Un pino',
-  },
-  {
-    id: 'lana',
-    word: 'lana',
-    image: `${IMAGE_FOLDER}/lana.png`,
-    imageAlt: 'Un ovillo de lana',
-  },
-  {
-    id: 'melon',
-    word: 'melón',
-    image: `${IMAGE_FOLDER}/melon.png`,
-    imageAlt: 'Un melón',
-  },
-  {
-    id: 'pala',
-    word: 'pala',
-    image: `${IMAGE_FOLDER}/pala.png`,
-    imageAlt: 'Una pala',
-  },
-  {
-    id: 'mono',
-    word: 'mono',
-    image: `${IMAGE_FOLDER}/mono.png`,
-    imageAlt: 'Un mono',
-  },
-  {
-    id: 'sala',
-    word: 'sala',
-    image: `${IMAGE_FOLDER}/sala.png`,
-    imageAlt: 'Una sala',
-  },
-  {
-    id: 'toro',
-    word: 'toro',
-    image: `${IMAGE_FOLDER}/toro.png`,
-    imageAlt: 'Un toro',
-  },
-  {
-    id: 'sol',
-    word: 'sol',
-    image: `${IMAGE_FOLDER}/sol.png`,
-    imageAlt: 'El sol',
-  },
-  {
-    id: 'moto',
-    word: 'moto',
-    image: `${IMAGE_FOLDER}/moto.png`,
-    imageAlt: 'Una motocicleta',
-  },
-  {
-    id: 'sapo',
-    word: 'sapo',
-    image: `${IMAGE_FOLDER}/sapo.png`,
-    imageAlt: 'Un sapo',
-  },
-  {
-    id: 'rita',
-    word: 'Rita',
-    image: `${IMAGE_FOLDER}/rita.png`,
-    imageAlt: 'Rita',
-  },
-  {
-    id: 'pepe',
-    word: 'Pepe',
-    image: `${IMAGE_FOLDER}/pepe.png`,
-    imageAlt: 'Pepe',
-  },
-  {
-    id: 'nati',
-    word: 'Nati',
-    image: `${IMAGE_FOLDER}/nati.png`,
-    imageAlt: 'Nati',
-  },
+// El repaso utiliza las mismas palabras e ilustraciones de las lecciones de U1.
+// Se evitan nombres propios: una imagen de una persona no permite identificar su nombre.
+const REVIEW_WORD_IDS = new Set([
+  'mama', 'mano', 'miel', 'mariposa', 'luna', 'lana', 'sapo', 'silla',
+  'rosa', 'rama', 'risa', 'toro', 'puma', 'pala', 'pie', 'tamal', 'tela',
+  'mono', 'pino', 'nena', 'nene', 'naranja', 'nariz', 'nube',
+])
+const lessonWords = [
+  ...mImagePool,
+  ...lImagePool,
+  ...sSoundStartChoices,
+  ...rSoundExercises,
+  ...pImagePool,
+  ...tImagePool,
+  ...nInitialPairMatching.items,
+  ...nSoundIntro.exampleWords,
 ]
 
-export const JUGUEMOS_READING_WORDS = [
-  'nena',
-  'loma',
-  'solo',
-  'meta',
-  'pato',
-  'mapa',
-  'tela',
-  'risa',
-  'lima',
-  'ala',
-  'sale',
-  'pita',
-  'mar',
-  'ramo',
-  'sal',
-  'polo',
-  'tapa',
-  'sano',
-  'mesa',
-  'pera',
-  'lupa',
-  'mora',
-  'pito',
-  'roto',
-  'nata',
-]
+export const JUGUEMOS_PICTURE_WORDS = [...new Map(lessonWords
+  .filter((item) => REVIEW_WORD_IDS.has(item.id))
+  .map((item) => [item.id, {
+    id: item.id,
+    word: item.word ?? item.name,
+    image: item.image,
+    imageAlt: item.word ?? item.name,
+  }])).values()]
+
+// Ambas etapas repasan el mismo vocabulario conocido.
+export const JUGUEMOS_READING_WORDS = JUGUEMOS_PICTURE_WORDS.map((item) => item.word)
 
 export function shuffleJuguemosItems(items) {
   const shuffled = [...items]

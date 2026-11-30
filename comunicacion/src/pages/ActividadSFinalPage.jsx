@@ -158,7 +158,7 @@ function ActividadSFinalPage() {
             <AudioPlaceholderButton>Escuchar oración</AudioPlaceholderButton>
           </div>
 
-          <p className="text-sentence">{sProperNounExercise.sentence}</p>
+          <p className="text-sentence completion-words-sentence">{sProperNounExercise.sentence}</p>
 
           <div className="selection-options">
             {sProperNounExercise.options.map((option) => {

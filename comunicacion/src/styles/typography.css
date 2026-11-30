@@ -36,6 +36,19 @@
   color: inherit;
 }
 
+/* Palabra de referencia de la actividad: no afecta instrucciones ni opciones. */
+:is(.completion-card, .selection-card, .syllables-card) > :is(.text-word, .selection-word) {
+  max-width: 100%;
+  font-size: clamp(40px, 6vw, 56px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+:is(.completion-card, .selection-card, .syllables-card) > .text-word .text-syllable {
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* ── Oración ───────────────────────────────────────────────── */
 /* Para lecturas cortas y oraciones de práctica */
 .text-sentence {

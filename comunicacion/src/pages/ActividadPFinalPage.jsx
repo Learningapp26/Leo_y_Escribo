@@ -11,6 +11,7 @@ import { getLessonThemeClass } from '../data/lessonColors'
 import {
   pFinalTraceInstructionAudio,
   pFinalTraceWords,
+  pProperNounReminderAudio,
   pSentenceCompletion,
 } from '../data/pData'
 import { playAudio } from '../lib/audioPlayer'
@@ -232,7 +233,7 @@ function ActividadPFinalPage() {
             Escuchar oración
           </Button>
 
-          <p className="text-sentence">
+          <p className="text-sentence completion-words-sentence">
             {sentence.sentence.replace('___', selectedOption || '________')}
           </p>
 
