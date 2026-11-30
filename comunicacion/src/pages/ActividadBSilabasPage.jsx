@@ -81,7 +81,7 @@ function ActividadBSilabasPage() {
       {phase === 'imagenes' && (
         <>
           <img className="selection-image selection-image--featured" src={exercise.image} alt={exercise.word} />
-          <Button variant="audio" icon={Volume2} onClick={() => playAudio(exercise.audio)}>Escuchar {exercise.word}</Button>
+          <Button variant="audio" icon={Volume2} onClick={() => playAudio(exercise.audio)}>Escuchar palabra</Button>
         </>
       )}
       {phase === 'palabras' && <p className="text-word">{exercise.word}</p>}

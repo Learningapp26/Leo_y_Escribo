@@ -1,5 +1,5 @@
 import ActivityFeedback from '../components/common/ActivityFeedback'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
 
 import Button from '../components/common/Button'
@@ -9,6 +9,7 @@ import ProgressBar from '../components/progress/ProgressBar'
 import StarsCounter from '../components/progress/StarsCounter'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
+  trFinalCongratulationsAudio,
   trWordBuildExercises,
   trWordBuildInstructionAudio,
 } from '../data/trData'
@@ -41,6 +42,7 @@ function ActividadTrCompletarPage() {
   const [feedback, setFeedback] = useState('')
   const [stars, setStars] = useState(0)
   const [finished, setFinished] = useState(false)
+  const answerLocked = useRef(false)
 
   const themeClass = getLessonThemeClass('tr')
 
@@ -49,23 +51,29 @@ function ActividadTrCompletarPage() {
   const isComplete = pickedSyllables.length === exercise.syllables.length
 
   const pickSyllable = (syllable, position) => {
-    if (feedback === 'correct') return
+    if (feedback || answerLocked.current) return
+    if (pickedSyllables.some((item) => item.position === position)) return
     if (pickedSyllables.length >= exercise.syllables.length) return
 
     playAudio(exercise.audio)
     setFeedback('')
-    setPickedSyllables((current) => [...current, { syllable, position }])
+    setPickedSyllables((current) => {
+      if (current.some((item) => item.position === position) || current.length >= exercise.syllables.length) return current
+      return [...current, { syllable, position }]
+    })
   }
 
   const removeLastSyllable = () => {
     if (feedback === 'correct') return
 
+    answerLocked.current = false
     setPickedSyllables((current) => current.slice(0, -1))
     setFeedback('')
   }
 
   const checkWord = () => {
-    if (!isComplete) return
+    if (!isComplete || feedback || answerLocked.current) return
+    answerLocked.current = true
 
     const isCorrect = pickedSyllables.every(
       (item, index) => item.syllable === exercise.syllables[index],
@@ -86,16 +94,19 @@ function ActividadTrCompletarPage() {
   }
 
   const retryWord = () => {
+    answerLocked.current = false
     setPickedSyllables([])
     setFeedback('')
   }
 
   const nextExercise = () => {
+    if (feedback !== 'correct') return
     if (isLastExercise) {
       setFinished(true)
       return
     }
 
+    answerLocked.current = false
     const nextIndex = exerciseIndex + 1
 
     setExerciseIndex(nextIndex)
@@ -132,7 +143,7 @@ function ActividadTrCompletarPage() {
             icon={Volume2}
             fullWidth
             onClick={() =>
-              playAudio('/audio/lecciones/tr/felicitacion-final.mp3')
+              playAudio(trFinalCongratulationsAudio)
             }
           >
             Escuchar felicitación
@@ -221,20 +232,22 @@ function ActividadTrCompletarPage() {
           </p>
 
           <div className="completion-bank">
-            {shuffledOptions.map((syllable, position) => (
-              <Button
-                key={`${syllable}-${position}`}
-                variant="secondary"
-                className="completion-chip text-syllable"
-                disabled={
-                  pickedSyllables.length >= exercise.syllables.length ||
-                  feedback === 'correct'
-                }
-                onClick={() => pickSyllable(syllable, position)}
-              >
-                {syllable}
-              </Button>
-            ))}
+            {shuffledOptions.map((syllable, position) => {
+              const used = pickedSyllables.some((item) => item.position === position)
+
+              return (
+                <Button
+                  key={`${syllable}-${position}`}
+                  variant="secondary"
+                  className={`completion-chip text-syllable${used ? ' completion-active' : ''}`}
+                  aria-pressed={used}
+                  disabled={used || isComplete || Boolean(feedback)}
+                  onClick={() => pickSyllable(syllable, position)}
+                >
+                  {syllable}
+                </Button>
+              )
+            })}
           </div>
         </div>
 
@@ -262,14 +275,16 @@ function ActividadTrCompletarPage() {
               Borrar
             </Button>
 
-            <Button
-              icon={Check}
-              fullWidth
-              disabled={!isComplete}
-              onClick={checkWord}
-            >
-              Comprobar
-            </Button>
+            {!feedback && (
+              <Button
+                icon={Check}
+                fullWidth
+                disabled={!isComplete}
+                onClick={checkWord}
+              >
+                Comprobar
+              </Button>
+            )}
           </div>
         )}
 

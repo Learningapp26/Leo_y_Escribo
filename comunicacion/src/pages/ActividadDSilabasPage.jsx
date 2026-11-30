@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react'
 import WordSyllableReading from '../components/lessons/WordSyllableReading'
 import SyllableCards from '../components/lessons/SyllableCards'
 import LessonInstruction from '../components/lessons/LessonInstruction'
-import LessonAudioButton from '../components/common/LessonAudioButton'
+import HighlightedWordReading from '../components/lessons/HighlightedWordReading'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import { LetterSound } from '../components/lessons/SoundIntroduction'
 import Button from '../components/common/Button'
@@ -13,7 +13,6 @@ import ProgressBar from '../components/progress/ProgressBar'
 import useSyllablePractice from '../hooks/useSyllablePractice'
 import { formatLetterGroup } from '../data/lessonLabels'
 import {
-  asDAudio,
   dLetterPresentation,
   dSyllableAssociation,
   dSyllableAssociationInstructionAudio,
@@ -146,18 +145,7 @@ function ActividadDSilabasPage() {
           Observa la imagen, lee la palabra y escucha la sílaba resaltada.
         </LessonInstruction>
         <img className="selection-image selection-image--featured" src={assocItem.image} alt={assocItem.word} />
-        <div className="syllable-reading">
-          <div className="syllable-reading__row">
-            <LessonAudioButton audio={asDAudio(assocItem.wordAudio)} className="syllable-reading__audio">Palabra completa</LessonAudioButton>
-            <p className="syllable-reading__text" aria-label={assocItem.word}>
-              <strong className="syllable-reading__highlight">{assocItem.highlighted}</strong>{assocItem.rest}
-            </p>
-          </div>
-          <div className="syllable-reading__row">
-            <LessonAudioButton audio={asDAudio(assocItem.syllableAudio)} className="syllable-reading__audio">Escuchar sílaba</LessonAudioButton>
-            <span className="syllable-reading__part">{assocItem.highlighted}</span>
-          </div>
-        </div>
+        <HighlightedWordReading {...assocItem} />
         <div className="activity-navigation">
           <Button variant="secondary" icon={ArrowLeft} fullWidth disabled={assocIndex === 0} onClick={() => setAssocIndex((current) => current - 1)}>Anterior</Button>
           {assocIndex === dSyllableAssociation.length - 1

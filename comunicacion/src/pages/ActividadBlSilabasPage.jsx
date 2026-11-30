@@ -184,7 +184,7 @@ function ActividadBlSilabasPage() {
       <header className="text-center">
         <span className="text-ui-label">Actividad 2</span>
 
-        <h1 id="bl-silabas-title">Sílabas con BL</h1>
+        <h1 id="bl-silabas-title">Sílabas con Bl</h1>
       </header>
 
       <ProgressBar
@@ -197,7 +197,7 @@ function ActividadBlSilabasPage() {
         <Card className="syllables-card">
           <div className="syllables-instructions">
             <p className="text-instruction">
-              Conoce la combinación BL. Toca cada sílaba para escucharla.
+              Conoce la combinación bl. Toca cada sílaba para escucharla.
             </p>
 
             <Button
@@ -233,7 +233,7 @@ function ActividadBlSilabasPage() {
         <Card className="syllables-card">
           <div className="syllables-instructions">
             <p className="text-instruction">
-              Toca las sílabas con la combinación BL y escucha cómo suenan.
+              Toca las sílabas con la combinación bl y escucha cómo suenan.
             </p>
 
             <Button
@@ -284,7 +284,7 @@ function ActividadBlSilabasPage() {
 
           {searchResult === 'retry' && (
             <ActivityFeedback correct={false} message={<>
-              Revisa otra vez. Algunas sílabas seleccionadas no son con BL.
+              Revisa otra vez. Algunas sílabas seleccionadas no son con bl.
             </>} />
           )}
 
@@ -447,7 +447,7 @@ function ActividadBlSilabasPage() {
           <div className="selection-instructions">
             <p className="text-instruction">
               Escucha la sílaba y toca en el banco todas las palabras que la
-              contengan. El banco de palabras es el mismo en cada ronda.
+              contengan.
             </p>
 
             <Button

@@ -9,9 +9,12 @@ import {
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonInstruction from '../components/lessons/LessonInstruction'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import {
+    jCompletionInstructionAudio,
+    jJoinInstructionAudio,
     jSyllableJoin,
     jSyllableOptions,
     jWordCompletion,
@@ -227,10 +230,10 @@ function ActividadJCompletarPage() {
 
             {phase === 'completar' && (
                 <Card className="completion-card">
-                    <p className="text-instruction">
+                    <LessonInstruction audio={jCompletionInstructionAudio}>
                         Observa la imagen y selecciona la sílaba
                         que falta.
-                    </p>
+                    </LessonInstruction>
 
                     <img
                         className="completion-word-image"
@@ -301,27 +304,7 @@ function ActividadJCompletarPage() {
                         })}
                     </div>
 
-                    {completionResult === 'correct' && (
-                        <div
-                            className="join-result"
-                            role="status"
-                        >
-                            <ActivityFeedback correct message={<>
-                                ¡Muy bien! Completaste la palabra{' '}
-                                {currentWord.word}.
-                            </>} />
-
-                            <img
-                                className="join-result__image"
-                                src={currentWord.image}
-                                alt={`Ilustración de ${currentWord.word}`}
-                            />
-
-                            <p className="join-result__word">
-                                {currentWord.word}
-                            </p>
-                        </div>
-                    )}
+                    {completionResult === 'correct' && <ActivityFeedback correct />}
 
                     {completionResult === 'retry' && (
                         <ActivityFeedback correct={false} message={<>
@@ -373,10 +356,10 @@ function ActividadJCompletarPage() {
 
             {phase === 'formar' && (
                 <Card className="completion-card">
-                    <p className="text-instruction">
+                    <LessonInstruction audio={jJoinInstructionAudio}>
                         Observa la imagen y toca las sílabas en
                         el orden correcto para formar su nombre.
-                    </p>
+                    </LessonInstruction>
 
                     <img
                         className="completion-word-image"
@@ -462,27 +445,7 @@ function ActividadJCompletarPage() {
                         )}
                     </div>
 
-                    {joinResult === 'correct' && (
-                        <div
-                            className="join-result"
-                            role="status"
-                        >
-                            <ActivityFeedback correct message={<>
-                                ¡Muy bien! Formaste la palabra{' '}
-                                {currentJoin.word}.
-                            </>} />
-
-                            <img
-                                className="join-result__image"
-                                src={currentJoin.image}
-                                alt={`Ilustración de ${currentJoin.word}`}
-                            />
-
-                            <p className="join-result__word">
-                                {currentJoin.word}
-                            </p>
-                        </div>
-                    )}
+                    {joinResult === 'correct' && <ActivityFeedback correct />}
 
                     {joinResult === 'retry' && (
                         <ActivityFeedback correct={false} message={<>

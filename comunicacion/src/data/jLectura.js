@@ -10,13 +10,17 @@ export const jReading = {
 
         'Estaba la jirafa llorando junto a un árbol, cuando oyó un canto muy lindo. Era un jilguero que se había posado en la rama del árbol. Al verla triste, empezó a cantar.',
 
-        'El jilguero se le acercó y le preguntó por qué lloraba. La jirafa le contó lo que sucedía.',
+        'El jilguero se le acercó y le preguntó por qué lloraba. La jirafa le contó y él dijo:',
 
-        'El jilguero le explicó que, cada vez que la llamaran así, debía sonreír y agradecer el cumplido.',
+        '-Cada vez que te llamen así, debes sonreír y agradecer el cumplido.',
 
-        'La jirafa no comprendía, así que el jilguero le explicó que debía mostrarse contenta y orgullosa de cómo era. También le recordó que su altura le permitía llegar donde otros animales no podían y ver cosas que ellos no veían.',
+        '—¿De qué hablas? —Preguntó confundida.',
+        
+        '—Si te muestras contenta y orgullosa de cómo eres, los demás dejarán de molestarte. Eres una jirafa muy linda. Tu altura te permite llegar donde otros no llegan y ver lo que otros no ven.',
 
-        'La jirafa nunca lo había pensado de esa manera. Gracias al jilguero, no volvió a sentirse mal por ser alta.',
+        'La jirafa nunca lo había pensado así. Gracias al jilguero, no se volvió a sentir mal por ser alta.',
+
+
 
     ],
 

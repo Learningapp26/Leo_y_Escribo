@@ -41,19 +41,12 @@ function LeccionBPage() {
 
       <section className="comprehension-section" aria-labelledby="b-conversation-title">
         <h2 id="b-conversation-title">Conversemos</h2>
-        <div className="selection-instructions">
+        <div >
           <p className="text-instruction">
             Comenta estas preguntas con tu maestra y tus compañeros. No necesitas
             escribir las respuestas.
           </p>
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() => playAudio(bConversationInstructionAudio)}
-            data-audio-src={bConversationInstructionAudio}
-          >
-            Escuchar instrucción
-          </Button>
+
         </div>
         <div className="comprehension-grid">
           {bComprehensionQuestions.map((question, index) => (

@@ -1,0 +1,34 @@
+.tongue-twister-list {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+
+.tongue-twister-card {
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.tongue-twister-card__image {
+  width: 100%;
+  max-width: 200px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.tongue-twister-card__verses {
+  width: 100%;
+}
+
+.tongue-twister-card__line {
+  margin: 0;
+  font-family: var(--font-content);
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}

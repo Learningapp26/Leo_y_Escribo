@@ -1,19 +1,21 @@
 import { togglePairSelection, isDistinctPair } from '../lib/pairSelection'
 import ActivityFeedback from '../components/common/ActivityFeedback'
 import SoundIntroduction from '../components/lessons/SoundIntroduction'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   ArrowRight,
   Check,
   RotateCcw,
-  Volume2,
 } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonInstruction from '../components/lessons/LessonInstruction'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import {
+  asJAudio,
   jImagePool,
   jPairInstructionAudio,
   jSelectionInstructionAudio,
@@ -35,6 +37,11 @@ const PHASES = [
   'silabas',
   'parejas',
 ]
+
+const firstPairCards = jSoundPairMatching.filter((item, index, items) => items.findIndex((other) => other.pairId === item.pairId) === index)
+const secondPairCards = jSoundPairMatching.filter((item, index, items) => items.findIndex((other) => other.pairId === item.pairId) !== index)
+// Desplazar la segunda mitad evita dejar las parejas en la misma columna.
+const pairCards = [...firstPairCards, ...secondPairCards.slice(1), ...secondPairCards.slice(0, 1)]
 
 function playIfAvailable(audio) {
   if (audio) playAudio(audio)
@@ -70,8 +77,9 @@ function ActividadJImagenesPage() {
     useState('')
 
   // Parte 4: parejas
-  const [firstPick, setFirstPick] = useState(null)
-  const [secondPick, setSecondPick] = useState(null)
+  const [pairSelection, setPairSelection] = useState([])
+  const [firstPick = null, secondPick = null] = pairSelection
+  const pairCheckLock = useRef(false)
   const [matchedIds, setMatchedIds] = useState([])
   const [pairFeedback, setPairFeedback] = useState('')
 
@@ -83,7 +91,7 @@ function ActividadJImagenesPage() {
     matchedIds.length === jSoundPairMatching.length
 
   const toggleSelected = (item) => {
-    if (selectionFeedback === 'correct') return
+    if (selectionFeedback) return
 
     playIfAvailable(item.audio)
     setSelectionFeedback('')
@@ -97,6 +105,7 @@ function ActividadJImagenesPage() {
   }
 
   const checkSelection = () => {
+    if (!selectedIds.length || selectionFeedback) return
     const selectedIncorrectWord = selectedIds.some(
       (id) => !jSoundSelectionAnswerIds.includes(id),
     )
@@ -155,20 +164,15 @@ function ActividadJImagenesPage() {
   }
 
   const toggleSyllable = (syllable) => {
-    if (syllableFeedback === 'correct') return
+    if (syllableFeedback) return
 
     setSyllableFeedback('')
 
-    setSelectedSyllables((current) =>
-      current.includes(syllable)
-        ? current.filter(
-          (item) => item !== syllable,
-        )
-        : [...current, syllable],
-    )
+    setSelectedSyllables((current) => current[0] === syllable ? [] : [syllable])
   }
 
   const checkSyllable = () => {
+    if (!selectedSyllables.length || syllableFeedback) return
     const isCorrect =
       selectedSyllables.length ===
       syllableItem.answers.length &&
@@ -216,15 +220,12 @@ function ActividadJImagenesPage() {
 
     playIfAvailable(item.audio)
 
-    const [nextFirst = null, nextSecond = null] = togglePairSelection(
-      [firstPick, secondPick], item,
-    )
-    setFirstPick(nextFirst)
-    setSecondPick(nextSecond)
+    setPairSelection((current) => togglePairSelection(current, item))
   }
 
   const checkPair = () => {
-    if (pairFeedback || !isDistinctPair(firstPick, secondPick, matchedIds)) return
+    if (pairCheckLock.current || pairFeedback || !isDistinctPair(firstPick, secondPick, matchedIds)) return
+    pairCheckLock.current = true
 
     const isCorrect =
       firstPick.pairId === secondPick.pairId
@@ -239,11 +240,11 @@ function ActividadJImagenesPage() {
     })
 
     if (isCorrect) {
-      setMatchedIds((current) => [
+      setMatchedIds((current) => [...new Set([
         ...current,
         firstPick.id,
         secondPick.id,
-      ])
+      ])])
 
       setPairFeedback('correct')
       return
@@ -252,8 +253,8 @@ function ActividadJImagenesPage() {
     setPairFeedback('retry')
   }
   const continuePair = () => {
-    setFirstPick(null)
-    setSecondPick(null)
+    pairCheckLock.current = false
+    setPairSelection([])
     setPairFeedback('')
   }
 
@@ -285,22 +286,10 @@ function ActividadJImagenesPage() {
 
       {phase === 'sonido' && (
         <Card className="selection-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={jSoundIntro.instructionAudio}>
             Escucha el sonido de la letra j y la
             palabra dedo.
-          </p>
-
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(
-                jSoundIntro.instructionAudio,
-              )
-            }
-          >
-            Escuchar instrucción
-          </Button>
+          </LessonInstruction>
 
           <SoundIntroduction
             sounds={[{ letter: 'j', audioSrc: jSoundIntro.letterAudio }]}
@@ -321,22 +310,10 @@ function ActividadJImagenesPage() {
 
       {phase === 'seleccion' && (
         <Card className="selection-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={jSelectionInstructionAudio}>
             Toca las imágenes cuyo nombre comienza
             con el sonido /j/.
-          </p>
-
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(
-                jSelectionInstructionAudio,
-              )
-            }
-          >
-            Escuchar instrucción
-          </Button>
+          </LessonInstruction>
 
           <div className="selection-options">
             {jImagePool.map((item) => {
@@ -428,21 +405,9 @@ function ActividadJImagenesPage() {
 
       {phase === 'silabas' && (
         <Card className="syllables-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={jSyllableHearingInstructionAudio}>
             ¿En qué sílaba escuchas /j/?
-          </p>
-
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(
-                jSyllableHearingInstructionAudio,
-              )
-            }
-          >
-            Escuchar instrucción
-          </Button>
+          </LessonInstruction>
 
           <img
             className="selection-image selection-image--featured"
@@ -454,15 +419,9 @@ function ActividadJImagenesPage() {
             {syllableItem.word}
           </span>
 
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(syllableItem.audio)
-            }
-          >
-            Escuchar {syllableItem.word}
-          </Button>
+          <LessonAudioButton audio={asJAudio(syllableItem.audio)}>
+            Escuchar palabra
+          </LessonAudioButton>
 
           <div className="syllables-options">
             {syllableItem.syllables.map(
@@ -501,9 +460,9 @@ function ActividadJImagenesPage() {
             </>} />
           )}
 
-          {selectionFeedback === 'retry' && (
+          {syllableFeedback === 'retry' && (
             <ActivityFeedback correct={false} message={<>
-              {selectionError}
+              Escucha otra vez y elige la sílaba con J.
             </>} />
           )}
 
@@ -552,23 +511,13 @@ function ActividadJImagenesPage() {
 
       {phase === 'parejas' && (
         <Card className="selection-card">
-          <p className="text-instruction">
+          <LessonInstruction audio={jPairInstructionAudio}>
             Relaciona palabras que empiezan con la
             misma sílaba.
-          </p>
-
-          <Button
-            variant="audio"
-            icon={Volume2}
-            onClick={() =>
-              playIfAvailable(jPairInstructionAudio)
-            }
-          >
-            Escuchar instrucción
-          </Button>
+          </LessonInstruction>
 
           <div className="selection-options selection-options--pairs">
-            {jSoundPairMatching
+            {pairCards
               .filter(
                 (item) =>
                   !matchedIds.includes(item.id),

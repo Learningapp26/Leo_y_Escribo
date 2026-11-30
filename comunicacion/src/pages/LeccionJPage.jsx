@@ -146,7 +146,7 @@ function LeccionJPage() {
             className="lesson-activity-menu__card"
             icon={Sparkles}
             title="Actividad final"
-            description="Completa oraciones y cuenta las palabras que contiene cada una."
+            description="Lee oraciones, cuenta sus palabras y relaciona palabras con imágenes."
             footer={
               <Button
                 to="/actividad/j-final"

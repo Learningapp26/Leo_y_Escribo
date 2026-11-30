@@ -63,8 +63,8 @@ function ActividadBCompletarPage() {
   }
 
   const pattern = exercise.missingAtEnd
-    ? `${exercise.visiblePart}___`
-    : `___${exercise.visiblePart}`
+    ? `${exercise.visiblePart}__`
+    : `__${exercise.visiblePart}`
 
   return (
     <main className={`page completion-page ${themeClass}`} aria-labelledby="b-completion-title">
@@ -94,11 +94,11 @@ function ActividadBCompletarPage() {
         </div>
 
         <img className="completion-word-image" src={exercise.image} alt={exercise.word} />
-        <Button variant="audio" icon={Volume2} onClick={() => playAudio(exercise.audio)}>Escuchar {exercise.word}</Button>
+        <Button variant="audio" icon={Volume2} onClick={() => playAudio(exercise.audio)}>Escuchar palabra</Button>
         <p className="completion-word-pattern">
           {phase === 'completar'
-            ? pattern.replace('___', selected || '___')
-            : `${exercise.firstSyllable} + ${selected || '___'}`}
+            ? pattern.replace('__', selected || '__')
+            : `${exercise.firstSyllable}  ${selected || '__'}`}
         </p>
 
         <div className="completion-bank">

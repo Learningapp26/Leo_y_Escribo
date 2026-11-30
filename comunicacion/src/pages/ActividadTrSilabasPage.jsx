@@ -8,11 +8,13 @@ import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
 import {
   trLetterPresentation,
+  trPositionColorReminders,
   trPositionExamples,
   trPositionInstructionAudio,
   trPositionWords,
@@ -25,7 +27,7 @@ import '../styles/selection.css'
 import '../styles/syllables.css'
 import '../styles/lesson-tr.css'
 
-const PHASES = ['letra', 'palabra', 'reconocer', 'posicion']
+const PHASES = ['letra', 'reconocer', 'posicion']
 
 function ActividadTrSilabasPage() {
   const syllablePractice = useSyllablePractice(trLetterPresentation.combinations)
@@ -158,51 +160,6 @@ function ActividadTrSilabasPage() {
               if (!syllablePractice.allTouched) return
               (goToNextPhase)()
             }}
-          >
-            Continuar
-          </Button>
-        </Card>
-      )}
-
-      {phase === 'palabra' && (
-        <Card className="syllables-card">
-          <div className="selection-instructions">
-            <p className="text-instruction">
-              Ahora escucha esta palabra con tr.
-            </p>
-
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(trLetterPresentation.word.instructionAudio)}
-            >
-              Escuchar instrucción
-            </Button>
-          </div>
-
-          <img
-            className="selection-image selection-image--featured"
-            src={trLetterPresentation.word.image}
-            alt={trLetterPresentation.word.name}
-          />
-
-          <span className="text-word">{trLetterPresentation.word.name}</span>
-
-          <Button
-            variant="audio"
-            size="large"
-            icon={Volume2}
-            onClick={() => playAudio(trLetterPresentation.word.audio)}
-          >
-            Escuchar palabra
-          </Button>
-
-          <Button
-            icon={ArrowRight}
-            iconPosition="right"
-            size="large"
-            fullWidth
-            onClick={goToNextPhase}
           >
             Continuar
           </Button>
@@ -347,21 +304,14 @@ function ActividadTrSilabasPage() {
           </div>
 
           <div className="tr-position-key">
-            <span className="tr-position-key__item">
-              <span
-                className="tr-position-dot tr-position-dot--selected tr-position-dot--inicio"
-                aria-hidden="true"
-              />
-              Naranja = la palabra empieza con tr
-            </span>
-
-            <span className="tr-position-key__item">
-              <span
-                className="tr-position-dot tr-position-dot--selected tr-position-dot--despues"
-                aria-hidden="true"
-              />
-              Celeste = tr está en medio o al final
-            </span>
+            {trPositionColorReminders.map((reminder) => (
+              <div className="tr-position-key__item" key={reminder.id}>
+                <span className={`tr-position-dot tr-position-dot--selected tr-position-dot--${reminder.id}`} aria-hidden="true" />
+                <span>{reminder.text}</span>
+                <LessonAudioButton audio={{ src: reminder.audio }} className="btn--audio-round sound-intro__audio"
+                  aria-label={`Escuchar recordatorio: ${reminder.text}`}>Escuchar recordatorio</LessonAudioButton>
+              </div>
+            ))}
           </div>
 
           <div className="tr-position-examples">
@@ -388,13 +338,10 @@ function ActividadTrSilabasPage() {
                     : '— tr está en medio de la palabra, no al principio, por eso es celeste'}
                 </span>
 
-                <Button
-                  variant="audio"
-                  icon={Volume2}
-                  onClick={() => playAudio(example.explanationAudio)}
-                >
-                  Escuchar
-                </Button>
+                <LessonAudioButton audio={{ src: example.explanationAudio }}
+                  className="btn--audio-round sound-intro__audio" aria-label={`Escuchar ejemplo: ${example.word}`}>
+                  Escuchar ejemplo
+                </LessonAudioButton>
               </p>
             ))}
           </div>

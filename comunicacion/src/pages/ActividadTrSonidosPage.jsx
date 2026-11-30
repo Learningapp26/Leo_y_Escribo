@@ -6,6 +6,7 @@ import { ArrowRight, Check, RotateCcw, Volume2 } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
+import TongueTwisterCard from '../components/lessons/TongueTwisterCard'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
@@ -143,7 +144,7 @@ function ActividadTrSonidosPage() {
         <Card className="selection-card">
           <div className="selection-instructions">
             <p className="text-instruction">
-              La te y la erre juntas forman el sonido /tr/. Escucha y repite.
+              Escucha los sonidos de las letras t y r, y la palabra tren.
             </p>
 
             <Button
@@ -156,7 +157,7 @@ function ActividadTrSonidosPage() {
           </div>
 
           <SoundIntroduction
-            sounds={[{ letter: 'tr', audioSrc: trSoundIntro.soundAudio }]}
+            sounds={[{ letter: 't', audioSrc: trSoundIntro.soundAudioT }, { letter: 'r', audioSrc: trSoundIntro.soundAudioR }]}
             word={trSoundIntro.mainWord}
           />
 
@@ -218,25 +219,8 @@ function ActividadTrSonidosPage() {
             </Button>
           </div>
 
-          <div className="selection-options">
-            {trTongueTwisters.map((item) => (
-              <Card
-                key={item.id}
-                imageSrc={item.image}
-                imageAlt={item.text}
-                description={item.text}
-                footer={
-                  <Button
-                    variant="audio"
-                    icon={Volume2}
-                    fullWidth
-                    onClick={() => playAudio(item.audio)}
-                  >
-                    Escuchar
-                  </Button>
-                }
-              />
-            ))}
+          <div className="tongue-twister-list">
+            {trTongueTwisters.map((item) => <TongueTwisterCard key={item.id} {...item} />)}
           </div>
 
           <Button

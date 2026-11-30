@@ -23,7 +23,7 @@ export const trComprehensionQuestions = [
 // ============================================================
 // ACTIVIDAD 1 — SONIDOS (página 110)
 
-// Fase 1: escuchar el sonido /tr/ (t + r juntas) y palabras de ejemplo
+// Fase 1: escuchar los sonidos de t y r por separado y la palabra tren.
 export const trSoundIntro = {
   instructionAudio: '/audio/lecciones/tr/instruccion-sonido-tr.mp3',
   mainWord: {
@@ -32,6 +32,8 @@ export const trSoundIntro = {
     audio: '/audio/lecciones/tr/tren.mp3',
   },
   soundAudio: '/audio/lecciones/tr/sonido-tr.mp3',
+  soundAudioT: '/audio/lecciones/t/sonido-t.mp3',
+  soundAudioR: '/audio/lecciones/r/sonido-r.mp3',
 }
 
 export const trSoundExamplesInstructionAudio =
@@ -64,12 +66,14 @@ export const trTongueTwisters = [
   {
     id: 'tigres',
     text: 'Tres tristes tigres tragaban trigo en un triste trigal.',
+    lines: ['Tres tristes tigres', 'tragaban trigo', 'en un triste trigal.'],
     image: '/images/lecciones/tr/trestristestigres.png',
     audio: '/audio/lecciones/tr/trabalenguas-tigres.mp3',
   },
   {
     id: 'triciclos',
     text: 'Triana limpia tres triciclos con un trapo tricolor.',
+    lines: ['Triana limpia tres triciclos', 'con un trapo tricolor.'],
     image: '/images/lecciones/tr/trestriciclos.png',
     audio: '/audio/lecciones/tr/trabalenguas-triciclos.mp3',
   },
@@ -217,9 +221,21 @@ export const trSyllableImageExercises = [
 export const trPositionInstructionAudio =
   '/audio/lecciones/tr/instruccion-posicion-tr.mp3'
 
-// Los dos ejemplos ya resueltos en el libro (círculo relleno), se
-// muestran fijos y no se responden. explanationAudio explica en voz por
-// qué ese color, para reforzar el texto (pedido en QA).
+// Recordatorios de colores con sus grabaciones independientes.
+export const trPositionColorReminders = [
+  {
+    id: 'inicio',
+    text: 'Naranja: la palabra empieza con tr.',
+    audio: '/audio/lecciones/tr/recordatorio-naranja-inicio.mp3',
+  },
+  {
+    id: 'despues',
+    text: 'Celeste: tr está en medio o al final.',
+    audio: '/audio/lecciones/tr/recordatorio-celeste-despues.mp3',
+  },
+]
+
+// Ejemplos resueltos: explanationAudio explica por qué se usa ese color.
 export const trPositionExamples = [
   {
     word: 'trapo',
@@ -283,3 +299,5 @@ export const trWordBuildExercises = [
     syllables: ['li', 'tro'],
   },
 ]
+
+export const trFinalCongratulationsAudio = '/audio/lecciones/tr/felicitacion-final.mp3'

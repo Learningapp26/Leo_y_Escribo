@@ -4,6 +4,19 @@ const jImage = (name) =>
 const jAudio = (name) =>
   `/audio/lecciones/j/${name}.mp3`
 
+// Rutas preparadas para agregar las grabaciones sin cambiar las pantallas.
+export const asJAudio = (src) => ({ src, available: Boolean(src) })
+export const jSyllableCountInstructionAudio = jAudio('instruccion-contar-silabas-j')
+export const jSyllableSearchInstructionAudio = jAudio('instruccion-buscar-silabas-j')
+export const jSyllableAssociationInstructionAudio = jAudio('instruccion-asociar-silabas-j')
+export const jCompletionInstructionAudio = jAudio('instruccion-completar-palabras-j')
+export const jJoinInstructionAudio = jAudio('instruccion-formar-palabras-j')
+export const jPracticeInstructionAudio = jAudio('instruccion-palabras-finales-j')
+export const jProperNounReminderAudio = jAudio('recordatorio-mayusculas-j')
+export const jWordCountingInstructionAudio = jAudio('instruccion-contar-palabras-j')
+export const jWordImageMatchInstructionAudio = jAudio('instruccion-relacionar-imagenes-j')
+export const jFinalCongratulationsAudio = jAudio('felicitacion-final')
+
 // Actividad 1: reconocimiento del sonido
 
 export const jSoundIntro = {
@@ -193,6 +206,7 @@ export const jSyllableCountWords = [
     id: 'ojo',
     name: 'ojo',
     image: jImage('ojo'),
+    syllableAudio: jAudio('ojo-silabas'),
     audio: jAudio('ojo'),
     syllables: ['o', 'jo'],
     options: [1, 2, 3],
@@ -201,6 +215,7 @@ export const jSyllableCountWords = [
     id: 'hoja',
     name: 'hoja',
     image: jImage('hoja'),
+    syllableAudio: jAudio('hoja-silabas'),
     audio: jAudio('hoja'),
     syllables: ['ho', 'ja'],
     options: [1, 2, 3],
@@ -209,6 +224,7 @@ export const jSyllableCountWords = [
     id: 'conejo',
     name: 'conejo',
     image: jImage('conejo'),
+    syllableAudio: jAudio('conejo-silabas'),
     audio: jAudio('conejo'),
     syllables: ['co', 'ne', 'jo'],
     options: [2, 3, 4],
@@ -217,6 +233,7 @@ export const jSyllableCountWords = [
     id: 'jirafa',
     name: 'jirafa',
     image: jImage('jirafa'),
+    syllableAudio: jAudio('jirafa-silabas'),
     audio: jAudio('jirafa'),
     syllables: ['ji', 'ra', 'fa'],
     options: [2, 3, 4],
@@ -225,6 +242,7 @@ export const jSyllableCountWords = [
     id: 'pajilla',
     name: 'pajilla',
     image: jImage('pajilla'),
+    syllableAudio: jAudio('pajilla-silabas'),
     audio: jAudio('pajilla'),
     syllables: ['pa', 'ji', 'lla'],
     options: [2, 3, 4],
@@ -297,6 +315,7 @@ export const jSyllableSearch = {
 }
 
 export const jLetterPresentation = {
+  instructionAudio: jAudio('instruccion-letra-j'),
   soundAudio: jAudio('sonido-j'),
 
   combinations: [

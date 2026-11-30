@@ -1,3 +1,4 @@
+import HighlightedWordReading from '../components/lessons/HighlightedWordReading'
 import WordSyllableReading from '../components/lessons/WordSyllableReading'
 import SyllableCards from '../components/lessons/SyllableCards'
 import useSyllablePractice from '../hooks/useSyllablePractice'
@@ -393,28 +394,7 @@ function ActividadLSilabasPage() {
             alt={assocItem.word}
           />
 
-          <p className="text-word" aria-label={assocItem.word}>
-            <span className="text-syllable">{assocItem.highlighted}</span>
-            {assocItem.rest}
-          </p>
-
-          <div className="selection-options">
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(assocItem.syllableAudio)}
-            >
-              Escuchar sílaba
-            </Button>
-
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(assocItem.wordAudio)}
-            >
-              Escuchar palabra completa
-            </Button>
-          </div>
+          <HighlightedWordReading {...assocItem} />
 
           <div className="activity-navigation">
             <Button

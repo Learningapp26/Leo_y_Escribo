@@ -1,3 +1,4 @@
+import HighlightedWordReading from '../components/lessons/HighlightedWordReading'
 import SyllableCards from '../components/lessons/SyllableCards'
 import useSyllablePractice from '../hooks/useSyllablePractice'
 import ActivityFeedback from '../components/common/ActivityFeedback'
@@ -161,28 +162,7 @@ function ActividadPSilabasPage() {
             alt={traceItem.word}
           />
 
-          <p className="text-word" aria-label={traceItem.word}>
-            <span className="text-syllable">{traceItem.highlighted}</span>
-            {traceItem.rest}
-          </p>
-
-          <div className="audio-button-row">
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(traceItem.syllableAudio)}
-            >
-              Escuchar sílaba
-            </Button>
-
-            <Button
-              variant="audio"
-              icon={Volume2}
-              onClick={() => playAudio(traceItem.audio)}
-            >
-              Escuchar palabra completa
-            </Button>
-          </div>
+          <HighlightedWordReading {...traceItem} wordAudio={traceItem.audio} />
 
           <div className="activity-navigation">
             <Button

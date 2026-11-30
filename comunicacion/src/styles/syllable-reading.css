@@ -42,3 +42,22 @@
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
+
+/* Palabra de referencia, solo de lectura, con sus dos audios debajo. */
+.highlighted-word-reading > .text-word {
+  margin: 0;
+  max-width: 100%;
+  font-size: clamp(40px, 6vw, 56px);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+
+.highlighted-word-reading .syllable-reading__highlight {
+  padding-inline: .06em;
+  border-radius: .15em;
+  color: var(--ink);
+  background: var(--sun);
+  text-decoration: none;
+}

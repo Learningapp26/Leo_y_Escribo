@@ -1,3 +1,4 @@
+import HighlightedWordReading from '../components/lessons/HighlightedWordReading'
 import SyllableCards from '../components/lessons/SyllableCards'
 import BookLessonImage from '../components/lessons/BookLessonImage'
 import useSyllablePractice from '../hooks/useSyllablePractice'
@@ -141,15 +142,7 @@ function ActividadRSilabasPage() {
 
           <BookLessonImage key={wordItem.image} featured src={wordItem.image} alt={wordItem.word} />
 
-          <p className="text-word" aria-label={wordItem.word}>
-            <span className="text-syllable">{wordItem.highlighted}</span>
-            {wordItem.rest}
-          </p>
-
-          <div className="selection-options">
-            <LessonAudioButton audio={asAudio(wordItem.syllableAudio)}>Escuchar sílaba</LessonAudioButton>
-            <LessonAudioButton audio={asAudio(wordItem.wordAudio)}>Escuchar palabra completa</LessonAudioButton>
-          </div>
+          <HighlightedWordReading {...wordItem} />
 
           <div className="activity-navigation">
             <Button
