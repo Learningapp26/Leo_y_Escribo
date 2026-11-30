@@ -1,3 +1,6 @@
+import { audioFileAliases } from './audioFileAliases.js'
+import { suppliedAudioFiles } from './suppliedAudioFiles.js'
+
 export const sharedInstructionSources = {
   "/audio/lecciones/repaso-unidad-5/instruccion-unit5practice-groups-0-shortest.mp3": "/audio/instrucciones/INS-002.mp3",
   "/audio/lecciones/repaso-unidad-4/instruccion-groups-0-shortest.mp3": "/audio/instrucciones/INS-002.mp3",
@@ -319,6 +322,16 @@ export const sharedInstructionTracks = [
   }
 ]
 
-export const resolveSharedAudio = src => sharedInstructionSources[src] ?? src
+export const resolveSharedAudio = src => {
+  const seen = new Set()
+  while (!seen.has(src)) {
+    seen.add(src)
+    const next = audioFileAliases[src] ?? sharedInstructionSources[src]
+    if (!next) break
+    src = next
+  }
+  return src
+}
 export const isSharedAudio = src => sharedInstructionTracks.some(track => track.src === resolveSharedAudio(src))
+export const isSuppliedAudio = src => suppliedAudioFiles.includes(resolveSharedAudio(src))
 export const findSharedInstruction = text => sharedInstructionTracks.find(track => track.text === text)

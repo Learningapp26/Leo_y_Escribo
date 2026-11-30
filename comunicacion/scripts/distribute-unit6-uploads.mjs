@@ -4,7 +4,7 @@ import { unit6ReusedAudio } from '../src/data/unit6ReusedAudio.js'
 
 const root = path.resolve(import.meta.dirname, '..')
 const folder = 'public/audio/pendientes-unidad-6/'
-const guide = JSON.parse(fs.readFileSync(path.join(root, 'output/pdf/guiones-audios-actualizados/distribucion-unidad-6.json')))
+const guide = JSON.parse(fs.readFileSync(path.join(root, 'output/pdf/guias-audio-vigentes/distribucion-unidad-6.json')))
 const assignments = {
   1:'Araña',10:'Dedo',11:'D',13:'Elote',16:'Familia',17:'Efe',23:'H',24:'Sonido h',29:'J',35:'L.',38:'M',40:'Nariz',41:'N',43:'Ñandu',44:'Ñ',46:'Ojo',49:'Papa',56:'R',58:'Sapo',59:'S',61:'Tamal',64:'Uña',68:'V',71:'W',80:'Z',
   82:'Instruccion juego',85:'Felicitacion-final',86:'Instruccion buscar letra',87:'Instruccion buscar sonido',88:'Instruccion formar palabra',

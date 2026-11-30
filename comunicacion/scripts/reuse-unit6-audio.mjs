@@ -28,7 +28,7 @@ for (const name of fs.readdirSync(path.join(root, 'src/data'))) {
 for (const [text, src] of Object.entries(vowelAudioPaths)) records.unshift({ text, src })
 // This phoneme recording was explicitly confirmed when moved out of ge-gi.
 records.unshift({ text: 'g', src: '/audio/lecciones/g/sonido-g.mp3' })
-const manifestPath = path.join(root, 'output/pdf/guiones-audios-actualizados/manifest.json')
+const manifestPath = path.join(root, 'output/pdf/guias-audio-vigentes/manifest.json')
 if (fs.existsSync(manifestPath)) {
   for (const lesson of JSON.parse(fs.readFileSync(manifestPath, 'utf8'))) {
     for (const track of lesson.audio) {

@@ -1,5 +1,5 @@
 import { reusedLessonAudio } from './reusedLessonAudio.js'
-import { resolveSharedAudio, isSharedAudio, findSharedInstruction } from './sharedInstructionAudio.js'
+import { resolveSharedAudio, isSharedAudio, isSuppliedAudio, findSharedInstruction } from './sharedInstructionAudio.js'
 
 // Content builders shared by book-based lessons. Audio metadata is also the
 // recording script: each audio object used by a screen has its exact transcript.
@@ -9,7 +9,7 @@ export function createBookContent(lessonId) {
   const audio = (name, text, category = 'Instrucciones') => {
     const expected = `/audio/lecciones/${lessonId}/${name}.mp3`
     const src = (category === 'Instrucciones' && findSharedInstruction(text)?.src) || resolveSharedAudio(expected)
-    return { src, text, category, ...(reusedLessonAudio[expected] || isSharedAudio(src) ? { available: true } : {}) }
+    return { src, text, category, ...(reusedLessonAudio[expected] || isSharedAudio(src) || isSuppliedAudio(src) ? { available: true } : {}) }
   }
   const word = (text, illustrated = false) => ({
     id: slug(text), label: text,

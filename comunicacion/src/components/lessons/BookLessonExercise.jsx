@@ -99,7 +99,7 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
       </div> : !exercise.silentLetter && (exercise.sound || syllablePresentation) && <LetterSound letter={lesson.letter} audio={letterAudio}>
         {exercise.letter ? exercise.letterForms ?? formatLetterGroup(exercise.letter.trim().split(/\s+/)[0]) : undefined}
       </LetterSound>}
-      {exercise.extraAudios?.map((audio) => <LessonAudioButton key={audio.src} audio={audio}>Escuchar los sonidos despacio</LessonAudioButton>)}
+      {exercise.extraAudios?.map((audio) => <LessonAudioButton key={audio.src} audio={audio}>{audio.listenLabel ?? 'Escuchar los sonidos despacio'}</LessonAudioButton>)}
       {prompt && <>
         {prompt.image && <BookLessonImage key={prompt.image} featured src={prompt.image} alt={prompt.label} />}
         {!exercise.hideWord && prompt.audio && !promptListenLabel
@@ -236,7 +236,13 @@ function BookLessonExercise({ exercise, lesson, activityId, onNext, onCorrect, l
       {feedback && <ActivityFeedback correct={feedback === 'correct'} message={<>
         {feedback === 'correct' ? '¡Correcto! Puedes continuar.' : 'Escucha de nuevo e inténtalo otra vez.'}
       </>} />}
-      {feedback === 'correct' && exercise.resultText && <p className="text-word" aria-live="polite">{exercise.resultText}</p>}
+      {feedback === 'correct' && exercise.resultText && <p className="text-word" aria-live="polite">
+        {exercise.resultHighlight
+          ? exercise.resultText.split(exercise.resultHighlight).map((part, index) => <span key={index}>
+            {index > 0 && <strong>{exercise.resultHighlight}</strong>}{part}
+          </span>)
+          : exercise.resultText}
+      </p>}
       {feedback === 'retry' && <Button variant="retry" icon={RotateCcw} onClick={() => { setSelected([]); setFeedback('') }}>Intentar nuevamente</Button>}
       {!passive && !feedback && <Button icon={Check} size="large" disabled={type === 'match' ? !groupsReady : !selected.length || (ordered && selected.length !== (exercise.answerLength ?? options.length))} onClick={check}>Comprobar respuesta</Button>}
       {exercise.selectionCount && <p role="status">Palabras elegidas: {selected.length} de {exercise.selectionCount}</p>}

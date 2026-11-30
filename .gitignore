@@ -1,0 +1,7 @@
+# Temporary PDF tooling and previews; final recording guides live in comunicacion/output/pdf/.
+/tmp/
+/comunicacion/output/audio/
+/comunicacion/output/pdf/
+# Incoming recordings stay local until assigned to their activities.
+/comunicacion/public/audio/unidad 5/*
+!/comunicacion/public/audio/unidad 5/.gitkeep

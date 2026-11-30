@@ -13,7 +13,7 @@ test('F and Ñ use the existing Unit 4 order, theme and unlock rules', () => {
     assert.equal(getLessonThemeClass(lesson.id), 'planet--4')
     assert.equal(isLessonUnlocked(lesson.id, new Set()), false)
   }
-  const progress = new Set(['repaso-unidad-3'])
+  const progress = new Set(['domino-palabras'])
   assert.equal(isUnitUnlocked(4, progress), true)
   assert.equal(isLessonUnlocked('f', progress), false)
   progress.add('cl')
@@ -59,7 +59,7 @@ test('audio paths have exactly one transcript, preserve full stories and use the
   function walk(value) {
     if (!value || typeof value !== 'object') return
     if (value.src) {
-      assert.match(value.src, /^\/audio\/(lecciones\/(f|enie)\/[a-z0-9-]+|instrucciones\/INS-\d+)\.mp3$/)
+      assert.match(value.src, /^\/audio\/(lecciones\/[^/]+\/[^/]+|instrucciones\/INS-\d+)\.mp3$/)
       assert.ok(value.text)
       if (audios.has(value.src)) assert.equal(audios.get(value.src), value.text, value.src)
       audios.set(value.src, value.text)
