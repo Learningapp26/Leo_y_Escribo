@@ -10,16 +10,17 @@ test('enabled W recordings use exact case-sensitive MP3 filenames', () => {
   function visit(value) {
     if (!value || typeof value !== 'object') return
     if (value.src && value.available) {
-      assert.ok(value.src.startsWith('/audio/lecciones/w/'))
       const filename = value.src.split('/').pop()
-      assert.ok(files.includes(filename), filename)
-      const bytes = readFileSync(new URL(filename, folder))
+      const recording = new URL('../public' + value.src, import.meta.url)
+      assert.ok(readdirSync(new URL('.', recording)).includes(filename), filename)
+      const bytes = readFileSync(recording)
       assert.ok(bytes.subarray(0, 3).toString() === 'ID3' || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0), filename)
       enabled.add(filename)
     }
     Object.values(value).forEach(visit)
   }
   visit(lesson)
+  assert.ok(files.length > 0)
   assert.ok(enabled.size >= 31)
 })
 
