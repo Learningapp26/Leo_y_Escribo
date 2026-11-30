@@ -58,7 +58,8 @@ export const zLesson = {
     { id: 'sonidos', title: 'Reconozcamos el sonido de Z', exercises: [
       present('sonido-z', 190, '¿Qué aparece al lado? Nómbralo despacio. ¿Cuál es el primer sonido que escuchas? Tu maestra o maestro te dirá cuál es. Repítelo varias veces. Escucha y repite las siguientes palabras. Di otras palabras que inicien con el mismo sonido.',
         [spoken('zona', 'zo-na'), spoken('zanco', 'zan-co'), spoken('zumbido', 'zum-bi-do')],
-        { prompt: pic('zapato'), sound: audio('sonido-z', 'z (suena casi igual que la s)', 'Sonidos') }),
+        { prompt: pic('zapato'), sound: audio('sonido-z', 'z (suena casi igual que la s)', 'Sonidos'),
+          listeningInstructionAudio: instruction('palabras-z', 'Ahora escucha estas palabras con la letra Z.') }),
       select('sonido-inicial', 190, 'Repite en voz alta lo que muestran los siguientes dibujos. Selecciona las figuras que tengan el mismo sonido inicial que la palabra zapato.',
         pics(['zorro', 'zanahoria', 'computadora', 'zíper']), ['zorro', 'zanahoria', 'ziper'], { multiple: true, showOptionLabels: true }),
       present('sonido-final', 190, 'Escucha estas palabras. ¿Notaste el sonido con que finalizan?',
