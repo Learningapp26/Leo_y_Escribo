@@ -45,7 +45,7 @@ export const nSoundIntro = {
   mainWord: {
     name: 'nariz',
     image: nImage('nariz'),
-    audio: null, // TODO
+    audio: "/audio/lecciones/abecedario/nariz.mp3", // TODO
   },
   exampleWords: [
     { id: 'nena', name: 'nena', image: nImage('nena'), audio: null },
@@ -76,7 +76,7 @@ export const nInitialPairMatching = {
     { id: 'nene', name: 'nene', image: nImage('nene'), audio: null, startsWithN: true },
     { id: 'mono', name: 'mono', image: nImage('mono'), audio: "/audio/lecciones/m/mono.mp3", startsWithN: false },
     { id: 'naranja', name: 'naranja', image: nImage('naranja'), audio: null, startsWithN: true },
-    { id: 'nariz', name: 'nariz', image: nImage('nariz'), audio: null, startsWithN: true },
+    { id: 'nariz', name: 'nariz', image: nImage('nariz'), audio: "/audio/lecciones/abecedario/nariz.mp3", startsWithN: true },
   ],
 }
 

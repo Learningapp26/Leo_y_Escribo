@@ -51,6 +51,7 @@ export const frLesson = {
       present('sonido-fr', 232, 'Observa las frutas. Repite sus primeros sonidos: f y r. Ahora más rápido: fr. Escucha y repite las palabras. Di otras palabras que tengan el sonido fr.',
         ['fresco', 'frío', 'fruto', 'cofrade', 'disfraz'].map((text) => word(text)), {
           prompt: pic('frutas'), sound: audio('sonido-fr', 'fr', 'Sonidos'),
+          listeningInstructionAudio: instruction('palabras-fr', 'Ahora escucha estas palabras con la letra Fr.'),
           extraAudios: [audio('sonidos-frutas', 'f-r. fr. fr-u-t-a-s. frutas.', 'Sonidos')],
         }),
       select('reconocer-fr', 232, 'Repite en voz alta el nombre de cada dibujo. Selecciona todos los que tengan el sonido fr en alguna parte.',

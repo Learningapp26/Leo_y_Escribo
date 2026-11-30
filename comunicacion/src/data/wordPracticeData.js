@@ -72,7 +72,7 @@ export const wordPracticeGroups = [
     words: [
       { id: 'sol', word: 'sol', audio: "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-sol.mp3" },
       { id: 'sala', word: 'sala', audio: null },
-      { id: 'sapo', word: 'sapo', audio: null },
+      { id: 'sapo', word: 'sapo', audio: "/audio/lecciones/abecedario/sapo.mp3" },
       { id: 'suma', word: 'suma', audio: null },
     ],
     find: {
@@ -104,7 +104,7 @@ export const wordPracticeGroups = [
     words: [
       { id: 'nube', word: 'nube', audio: '/audio/lecciones/b/Nube.mp3' },
       { id: 'nido', word: 'nido', audio: null },
-      { id: 'nariz', word: 'nariz', audio: null },
+      { id: 'nariz', word: 'nariz', audio: "/audio/lecciones/abecedario/nariz.mp3" },
       { id: 'naranja', word: 'naranja', audio: null },
     ],
     find: {
@@ -198,7 +198,7 @@ export const wordPracticeGroups = [
     label: 'T',
     title: 'Palabras con T',
     words: [
-      { id: 'tamal', word: 'tamal', audio: null },
+      { id: 'tamal', word: 'tamal', audio: "/audio/lecciones/abecedario/tamal.mp3" },
       { id: 'tela', word: 'tela', audio: null },
       { id: 'toro', word: 'toro', audio: '/audio/lecciones/r/toro.mp3' },
       { id: 'tomate', word: 'tomate', audio: '/audio/lecciones/b/Tomate.mp3' },

@@ -207,6 +207,51 @@
     padding: var(--space-sm);
 }
 
+/* Keep vocabulary controls on separate rows instead of squeezing a word
+   beside its definition and collapsing the audio button into a thin strip. */
+.lesson-page--contained .selection-options > .vocabulary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-basis: 280px;
+    gap: 16px;
+}
+
+.lesson-page--contained .selection-options > .vocabulary-card > .btn {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    padding: 14px 16px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.vocabulary-card .word-bank-reference {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.vocabulary-card .word-bank-reference > summary {
+    min-height: 60px;
+    padding: 14px 12px;
+    cursor: pointer;
+}
+
+.vocabulary-card .word-bank-reference > p {
+    padding: 0 14px;
+}
+
+.vocabulary-card .word-bank-reference > .btn {
+    width: calc(100% - 24px);
+    min-height: 56px;
+    margin: 0 12px 14px;
+    padding: 12px;
+    white-space: normal;
+}
+
 .selection-options--labeled .btn:not(.btn--audio) {
     border-radius: var(--radius-md);
 }

@@ -84,13 +84,13 @@ test('teacher-only guidance remains only in oral composition and listening tasks
   assert.ok(exercises.filter(({ type }) => type !== 'oral').every(({ instruction }) => !/maestra/i.test(instruction.text)))
   assert.ok(exercises.filter(({ type }) => type === 'oral').every(({ instruction }) => /maestra/.test(instruction.text)))
   assert.ok(!/maestra/.test(lesson.reading.instruction.text))
-  assert.equal(lesson.reading.discussionInstruction.available, false)
-  assert.ok(lesson.reading.questions.every(({ audio }) => audio.available === false))
+  assert.equal(lesson.reading.discussionInstruction.available, true)
+  assert.ok(lesson.reading.questions.every(({ audio }) => audio === undefined))
   assert.ok(gueGuiVocabulary.every(({ definitionAudio, definition }) => definitionAudio.text.includes(definition)))
   for (const exercise of exercises.filter(({ id }) => id.startsWith('reconocimiento-'))) {
     const answer = exercise.options.find(({ id }) => id === exercise.answers[0])
     assert.equal(exercise.prompt.audio.text, answer.label)
-    assert.equal(exercise.prompt.audio.available, false)
+    assert.equal(exercise.prompt.audio.available, existsSync(new URL(`../public${exercise.prompt.audio.src}`, import.meta.url)))
     assert.ok(!exercise.teacherPrompt)
     assert.ok(!exercise.prompt.label.includes(answer.label))
   }
