@@ -77,7 +77,7 @@ export const flLesson = {
           audio: audio('trabalenguas-floridalma', tongueTwister, 'Trabalenguas') }]),
     ] },
     { id: 'silabas', title: 'Sílabas y palabras con fl', exercises: [
-      present('silabas-fl', 237, 'Observa Fl y fl. Lee y repite las combinaciones con las vocales: flo, fla, fle, fli, flu.', syllables, { letter: 'Fl fl', letterForms: 'Fl   fl' }),
+      present('silabas-fl', 237, 'Observa Fl y fl. Lee y repite las combinaciones con las vocales: flo, fla, fle, fli, flu.', syllables, { letter: 'Fl fl', letterForms: 'Fl   fl', letterAudio: audio('letra-fl', 'Fl', 'Letras') }),
       { id: 'silabas-dibujos', page: 237, type: 'match',
         instruction: instruction('silabas-dibujos', 'Lee el nombre de cada dibujo. Selecciona la combinación con fl que contiene.'),
         groups: [['flamenco', 'fla'], ['fleco', 'fle'], ['chiflido', 'fli'], ['florero', 'flo']]

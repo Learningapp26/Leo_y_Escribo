@@ -24,11 +24,11 @@ test('ge-gi connects supplied MP3 instructions and its replacement sound', () =>
     Object.values(value).forEach(visit)
   }
   visit(lesson)
-  assert.equal(enabled.size, 56)
+  assert.equal(enabled.size, 57)
   assert.equal(files.length, enabled.size)
-  assert.equal(missing.size, 1)
+  assert.equal(missing.size, 0)
   assert.ok(!missing.has('/audio/lecciones/ge-gi/sonido-ge-gi.mp3'))
-  assert.equal([...missing].filter(src => src.includes('/instruccion-')).length, 1)
+  assert.equal([...missing].filter(src => src.includes('/instruccion-')).length, 0)
 })
 
 test('Celia uses its word recording while the ce-ci story retains its separate recording', () => {
