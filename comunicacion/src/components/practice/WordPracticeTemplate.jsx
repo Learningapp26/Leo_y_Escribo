@@ -163,7 +163,7 @@ function WordPracticeTemplate({ groups, title, unitLabel, intro, practiceId, int
 
   const instructions = {
     leer: 'Toca cada palabra, escúchala y léela en voz alta.',
-    buscar: 'Marca las palabras que empiezan con la letra.',
+    buscar: group.find.prompt,
     corta: group.shortest.prompt,
     silabas: 'Da palmas y elige cuántas sílabas tiene esta palabra.',
   }

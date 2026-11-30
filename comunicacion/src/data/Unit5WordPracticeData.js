@@ -1,3 +1,5 @@
+import { unit5PracticeAudio, unit5PracticeInstructionAudio } from './unit5PracticeAudio.js'
+
 // Palabras para leer y practicar, páginas 209–210 del libro.
 
 export const unit5WordPracticeId = 'repaso-unidad-5'
@@ -156,9 +158,13 @@ export const unit5PracticeGroups = unit5WordLists.map((group) => ({
   themeId: unit5WordPracticeId,
   label: group.label,
   title: group.title,
+  instructionAudios: unit5PracticeInstructionAudio[group.lessonId] ? {
+    buscar: { src: unit5PracticeInstructionAudio[group.lessonId], text: group.find.prompt, available: true },
+  } : {},
   words: group.words.map((word, index) => ({
     id: `${group.lessonId}-${index}`,
     word,
+    audio: unit5PracticeAudio[word],
   })),
   find: {
     prompt: group.find.prompt,
