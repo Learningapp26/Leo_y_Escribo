@@ -185,6 +185,6 @@ export const unit5WordPracticeConfig = {
   unitLabel: 'Unidad 5 · Práctica de lectura',
   intro: 'Elige un grupo. Lee las palabras y completa los retos.',
   introAudio: null,
-  completionAudio: null,
+  completionAudio: '/audio/lecciones/repaso-unidad-5/felicitacion-final.mp3',
   instructionAudios: { leer: null, buscar: null, corta: null, silabas: null },
 }

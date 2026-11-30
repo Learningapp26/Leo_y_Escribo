@@ -141,6 +141,7 @@ export const unit5PracticeAudio = {
   "zapato": "/audio/lecciones/repaso-unidad-5/Zapatos..mp3"
 }
 export const unit5PracticeInstructionAudio = {
+  "g": "/audio/instrucciones/INS-001.mp3",
   "gr": "/audio/lecciones/repaso-unidad-5/Ins005.mp3",
   "gl": "/audio/lecciones/repaso-unidad-5/Ins006.mp3",
   "ll": "/audio/lecciones/repaso-unidad-5/Ins007.mp3",
