@@ -20,8 +20,7 @@ const text191Rectangles = 'Lee las palabras de los rectángulos. Selecciona la s
 const text193Match = 'Observa el dibujo. Lee cada palabra y selecciona la que lo representa.'
 const text193Letters = 'Nombra cada dibujo lentamente. Repite e identifica cada uno de los sonidos que la forman. Selecciona, en orden, la letra que representa cada sonido. Practica con el ejemplo.'
 
-// Page 190 boxes: one per sound, so the rr of pizarrón is a single box.
-// pozo is the printed example with its dot already marked.
+// Page 190: one box per letter; pozo shows the selected z.
 const positions = [
   ['pozo', ['p', 'o', 'z', 'o']],
   ['taza', ['t', 'a', 'z', 'a']],
@@ -67,10 +66,10 @@ export const zLesson = {
       present('segunda-silaba', 190, 'Ahora, escucha y repite lentamente. Todas llevan el mismo sonido en la segunda sílaba.',
         pics(['lazo', 'trazar', 'pizarrón', 'quizá', 'panza', 'cazador'])),
       {
-        id: 'posicion-z', page: 190, type: 'boxes',
-        instruction: instruction('posicion-z', 'Di despacio el nombre de cada dibujo. Cada cuadrito es un sonido. Toca el cuadrito donde escuchas la z. Mira el ejemplo: /p/-/o/-/z/-/o/.'),
+        id: 'posicion-z', page: 190, type: 'boxes', boxLabel: 'Letra',
+        instruction: instruction('posicion-z', 'Di despacio el nombre de cada dibujo. Mira las letras de los cuadritos y toca el cuadrito donde est? la letra z. Por ejemplo, en pozo, toca la z.'),
         items: positions.map(([text, sounds], index) => ({
-          ...pic(text), listenLabel: 'palabra', boxes: sounds.length, answer: sounds.indexOf('z'), example: index === 0,
+          ...pic(text), listenLabel: 'palabra', letters: sounds, boxes: sounds.length, answer: sounds.indexOf('z'), example: index === 0,
         })),
       },
     ] },

@@ -34,7 +34,8 @@ export const enieLesson = {
     { id: 'sonidos', title: 'Reconozcamos el sonido de Ñ', exercises: [
       present('sonido-enie', 160, 'Escucha el sonido de la letra Ñ. Pronúncialo y repite las palabras.',
         words(['niña', 'baño', 'dueño', 'pañal', 'sueño']),
-        { prompt: word('ñandú', true), sound: audio('sonido-enie', '/ñ/ (sonido sostenido, sin decir «eñe»)', 'Sonidos') }),
+        { prompt: word('ñandú', true), sound: audio('sonido-enie', '/ñ/ (sonido sostenido, sin decir «eñe»)', 'Sonidos'),
+          listeningInstructionAudio: instruction('palabras-enie', 'Ahora escucha estas palabras con la letra Ñ.') }),
       select('reconocer-sonido', 160, 'Escucha los nombres. Selecciona los dibujos que tienen el sonido de Ñ, como ñandú.',
         words(['sueño', 'banano', 'uña', 'borrador', 'niño', 'muñeca'], true),
         words(['sueño', 'uña', 'niño', 'muñeca']).map((item) => item.id), { multiple: true }),
