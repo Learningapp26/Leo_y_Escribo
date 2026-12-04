@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Check, RotateCcw, Volume2 } from 'lucide-react'
 import { getLessonThemeClass, getLessonUnit } from '../../data/lessonColors'
 import { playAudio } from '../../lib/audioPlayer'
 import { findSharedInstruction } from '../../data/sharedInstructionAudio.js'
+import { findUnit4Recording } from '../../data/unit4RecordingAudio.js'
 import { obtenerProgreso, registrarLeccionCompletada, registrarProgreso } from '../../lib/progreso'
 import {
   allPracticeGroupsCompleted,
@@ -305,6 +306,10 @@ function WordPracticeTemplate({ groups, title, unitLabel, intro, practiceId, int
                       disabled={Boolean(feedback)}
                       onClick={() => {
                         if (feedback) return
+                        const word = step === 'buscar' ? option.word
+                          : step === 'corta' && practiceId === 'repaso-unidad-4' ? option : undefined
+                        const audio = word && findUnit4Recording(word)
+                        if (audio) playAudio(audio)
                         updateProgress((current) => step === 'buscar' ? {
                           ...current,
                           selectedFindIds: current.selectedFindIds.includes(id)

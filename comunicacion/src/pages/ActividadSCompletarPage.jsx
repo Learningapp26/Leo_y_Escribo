@@ -9,6 +9,8 @@ import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
 import { sLetterRemoval, sWordBuilding } from '../data/sData'
+import { findUnit4Recording } from '../data/unit4RecordingAudio.js'
+import { playAudio } from '../lib/audioPlayer'
 import { registrarProgreso } from '../lib/progreso'
 
 import '../styles/completion.css'
@@ -54,6 +56,8 @@ function ActividadSCompletarPage() {
     const isCorrect = slots.map((slot) => slot.syllable).join('') === item.word
 
     setFeedback(isCorrect ? 'correct' : 'retry')
+    const audio = isCorrect && findUnit4Recording(item.word)
+    if (audio) playAudio(audio)
 
     registrarProgreso({
       actividad: 's-completar',

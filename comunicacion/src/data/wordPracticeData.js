@@ -1,3 +1,5 @@
+import { findUnit4Recording } from './unit4RecordingAudio.js'
+
 // Palabras para leer y practicar. Los grupos corresponden a lecciones
 // que ya tienen pantalla y actividades disponibles en la aplicación.
 export const wordPracticeGroups = [
@@ -71,7 +73,7 @@ export const wordPracticeGroups = [
     title: 'Palabras con S',
     words: [
       { id: 'sol', word: 'sol', audio: "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-sol.mp3" },
-      { id: 'sala', word: 'sala', audio: null },
+      { id: 'sala', word: 'sala', audio: findUnit4Recording('sala') },
       { id: 'sapo', word: 'sapo', audio: "/audio/lecciones/abecedario/sapo.mp3" },
       { id: 'suma', word: 'suma', audio: null },
     ],
@@ -199,7 +201,7 @@ export const wordPracticeGroups = [
     title: 'Palabras con T',
     words: [
       { id: 'tamal', word: 'tamal', audio: "/audio/lecciones/abecedario/tamal.mp3" },
-      { id: 'tela', word: 'tela', audio: null },
+      { id: 'tela', word: 'tela', audio: findUnit4Recording('tela') },
       { id: 'toro', word: 'toro', audio: '/audio/lecciones/r/toro.mp3' },
       { id: 'tomate', word: 'tomate', audio: '/audio/lecciones/b/Tomate.mp3' },
     ],
@@ -376,6 +378,7 @@ const unit3WordLists = [
 const unit3WordsFor = (group) => group.words.map((word, index) => ({
   id: `${group.lessonId}-${index}`,
   word,
+  audio: findUnit4Recording(word),
 }))
 
 export const unit3PracticeGroups = unit3WordLists.map((group) => ({
@@ -425,18 +428,17 @@ const unit4WordLists = [
     label: 'F f',
     title: 'Palabras con F f',
     words: [
-      'feo', 'falta', 'fila', 'fin', 'foca', 'Fabi', 'ficha', 'falso',
-      'forma', 'fondo', 'funda', 'fuerte', 'filete', 'fábula', 'familia',
-      'factura',
+      'feo', 'falta', 'fin', 'foca', 'Fabi', 'forma', 'fondo', 'funda',
+      'fábula', 'factura',
     ],
     find: {
       prompt: 'Marca las palabras que empiezan con F.',
       options: [
-        ['foca', true], ['falta', true], ['familia', true],
+        ['foca', true], ['falta', true], ['forma', true],
         ['luna', false], ['pato', false], ['tela', false],
       ],
     },
-    shortest: { answer: 'fin', options: ['fin', 'foca', 'familia'] },
+    shortest: { answer: 'fin', options: ['fin', 'foca', 'forma'] },
     syllables: { word: 'fábula', parts: ['fá', 'bu', 'la'], options: [2, 3, 4] },
   },
   {
@@ -444,32 +446,29 @@ const unit4WordLists = [
     label: 'cl',
     title: 'Palabras con cl',
     words: [
-      'claro', 'clan', 'cloro', 'clon', 'clima', 'club', 'clara', 'clamar',
-      'Clarisa', 'clásico', 'recluta', 'clínica', 'claridad', 'conclusión',
+      'claro', 'clan', 'cloro', 'clamar', 'Clarisa', 'clásico', 'recluta',
     ],
     find: {
       prompt: 'Marca las palabras que empiezan con cl.',
       options: [
-        ['claro', true], ['clima', true], ['club', true],
-        ['recluta', false], ['conclusión', false], ['tabla', false],
+        ['claro', true], ['cloro', true], ['clamar', true],
+        ['recluta', false], ['crema', false], ['tabla', false],
       ],
     },
-    shortest: { answer: 'clan', options: ['clan', 'clima', 'conclusión'] },
-    syllables: { word: 'clínica', parts: ['clí', 'ni', 'ca'], options: [2, 3, 4] },
+    shortest: { answer: 'clan', options: ['clan', 'cloro', 'clásico'] },
+    syllables: { word: 'recluta', parts: ['re', 'clu', 'ta'], options: [2, 3, 4] },
   },
   {
     lessonId: 'cr',
     label: 'cr',
     title: 'Palabras con cr',
     words: [
-      'creo', 'crear', 'cruel', 'crudo', 'credo', 'crema', 'crimen',
-      'crisis', 'crítica', 'Cristina', 'crédito', 'croqueta', 'cretino',
-      'cremoso',
+      'creo', 'crear', 'crema', 'crimen', 'Cristina', 'crédito', 'croqueta', 'cretino',
     ],
     find: {
       prompt: 'Marca las palabras que empiezan con cr.',
       options: [
-        ['creo', true], ['crema', true], ['crisis', true],
+        ['creo', true], ['crema', true], ['crimen', true],
         ['mesa', false], ['pato', false], ['luna', false],
       ],
     },
@@ -481,8 +480,8 @@ const unit4WordLists = [
     label: 'V v',
     title: 'Palabras con V v',
     words: [
-      'volver', 'volar', 'valer', 'valor', 'vapor', 'vender', 'viaje',
-      'visual', 'vuelta', 'viejo', 'Víctor', 'Vanesa', 'vasija', 'verdura',
+      'volver', 'volar', 'valor', 'vender', 'viaje', 'visual', 'viejo',
+      'Víctor', 'Vanesa', 'vasija',
     ],
     find: {
       prompt: 'Marca las palabras que empiezan con V.',
@@ -491,8 +490,8 @@ const unit4WordLists = [
         ['nube', false], ['luna', false], ['sapo', false],
       ],
     },
-    shortest: { answer: 'valor', options: ['valor', 'vuelta', 'verdura'] },
-    syllables: { word: 'verdura', parts: ['ver', 'du', 'ra'], options: [2, 3, 4] },
+    shortest: { answer: 'valor', options: ['valor', 'visual', 'vasija'] },
+    syllables: { word: 'vasija', parts: ['va', 'si', 'ja'], options: [2, 3, 4] },
   },
   {
     lessonId: 'enie',
@@ -500,7 +499,7 @@ const unit4WordLists = [
     title: 'Palabras con Ñ ñ',
     words: [
       'uña', 'dañar', 'leña', 'sueño', 'señor', 'señal', 'cuñado', 'mañana',
-      'otoño', 'rebaño', 'pequeño', 'pestaña', 'tacaño', 'piraña',
+      'otoño', 'rebaño', 'pequeño', 'pestaña',
     ],
     // La ñ no aparece al inicio de estas palabras, por eso se busca "tiene
     // ñ" en vez de "empieza con ñ" (igual que "otras palabras" en la U3).
@@ -519,10 +518,8 @@ const unit4WordLists = [
     label: 'rr',
     title: 'Palabras con rr',
     words: [
-      'perro', 'carro', 'burro', 'correr', 'borrar', 'error', 'barrer',
-      'barril', 'puerro', 'terrón', 'morral', 'terreno', 'socorro',
-      'matorral', 'derrota', 'corredor', 'arropar', 'carrera', 'perrera',
-      'cachorro',
+      'perro', 'carro', 'correr', 'borrar', 'morral', 'terreno',
+      'matorral', 'arropar', 'carrera', 'cachorro',
     ],
     // La rr nunca va al inicio de una palabra en español, por eso también
     // se busca "tiene rr" en vez de "empieza con rr".
@@ -541,14 +538,16 @@ const unit4WordLists = [
 const unit4WordsFor = (group) => group.words.map((word, index) => ({
   id: `${group.lessonId}-${index}`,
   word,
+  audio: findUnit4Recording(word),
 }))
 
-export const unit4PracticeGroups = unit4WordLists.map((group) => ({
+export const unit4PracticeGroups = unit4WordLists.map((group, groupIndex) => ({
   lessonId: group.lessonId,
   themeId: unit4WordPracticeId,
   label: group.label,
   title: group.title,
   words: unit4WordsFor(group),
+  instructionAudios: { buscar: `/audio/lecciones/repaso-unidad-4/instruccion-groups-${groupIndex}-find.mp3` },
   find: {
     ...group.find,
     options: group.find.options.map(([word, isTarget], index) => ({
@@ -568,6 +567,6 @@ export const unit4WordPracticeConfig = {
   unitLabel: 'Unidad 4 · Práctica de lectura',
   intro: 'Elige un grupo. Lee las palabras y completa los retos.',
   introAudio: null,
-  completionAudio: null,
+  completionAudio: '/audio/lecciones/repaso-unidad-4/felicitacion-final.mp3',
   instructionAudios: { leer: null, buscar: null, corta: null, silabas: null },
 }

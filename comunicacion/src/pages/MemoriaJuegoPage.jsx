@@ -3,11 +3,12 @@ import { ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
-import LessonInstruction from '../components/lessons/LessonInstruction'
 import BackButton from '../components/navigation/BackButton'
 import ProgressBar from '../components/progress/ProgressBar'
 import { getLessonThemeClass } from '../data/lessonColors'
 import { crearMazoMemoria, tarjetas } from '../data/memoria'
+import { findUnit4Recording } from '../data/unit4RecordingAudio.js'
+import { playAudio } from '../lib/audioPlayer'
 import { registrarLeccionCompletada, registrarProgreso } from '../lib/progreso'
 import '../styles/memoria.css'
 import { RewardBurst } from '../components/space/Reward'
@@ -89,6 +90,9 @@ function MemoriaJuegoPage() {
     if (isLocked || isComplete) return
     if (flippedIds.includes(card.id)) return
     if (matchedPairIds.includes(card.pairId)) return
+
+    const audio = card.type === 'word' && findUnit4Recording(card.value)
+    if (audio) playAudio(audio)
 
     const nextFlipped = [...flippedIds, card.id]
     setFlippedIds(nextFlipped)
@@ -190,9 +194,9 @@ function MemoriaJuegoPage() {
       <header className="memory-header">
         <span className="text-ui-label">Unidad 4 · Juego de memoria</span>
         <h1 id="memoria-title">Memoria</h1>
-        <LessonInstruction audio={{ src: '/audio/instrucciones/INS-066.mp3', available: true }}>
-          Encuentra cada imagen con su palabra.
-        </LessonInstruction>
+        <div className="selection-instructions">
+          <p className="text-instruction">Encuentra cada imagen con su palabra.</p>
+        </div>
       </header>
 
       <section className="memory-progress" aria-label="Progreso del juego">

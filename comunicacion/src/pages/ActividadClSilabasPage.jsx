@@ -12,6 +12,8 @@ import {
 } from 'lucide-react'
 
 import AudioPlaceholderButton from '../components/common/AudioPlaceholderButton'
+import { findUnit4Recording } from '../data/unit4RecordingAudio.js'
+import { playAudio } from '../lib/audioPlayer'
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
 import BackButton from '../components/navigation/BackButton'
@@ -60,6 +62,8 @@ function ActividadClSilabasPage() {
   }
 
   function toggleWord(item) {
+    const audio = findUnit4Recording(item.word)
+    if (audio) playAudio(audio)
     if (feedback === 'correct') return
 
     setFeedback('')
