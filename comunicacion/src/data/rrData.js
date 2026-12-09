@@ -48,6 +48,7 @@ export const rrLesson = {
             word('zorrillo'), word('carretera'), word('terreno'),
           ], {
             prompt: illustratedWord('carro', '/images/lecciones/c/carro.png'),
+            listeningInstructionAudio: instruction('escuchar-palabras-rr', 'Ahora escucha estas palabras con la letra rr.'),
             sound: audio('sonido-rr', '/rr/ fuerte (sin decir «erre»)', 'Sonidos'),
           }),
         select('sonido-rr-fuerte', 154, 'Toca los dibujos cuyos nombres tienen el sonido /rr/ fuerte.',

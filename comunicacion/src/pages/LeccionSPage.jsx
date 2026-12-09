@@ -3,7 +3,7 @@ import { ArrowRight, Images, ListMusic, PenLine, Sparkles } from 'lucide-react'
 
 import Button from '../components/common/Button'
 import Card from '../components/common/Card'
-import AudioPlaceholderButton from '../components/common/AudioPlaceholderButton'
+import LessonAudioButton from '../components/common/LessonAudioButton'
 import BackButton from '../components/navigation/BackButton'
 import { getLessonThemeClass } from '../data/lessonColors'
 import { sComprehensionQuestions, sReading } from '../data/sData'
@@ -25,9 +25,9 @@ function LeccionSPage() {
           <p className="text-instruction">
             Conoce la letra S, lee una fábula y practica sus sonidos y sílabas.
           </p>
-          <AudioPlaceholderButton size="large">
+          <LessonAudioButton audio={{ src: "/audio/lecciones/s/instruccion-presentacion-s.mp3" }} size="large">
             Escuchar instrucción
-          </AudioPlaceholderButton>
+          </LessonAudioButton>
         </div>
       </header>
 

@@ -1,3 +1,4 @@
+import { rReadingQuestionAudios } from '../data/rLessonData'
 import { getLessonHeading } from '../data/lessonLabels'
 import { ArrowRight, Images, ListMusic, PenLine, Sparkles } from 'lucide-react'
 
@@ -55,6 +56,7 @@ function LeccionRPage() {
                 {index + 1}
               </span>
               <p className="text-reading">{question}</p>
+              {rReadingQuestionAudios[index] && <LessonAudioButton audio={asAudio(rReadingQuestionAudios[index])}>Escuchar pregunta</LessonAudioButton>}
             </Card>
           ))}
         </div>

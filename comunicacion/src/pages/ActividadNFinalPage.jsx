@@ -299,6 +299,7 @@ function ActividadNFinalPage() {
                   onClick={() => {
                     if (matchResult) return
                     setSelectedImage(option.image)
+                    if (option.audio) playAudio(option.audio)
                   }}
                 >
                   {/* Solo la imagen: el niño no debe ver el texto de la respuesta. */}

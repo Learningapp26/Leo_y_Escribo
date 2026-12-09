@@ -350,6 +350,7 @@ function ActividadLFinalPage() {
                   aria-pressed={selected}
                   onClick={() => {
                     setSelectedOption(option.name)
+                    if (option.audio) playAudio(option.audio)
                     setSentenceResult('')
                   }}
                 >

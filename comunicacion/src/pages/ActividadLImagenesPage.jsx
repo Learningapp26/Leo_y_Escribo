@@ -227,7 +227,7 @@ function ActividadLImagenesPage() {
             word={lSoundIntro.mainWord}
           />
 
-          <ListeningWords items={lSoundIntro.exampleWords} letter="L" />
+          <ListeningWords items={lSoundIntro.exampleWords} letter="L" instructionAudio="/audio/lecciones/l/instruccion-palabras-l.mp3" />
 
           <Button
             icon={ArrowRight}

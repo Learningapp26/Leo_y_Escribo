@@ -1,7 +1,7 @@
 // Página 18 (actividad 1): practicar la lectura de palabras con L.
 // "lila" no usa imagen: se muestra como un círculo de color, igual que en el libro.
-export const lPracticeInstructionAudio = null // Agregar la grabación de la instrucción general.
-export const lProperNounReminderAudio = null // Agregar la grabación del recordatorio de mayúsculas.
+export const lPracticeInstructionAudio = '/audio/lecciones/l/instruccion-practicar-palabras-l.mp3' // Agregar la grabación de la instrucción general.
+export const lProperNounReminderAudio = '/audio/lecciones/l/recordatorio-mayusculas-l.mp3' // Agregar la grabación del recordatorio de mayúsculas.
 
 export const lPracticeWords = [
   {
@@ -92,7 +92,7 @@ export const lSentenceCompletion = [
     sentenceAudio: '/audio/lecciones/l/oracion-lili-paleta.mp3',
     answer: 'paleta',
     options: [
-      { name: 'paleta', image: '/images/lecciones/l/paleta.png' },
+      { name: 'paleta', image: '/images/lecciones/l/paleta.png', audio: '/audio/lecciones/l/paleta.mp3' },
       { name: 'linterna', image: '/images/lecciones/l/linterna.png' },
       { name: 'lápiz', image: '/images/lecciones/l/lapiz.png' },
     ],

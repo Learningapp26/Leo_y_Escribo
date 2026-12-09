@@ -89,7 +89,7 @@ export const nFinalPairMatching = {
   instructionAudio: null, // TODO
   items: [
     { id: 'camion', name: 'camión', image: nImage('camion'), audio: null, pairId: 'on' },
-    { id: 'sarten', name: 'sartén', image: nImage('sarten'), audio: null, pairId: 'en' },
+    { id: 'sarten', name: 'sartén', image: nImage('sarten'), audio: "/audio/lecciones/n/sarten.mp3", pairId: 'en' },
     { id: 'raton', name: 'ratón', image: nImage('raton'), audio: null, pairId: 'on' },
     { id: 'corazon', name: 'corazón', image: nImage('corazon'), audio: "/audio/lecciones/c/Corazón.mp3", pairId: 'on' },
     { id: 'limon', name: 'limón', image: nImage('limon'), audio: "/audio/lecciones/m/limon.mp3", pairId: 'on' },
@@ -128,7 +128,7 @@ export const nStartSyllableInstructionAudio = null // TODO
 
 export const nStartSyllable = [
   { id: 'nido', word: 'nido', image: nImage('nido'), audio: null, options: ['na', 'ni', 'no', 'nu', 'mi', 'ne'], answer: 'ni' },
-  { id: 'nave', word: 'nave', image: nImage('nave'), audio: null, options: ['me', 'nu', 'na', 'ni', 'ne', 'no'], answer: 'na' },
+  { id: 'nave', word: 'nave', image: nImage('nave'), audio: "/audio/lecciones/n/nave.mp3", options: ['me', 'nu', 'na', 'ni', 'ne', 'no'], answer: 'na' },
   { id: 'nudo', word: 'nudo', image: nImage('nudo'), audio: null, options: ['ne', 'nu', 'na', 'ni', 'mu', 'no'], answer: 'nu' },
 ]
 
@@ -175,9 +175,9 @@ export const nJoinSyllable = 'no'
 
 export const nSyllableJoin = [
   { id: 'pi-no', first: 'pi', word: 'pino', wordAudio: null },
-  { id: 'to-no', first: 'To', word: 'Tono', wordAudio: null, isProperNoun: true },
+  { id: 'to-no', first: 'To', word: 'Tono', wordAudio: '/audio/lecciones/n/tono.mp3', isProperNoun: true },
   { id: 'ma-no', first: 'ma', word: 'mano', wordAudio: "/audio/lecciones/m/mano.mp3" },
-  { id: 'sa-no', first: 'sa', word: 'sano', wordAudio: null },
+  { id: 'sa-no', first: 'sa', word: 'sano', wordAudio: "/audio/lecciones/n/sano.mp3" },
   { id: 'mo-no', first: 'mo', word: 'mono', wordAudio: "/audio/lecciones/m/mono.mp3" },
 ]
 
@@ -242,7 +242,7 @@ export const nSentenceImageMatch = [
   {
     id: 'match-nene',
     sentence: 'El nene mira la nave.',
-    audio: null,
+    audio: '/audio/lecciones/n/oracion-el-nene-mira-la-nave.mp3',
     answerImage: nImage('nene-nave'),
     options: [
       { name: 'Un niño mirando una nave', image: nImage('nene-nave') },
@@ -258,7 +258,7 @@ export const nSentenceImageMatch = [
     options: [
       { name: 'Una mano tocando piano', image: nImage('mano-piano') },
       { name: 'Una mano con pan', image: nImage('mano-pan') },
-      { name: 'Una mano con un pino', image: nImage('mano-pino') },
+      { name: 'Una mano con un pino', image: nImage('mano-pino'), audio: '/audio/lecciones/n/una-mano-con-un-pino.mp3' },
     ],
   },
 ]

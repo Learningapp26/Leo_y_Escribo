@@ -1,5 +1,5 @@
 // Página 14 (actividad 3): separar palabras en sílabas y contarlas.
-export const lSyllableCountInstructionAudio = null // Agregar la grabación de la instrucción.
+export const lSyllableCountInstructionAudio = '/audio/lecciones/l/instruccion-contar-silabas-l.mp3' // Agregar la grabación de la instrucción.
 
 export const lSyllableCountWords = [
   {

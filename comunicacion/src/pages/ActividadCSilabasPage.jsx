@@ -17,6 +17,7 @@ import {
   cSyllableImageExercises,
   cSyllableInstructionAudio,
   cSyllableSearchExercises,
+  cSyllableSearchWordAudios,
   cSyllableSearchInstructionAudio,
 } from '../data/cData'
 import { playAudio } from '../lib/audioPlayer'
@@ -412,9 +413,10 @@ function ActividadCSilabasPage() {
                     .filter(Boolean)
                     .join(' ')}
                   aria-pressed={selected}
-                  onClick={() =>
+                  onClick={() => {
                     toggleSearchWord(word)
-                  }
+                    if (cSyllableSearchWordAudios[word]) playAudio(cSyllableSearchWordAudios[word])
+                  }}
                 >
                   <span className="selection-word">
                     {word}

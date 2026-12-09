@@ -68,13 +68,13 @@ export const qSoundIntro = {
     image: '/images/lecciones/q/queso.png',
     audio: '/audio/lecciones/q/queso.mp3',
   },
-  soundAudio: null /* Pendiente: /audio/lecciones/q/sonido-q.mp3 */,
+  soundAudio: "/audio/lecciones/q/sonido-q.mp3",
 }
 
 // Palabras de ejemplo de la página 67 para escuchar y repetir
 export const qSoundExamples = [
-  { word: 'quilete',  audio: null /* Pendiente: /audio/lecciones/q/quilete.mp3 */ },
-  { word: 'quemada',audio: null /* Pendiente: /audio/lecciones/q/quemada.mp3 */ },
+  { word: 'quilete',  audio: "/audio/lecciones/q/q-sound-examples-0-audio.mp3" /* Pendiente: /audio/lecciones/q/quilete.mp3 */ },
+  { word: 'quemada',audio: "/audio/lecciones/q/q-sound-examples-1-audio.mp3" /* Pendiente: /audio/lecciones/q/quemada.mp3 */ },
   { word: 'esquina', audio: null /* Pendiente: /audio/lecciones/q/esquina.mp3 */ },
 ]
 
@@ -95,7 +95,7 @@ export const qInitialSoundImages = [
     id: 'quetzal',
     name: 'quetzal',
     image: '/images/lecciones/q/quetzal.png',
-    audio: null /* Pendiente: /audio/lecciones/q/quetzal.mp3 */,
+    audio: "/audio/lecciones/q/q-initial-sound-images-1-audio.mp3" /* Pendiente: /audio/lecciones/q/quetzal.mp3 */,
     startsWithQ: true,
   },
   {
@@ -130,7 +130,7 @@ export const qMiddleSoundWords = [
     word: 'tanque',
     syllables: ['tan', 'que'],
     answerIndex: 1,
-    audio: null /* Pendiente: /audio/lecciones/q/tanque.mp3 */,
+    audio: "/audio/lecciones/q/q-middle-sound-words-1-audio.mp3" /* Pendiente: /audio/lecciones/q/tanque.mp3 */,
   },
   {
     id: 'cheque',
@@ -158,7 +158,7 @@ export const qMiddleSoundWords = [
     word: 'bosque',
     syllables: ['bos', 'que'],
     answerIndex: 1,
-    audio: null /* Pendiente: /audio/lecciones/q/bosque.mp3 */,
+    audio: "/audio/lecciones/q/q-middle-sound-words-5-audio.mp3" /* Pendiente: /audio/lecciones/q/bosque.mp3 */,
   },
 ]
 
@@ -290,7 +290,7 @@ export const qCompletionExercises = [
     word: 'raqueta',
     answer: 'que',
     options: ['ca', 'que'],
-    audio: null /* Pendiente: /audio/lecciones/q/raqueta.mp3 */,
+    audio: "/audio/lecciones/q/q-completion-exercises-3-audio.mp3" /* Pendiente: /audio/lecciones/q/raqueta.mp3 */,
   },
   {
     id: 'caballo',
@@ -356,7 +356,7 @@ export const qJoinExercises = [
     answer: 'se',
     options: ['so', 'ta', 'se'],
     word: 'quise',
-    audio: null /* Pendiente: /audio/lecciones/q/quise.mp3 */,
+    audio: "/audio/lecciones/q/q-join-exercises-3-audio.mp3" /* Pendiente: /audio/lecciones/q/quise.mp3 */,
   },
 ]
 
@@ -371,18 +371,18 @@ export const qFinalWords = [
   {
     word: 'Paquita',
     image: '/images/lecciones/q/paquita.png',
-    audio: null /* Pendiente: /audio/lecciones/q/paquita.mp3 */,
+    audio: "/audio/lecciones/q/q-final-words-0-audio.mp3" /* Pendiente: /audio/lecciones/q/paquita.mp3 */,
     isProperNoun: true,
   },
   {
     word: 'paquete',
     image: '/images/lecciones/q/paquete.png',
-    audio: null /* Pendiente: /audio/lecciones/q/paquete.mp3 */,
+    audio: "/audio/lecciones/q/q-final-words-1-audio.mp3" /* Pendiente: /audio/lecciones/q/paquete.mp3 */,
   },
   {
     word: 'mosquito',
     image: '/images/lecciones/q/mosquito.png',
-    audio: null /* Pendiente: /audio/lecciones/q/mosquito.mp3 */,
+    audio: "/audio/lecciones/q/q-final-words-2-audio.mp3" /* Pendiente: /audio/lecciones/q/mosquito.mp3 */,
   },
 ]
 
@@ -397,18 +397,18 @@ export const qSentenceExercises = [
     id: 'mosquitos-pican',
     sentence: 'Los ___ me pican.',
     answer: 'mosquitos',
-    sentenceAudio: null /* Pendiente: /audio/lecciones/q/oracion-los-mosquitos.mp3 */,
-    completedAudio: null /* Pendiente: /audio/lecciones/q/los-mosquitos-me-pican.mp3 */,
+    sentenceAudio: "/audio/lecciones/q/q-sentence-exercises-0-sentence-audio.mp3" /* Pendiente: /audio/lecciones/q/oracion-los-mosquitos.mp3 */,
+    completedAudio: "/audio/lecciones/q/q-sentence-exercises-0-completed-audio.mp3" /* Pendiente: /audio/lecciones/q/los-mosquitos-me-pican.mp3 */,
     options: [
       {
         name: 'mosquitos',
         image: '/images/lecciones/q/mosquito.png',
-        audio: null /* Pendiente: /audio/lecciones/q/mosquito.mp3 */,
+        audio: "/audio/lecciones/q/q-sentence-exercises-0-options-0-audio.mp3" /* Pendiente: /audio/lecciones/q/mosquito.mp3 */,
       },
       {
         name: 'perros',
         image: '/images/lecciones/q/perro.png',
-        audio: null /* Pendiente: /audio/lecciones/q/perro.mp3 */,
+        audio: "/audio/lecciones/q/q-sentence-exercises-0-options-1-audio.mp3" /* Pendiente: /audio/lecciones/q/perro.mp3 */,
       },
     ],
   },
@@ -418,8 +418,8 @@ export const qSentenceExercises = [
     imageAlt: 'Imagen de referencia: raqueta',
     sentence: 'Quique usa la ___.',
     answer: 'raqueta',
-    sentenceAudio: null /* Pendiente: /audio/lecciones/q/oracion-quique-usa.mp3 */,
-    completedAudio: null /* Pendiente: /audio/lecciones/q/quique-usa-la-raqueta.mp3 */,
+    sentenceAudio: "/audio/lecciones/q/q-sentence-exercises-1-sentence-audio.mp3" /* Pendiente: /audio/lecciones/q/oracion-quique-usa.mp3 */,
+    completedAudio: "/audio/lecciones/q/q-sentence-exercises-1-completed-audio.mp3" /* Pendiente: /audio/lecciones/q/quique-usa-la-raqueta.mp3 */,
     options: [
       {
         name: 'pelota',
@@ -439,8 +439,8 @@ export const qSentenceExercises = [
     imageAlt: 'Imagen de referencia: queso',
     sentence: 'Queli come ___.',
     answer: 'queso',
-    sentenceAudio: null /* Pendiente: /audio/lecciones/q/oracion-queli-come.mp3 */,
-    completedAudio: null /* Pendiente: /audio/lecciones/q/queli-come-queso.mp3 */,
+    sentenceAudio: "/audio/lecciones/q/q-sentence-exercises-2-sentence-audio.mp3" /* Pendiente: /audio/lecciones/q/oracion-queli-come.mp3 */,
+    completedAudio: "/audio/lecciones/q/q-sentence-exercises-2-completed-audio.mp3" /* Pendiente: /audio/lecciones/q/queli-come-queso.mp3 */,
     options: [
       {
         name: 'queso',
@@ -460,18 +460,18 @@ export const qSentenceExercises = [
     imageAlt: 'Imagen de referencia: quiletes',
     sentence: 'Queta corta los ___.',
     answer: 'quiletes',
-    sentenceAudio: null /* Pendiente: /audio/lecciones/q/oracion-queta-corta.mp3 */,
-    completedAudio: null /* Pendiente: /audio/lecciones/q/queta-corta-los-quiletes.mp3 */,
+    sentenceAudio: "/audio/lecciones/q/q-sentence-exercises-3-sentence-audio.mp3" /* Pendiente: /audio/lecciones/q/oracion-queta-corta.mp3 */,
+    completedAudio: "/audio/lecciones/q/q-sentence-exercises-3-completed-audio.mp3" /* Pendiente: /audio/lecciones/q/queta-corta-los-quiletes.mp3 */,
     options: [
       {
         name: 'tomates',
         image: '/images/lecciones/q/tomates.png',
-        audio: null /* Pendiente: /audio/lecciones/q/tomates.mp3 */,
+        audio: "/audio/lecciones/q/q-sentence-exercises-3-options-0-audio.mp3" /* Pendiente: /audio/lecciones/q/tomates.mp3 */,
       },
       {
         name: 'quiletes',
         image: '/images/lecciones/q/quiletes.png',
-        audio: null /* Pendiente: /audio/lecciones/q/quiletes.mp3 */,
+        audio: "/audio/lecciones/q/q-sentence-exercises-3-options-1-audio.mp3" /* Pendiente: /audio/lecciones/q/quiletes.mp3 */,
       },
     ],
   },

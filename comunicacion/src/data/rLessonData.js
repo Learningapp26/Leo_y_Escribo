@@ -24,9 +24,9 @@ export const rReading = {
 
 // Preguntas orales
 export const rReadingQuestions = [
-  '¿En qué lugar ocurre la historia?',
-  '¿Qué le pasó al jardín de rosas?',
-  '¿Cómo se resolvió el misterio de las rosas?',
+  '¿Dónde ocurrió la historia?',
+  '¿Qué sucedió con las rosas?',
+  '¿Quién estaba comiendo las rosas?',
   '¿Te gustó la historia? ¿Por qué?',
 ]
 
@@ -157,8 +157,8 @@ export const rStartSyllable = rReadWords.map((item) => ({
 export const rDrawingInstructionAudio = null // TODO
 
 export const rDrawingSyllables = [
-  { id: 'reloj', word: 'reloj', image: rImage('reloj'), wordAudio: null, answer: 're' },
-  { id: 'radio', word: 'radio', image: rImage('radio'), wordAudio: null, answer: 'ra' },
+  { id: 'reloj', word: 'reloj', image: rImage('reloj'), wordAudio: "/audio/lecciones/r/reloj.mp3", answer: 're' },
+  { id: 'radio', word: 'radio', image: rImage('radio'), wordAudio: "/audio/lecciones/r/radio.mp3", answer: 'ra' },
   { id: 'toro', word: 'toro', image: rImage('toro'), wordAudio: rAudio('toro'), answer: 'ro' },
   { id: 'risa', word: 'risa', image: rImage('risa'), wordAudio: null, answer: 'ri' },
   { id: 'regla', word: 'regla', image: rImage('regla'), wordAudio: null, answer: 're' },
@@ -223,3 +223,5 @@ export const rSentenceExercises = [
 ]
 
 export const rFinalCongratulationsAudio = rAudio('felicitacion-final')
+
+export const rReadingQuestionAudios = ['pregunta-donde-ocurrio', 'pregunta-que-paso-rosas', 'pregunta-quien-comia-rosas'].map(rAudio)

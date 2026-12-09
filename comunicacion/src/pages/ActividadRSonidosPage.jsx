@@ -163,7 +163,7 @@ function StrengthPhase() {
   return (
     <Card className="selection-card">
       <Instruction
-        text="Nombra el dibujo despacio. ¿La letra r suena fuerte o suave?"
+        text="Escucha la palabra y decide si la r tiene un sonido fuerte o un sonido suave."
         audio={rStrengthInstructionAudio}
       />
 

@@ -487,3 +487,5 @@ export const cSentenceExercises = [
     ],
   },
 ]
+
+export const cSyllableSearchWordAudios = { comida: '/audio/lecciones/c/Comida.mp3' }

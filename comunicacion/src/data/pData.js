@@ -96,7 +96,7 @@ export const pSyllablePosition = [
     word: 'pala',
     image: '/images/lecciones/p/pala.png',
     wordAudio: null,
-    syllableAudio: null,
+    syllableAudio: '/audio/lecciones/p/pala-silabas.mp3',
     syllables: ['pa', 'la'],
     answerIndex: 0,
   },
@@ -228,9 +228,9 @@ export const pFindSyllableInstructionAudio =
 // cuál de las sílabas po, pa, pe, pi, pu aparece.
 export const pFindSyllableWords = [
   { id: 'mapa', word: 'mapa', audio: null, answer: 'pa' },
-  { id: 'peso', word: 'peso', audio: null, answer: 'pe' },
-  { id: 'piso', word: 'piso', audio: null, answer: 'pi' },
-  { id: 'ropa', word: 'ropa', audio: null, answer: 'pa' },
+  { id: 'peso', word: 'peso', audio: "/audio/lecciones/p/peso.mp3", answer: 'pe' },
+  { id: 'piso', word: 'piso', audio: "/audio/lecciones/c/Piso.mp3", answer: 'pi' },
+  { id: 'ropa', word: 'ropa', audio: "/audio/lecciones/p/ropa.mp3", answer: 'pa' },
   { id: 'sapo', word: 'sapo', audio: "/audio/lecciones/abecedario/sapo.mp3", answer: 'po' },
   { id: 'pera', word: 'pera', audio: "/audio/lecciones/m/pera.mp3", answer: 'pe' },
   { id: 'pala-find', word: 'pala', audio: null, answer: 'pa' },
