@@ -45,7 +45,7 @@ export const clSoundIntro = {
     name: 'clavo',
     image: `${CL_IMAGE_FOLDER}/clavo.png`,
     imageAlt: 'Un clavo',
-  },
+   audio: "/audio/lecciones/cl/clavo.mp3" },
 }
 
 // Debe seleccionar camión porque comienza
@@ -84,7 +84,7 @@ export const clContainsSoundItems = [
     name: 'chicle',
     image: `${CL_IMAGE_FOLDER}/chicle.png`,
     containsCl: true,
-  },
+   audio: "/audio/lecciones/cl/chicle.mp3" },
   {
     id: 'huevo',
     name: 'huevo',
@@ -102,7 +102,7 @@ export const clContainsSoundItems = [
     name: 'ancla',
     image: `${CL_IMAGE_FOLDER}/ancla.png`,
     containsCl: true,
-  },
+   audio: "/audio/lecciones/cl/ancla.mp3" },
 ]
 
 export const clTongueTwister = {

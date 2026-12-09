@@ -251,17 +251,17 @@ export const trPositionExamples = [
 
 export const trPositionWords = [
   { id: 'atraso', word: 'atraso', answer: 'despues' },
-  { id: 'entre', word: 'entre', answer: 'despues' },
+  { id: 'entre', word: 'entre', answer: 'despues' , audio: "/audio/lecciones/tr/entre.mp3" },
   { id: 'trabajo', word: 'trabajo', answer: 'inicio' },
   { id: 'lustre', word: 'lustre', answer: 'despues' },
-  { id: 'truco', word: 'truco', answer: 'inicio' },
+  { id: 'truco', word: 'truco', answer: 'inicio' , audio: "/audio/lecciones/tr/truco.mp3" },
   { id: 'triple', word: 'triple', answer: 'inicio' },
   { id: 'tripa', word: 'tripa', answer: 'inicio' },
   { id: 'trato', word: 'trato', answer: 'inicio' },
   { id: 'trineo', word: 'trineo', answer: 'inicio' },
   { id: 'trucha', word: 'trucha', answer: 'inicio' },
   { id: 'estruja', word: 'estruja', answer: 'despues' },
-  { id: 'trono', word: 'trono', answer: 'inicio' },
+  { id: 'trono', word: 'trono', answer: 'inicio' , audio: "/audio/lecciones/tr/trono.mp3" },
   { id: 'traba', word: 'traba', answer: 'inicio' },
   { id: 'patrones', word: 'patrones', answer: 'despues' },
 ]

@@ -309,7 +309,7 @@ export const jSyllableSearch = {
       id: 'nu',
       syllable: 'nu',
       isTarget: false,
-      audio: null,
+      audio: "/audio/lecciones/j/j-syllable-search-options-9-audio.mp3",
     },
   ],
 }

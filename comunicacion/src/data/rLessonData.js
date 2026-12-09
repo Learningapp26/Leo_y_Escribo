@@ -105,7 +105,7 @@ export const rSoundExercises = [
   { id: 'toro', word: 'toro', image: rImage('toro'), answer: 'suave', audio: rAudio('toro') },
   { id: 'risa', word: 'risa', image: rImage('risa'), answer: 'fuerte', audio: rAudio('risa') },
   { id: 'pera', word: 'pera', image: rImage('pera'), answer: 'suave', audio: '/audio/lecciones/l/pera.mp3' },
-  { id: 'raton', word: 'ratón', image: rImage('raton'), answer: 'fuerte', audio: null },
+  { id: 'raton', word: 'ratón', image: rImage('raton'), answer: 'fuerte', audio: "/audio/lecciones/r/r-sound-exercises-6-audio.mp3" },
   { id: 'mariposa', word: 'mariposa', image: rImage('mariposa'), answer: 'suave', audio: rAudio('mariposa') },
 ]
 
@@ -169,7 +169,7 @@ export const rWordMatchInstructionAudio = null // TODO
 
 export const rWordMatch = [
   { id: 'loro', image: rImage('loro'), alt: 'Un loro', answer: 'loro', wordAudio: '/audio/lecciones/l/loro.mp3', options: ['mar', 'rama', 'loro'] },
-  { id: 'mar', image: rImage('mar'), alt: 'El mar y una playa', answer: 'mar', wordAudio: null, options: ['loro', 'mar', 'rama'] },
+  { id: 'mar', image: rImage('mar'), alt: 'El mar y una playa', answer: 'mar', wordAudio: "/audio/lecciones/r/r-word-match-1-word-audio.mp3", options: ['loro', 'mar', 'rama'] },
   { id: 'rama', image: rImage('rama'), alt: 'Una rama', answer: 'rama', wordAudio: rAudio('rama'), options: ['rama', 'loro', 'mar'] },
 ]
 

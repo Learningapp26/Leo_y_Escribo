@@ -59,7 +59,7 @@ export const nSoundIntro = {
 export const nInitialSelection = {
   instructionAudio: null, // TODO
   items: [
-    { id: 'nido', name: 'nido', image: nImage('nido'), audio: null, startsWithN: true },
+    { id: 'nido', name: 'nido', image: nImage('nido'), audio: "/audio/lecciones/n/n-initial-selection-items-0-audio.mp3", startsWithN: true },
     { id: 'carro', name: 'carro', image: nImage('carro'), audio: "/audio/lecciones/c/Carro.mp3", startsWithN: false },
     { id: 'nudo', name: 'nudo', image: nImage('nudo'), audio: null, startsWithN: true },
     { id: 'mesa', name: 'mesa', image: nImage('mesa'), audio: "/audio/lecciones/m/mesa.mp3", startsWithN: false },
@@ -72,8 +72,8 @@ export const nInitialPairMatching = {
   instructionAudio: null, // TODO
   items: [
     { id: 'nena', name: 'nena', image: nImage('nena'), audio: null, startsWithN: true },
-    { id: 'pino', name: 'pino', image: nImage('pino'), audio: null, startsWithN: false },
-    { id: 'nene', name: 'nene', image: nImage('nene'), audio: null, startsWithN: true },
+    { id: 'pino', name: 'pino', image: nImage('pino'), audio: "/audio/lecciones/n/n-initial-pair-matching-items-1-audio.mp3", startsWithN: false },
+    { id: 'nene', name: 'nene', image: nImage('nene'), audio: "/audio/lecciones/n/n-initial-pair-matching-items-2-audio.mp3", startsWithN: true },
     { id: 'mono', name: 'mono', image: nImage('mono'), audio: "/audio/lecciones/m/mono.mp3", startsWithN: false },
     { id: 'naranja', name: 'naranja', image: nImage('naranja'), audio: null, startsWithN: true },
     { id: 'nariz', name: 'nariz', image: nImage('nariz'), audio: "/audio/lecciones/abecedario/nariz.mp3", startsWithN: true },
@@ -90,10 +90,10 @@ export const nFinalPairMatching = {
   items: [
     { id: 'camion', name: 'camión', image: nImage('camion'), audio: null, pairId: 'on' },
     { id: 'sarten', name: 'sartén', image: nImage('sarten'), audio: "/audio/lecciones/n/sarten.mp3", pairId: 'en' },
-    { id: 'raton', name: 'ratón', image: nImage('raton'), audio: null, pairId: 'on' },
+    { id: 'raton', name: 'ratón', image: nImage('raton'), audio: "/audio/lecciones/n/n-final-pair-matching-items-2-audio.mp3", pairId: 'on' },
     { id: 'corazon', name: 'corazón', image: nImage('corazon'), audio: "/audio/lecciones/c/Corazón.mp3", pairId: 'on' },
     { id: 'limon', name: 'limón', image: nImage('limon'), audio: "/audio/lecciones/m/limon.mp3", pairId: 'on' },
-    { id: 'tren', name: 'tren', image: nImage('tren'), audio: null, pairId: 'en' },
+    { id: 'tren', name: 'tren', image: nImage('tren'), audio: "/audio/lecciones/n/n-final-pair-matching-items-5-audio.mp3", pairId: 'en' },
   ],
 }
 
@@ -109,7 +109,7 @@ export const nLetterPresentation = {
     { syllable: 'ne', audio: "/audio/lecciones/escritura-vocales-juntas/Silaba-ne.mp3" },
     { syllable: 'ni', audio: null },
     { syllable: 'no', audio: "/audio/lecciones/escritura-otras-vocales-juntas/Silaba-no.mp3" },
-    { syllable: 'nu', audio: null },
+    { syllable: 'nu', audio: "/audio/lecciones/n/n-letter-presentation-combinations-4-audio.mp3" },
   ],
 }
 
@@ -160,7 +160,7 @@ export const nSyllableOptions = ['na', 'ne', 'ni', 'no', 'nu']
 export const nCompletionInstructionAudio = null // TODO
 
 export const nWordCompletion = [
-  { id: 'panes', word: 'panes', pattern: 'pa__s', image: nImage('panes'), audio: null, answer: 'ne' },
+  { id: 'panes', word: 'panes', pattern: 'pa__s', image: nImage('panes'), audio: "/audio/lecciones/n/n-word-completion-0-audio.mp3", answer: 'ne' },
   { id: 'nube', word: 'nube', pattern: '__be', image: nImage('nube'), audio: "/audio/lecciones/b/Nube.mp3", answer: 'nu' },
   { id: 'nido', word: 'nido', pattern: '__do', image: nImage('nido'), audio: null, answer: 'ni' },
   { id: 'pino', word: 'pino', pattern: 'pi__', image: nImage('pino'), audio: null, answer: 'no' },
@@ -245,7 +245,7 @@ export const nSentenceImageMatch = [
     audio: '/audio/lecciones/n/oracion-el-nene-mira-la-nave.mp3',
     answerImage: nImage('nene-nave'),
     options: [
-      { name: 'Un niño mirando una nave', image: nImage('nene-nave') },
+      { name: 'Un niño mirando una nave', image: nImage('nene-nave') , audio: "/audio/lecciones/n/un-nino-mirando-una-nave.mp3" },
       { name: 'Un niño mirando un nido', image: nImage('nene-nido') },
       { name: 'Un niño mirando una nube', image: nImage('nene-nube') },
     ],
@@ -253,7 +253,7 @@ export const nSentenceImageMatch = [
   {
     id: 'match-mano',
     sentence: 'La mano toca el piano.',
-    audio: null,
+    audio: "/audio/lecciones/n/n-sentence-image-match-2-audio.mp3",
     answerImage: nImage('mano-piano'),
     options: [
       { name: 'Una mano tocando piano', image: nImage('mano-piano') },

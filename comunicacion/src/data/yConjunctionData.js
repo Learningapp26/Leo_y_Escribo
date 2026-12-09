@@ -196,7 +196,7 @@ export const finalExercises = [
       {
         name: 'mar',
         image: '/images/lecciones/y/mar.png',
-      },
+       audio: "/audio/lecciones/y-conjuncion/mar.mp3" },
       {
         name: 'tambor',
         image: '/images/lecciones/y/tambor.png',

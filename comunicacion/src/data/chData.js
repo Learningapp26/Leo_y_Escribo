@@ -188,14 +188,14 @@ export const chSyllableImageExercises = [
 export const chWordSyllableInstructionAudio =
   '/audio/lecciones/ch/instruccion-silaba-en-palabra-ch.mp3'
 
-export const chWordSyllableExample = { word: 'mecha', answer: 'cha' }
+export const chWordSyllableExample = { word: 'mecha', answer: 'cha' , audio: "/audio/lecciones/ch/mecha.mp3" }
 
 export const chWordSyllableExercises = [
-  { id: 'chepe', word: 'Chepe', answer: 'che', isProperNoun: true },
+  { id: 'chepe', word: 'Chepe', answer: 'che', isProperNoun: true , audio: "/audio/lecciones/ch/chepe.mp3" },
   { id: 'achote', word: 'achote', answer: 'cho' },
   { id: 'chalo', word: 'Chalo', answer: 'cha', isProperNoun: true },
-  { id: 'chulo', word: 'chulo', answer: 'chu' },
-  { id: 'chico', word: 'chico', answer: 'chi' },
+  { id: 'chulo', word: 'chulo', answer: 'chu' , audio: "/audio/lecciones/ch/chulo.mp3" },
+  { id: 'chico', word: 'chico', answer: 'chi' , audio: "/audio/lecciones/ch/chico.mp3" },
 ]
 
 // ============================================================

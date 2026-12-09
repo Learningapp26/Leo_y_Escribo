@@ -36,7 +36,7 @@ export const sSoundStartChoices = [
     word: 'sombrero',
     image: '/images/lecciones/s/sombrero.png',
     startsWithS: true,
-  },
+   audio: "/audio/lecciones/s/sombrero.mp3" },
   {
     id: 'silla',
     word: 'silla',
@@ -104,9 +104,9 @@ export const sLetterPresentation = {
 // Fase 2 (página 22): leer las palabras que acompañan a cada imagen
 export const sReadWords = [
   { id: 'sol', word: 'sol', image: sImage('sol') },
-  { id: 'seda', word: 'seda', image: sImage('seda') },
+  { id: 'seda', word: 'seda', image: sImage('seda') , audio: "/audio/lecciones/s/seda.mp3" },
   { id: 'sillon', word: 'sillón', image: sImage('sillon') },
-  { id: 'suma', word: 'suma', image: sImage('suma') },
+  { id: 'suma', word: 'suma', image: sImage('suma') , audio: "/audio/lecciones/s/suma.mp3" },
 ]
 
 // Fase 3 (página 22): en el libro se encierra en un círculo la sílaba
