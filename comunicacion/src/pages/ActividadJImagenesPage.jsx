@@ -288,7 +288,7 @@ function ActividadJImagenesPage() {
         <Card className="selection-card">
           <LessonInstruction audio={jSoundIntro.instructionAudio}>
             Escucha el sonido de la letra j y la
-            palabra dedo.
+            palabra jirafa.
           </LessonInstruction>
 
           <SoundIntroduction

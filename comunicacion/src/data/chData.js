@@ -2,7 +2,7 @@ export const chReading = {
   title: 'Chailú y el chocolate',
   paragraphs: [
     'A una aldea de San Marcos, llegó a vivir una familia de China. A uno de ellos, llamado Chailú, le sucedió algo chistoso.',
-    'Cuando Chailú estaba jugando con sus hermanos, llegó su mamá y les ofreció un pedazo de chocolate. Todos corrieron a la casa. Chailú, a quien le gustaba mucho el chocolate, llegó primero. Tomó la bolsa que estaba sobre la mesa. Sin pensarlo, la escondió en su cuarto y ahí se quedó. Luego de un rato, extrañado de que sus hermanos no reclamaran sus chocolates, abrió la bolsa y ¡oh sorpresa!... estaba llena de basura.',
+    'Cuando Chailú estaba jugando con sus hermanos, llegó su mamá y les ofreció un pedazo de chocolate. Todos corrieron a la casa. Chailú, a quien le gustaba mucho el chocolate, llegó primero. Tomó la bolsa que estaba sobre la mesa. Sin pensarlo, la escondió en su cuarto y ahí se quedó. Luego de un rato, extrañado de que sus hermanos no reclamaran sus chocolates, abrió la bolsa y ¡oh sorpresa!... estaba lleno de basura.',
     'La mamá había puesto la bolsa de basura en la mesa, mientras sacaba unos platos para repartir el chocolate. Por equivocación, Chailú la había agarrado.',
     'Muy avergonzado, Chailú devolvió la bolsa de basura. Se sentó a la mesa, donde le esperaba una deliciosa porción de chocolate.',
   ],
@@ -192,8 +192,8 @@ export const chWordSyllableExample = { word: 'mecha', answer: 'cha' , audio: "/a
 
 export const chWordSyllableExercises = [
   { id: 'chepe', word: 'Chepe', answer: 'che', isProperNoun: true , audio: "/audio/lecciones/ch/chepe.mp3" },
-  { id: 'achote', word: 'achote', answer: 'cho' },
-  { id: 'chalo', word: 'Chalo', answer: 'cha', isProperNoun: true },
+  { id: 'achote', word: 'achote', answer: 'cho' , audio: "/audio/lecciones/ch/achote.mp3" },
+  { id: 'chalo', word: 'Chalo', answer: 'cha', isProperNoun: true , audio: "/audio/lecciones/ch/chalo.mp3" },
   { id: 'chulo', word: 'chulo', answer: 'chu' , audio: "/audio/lecciones/ch/chulo.mp3" },
   { id: 'chico', word: 'chico', answer: 'chi' , audio: "/audio/lecciones/ch/chico.mp3" },
 ]

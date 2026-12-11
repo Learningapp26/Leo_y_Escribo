@@ -23,7 +23,7 @@ export const clReading = {
 
   imageAlt:
     'Caja de herramientas con varios clavos',
-}
+ audio: "/audio/lecciones/cl/lectura-el-sueno-de-un-clavo.mp3" }
 
 export const clComprehensionQuestions = [
   '¿Qué es una caja de herramientas? ¿Qué cosas contiene?',
@@ -56,7 +56,7 @@ export const clInitialSoundItems = [
     name: 'clavel',
     image: `${CL_IMAGE_FOLDER}/clavel.png`,
     startsWithCl: true,
-  },
+   audio: "/audio/lecciones/cl/clavel.mp3" },
   {
     id: 'cloro',
     name: 'cloro',
@@ -68,7 +68,7 @@ export const clInitialSoundItems = [
     name: 'clip',
     image: `${CL_IMAGE_FOLDER}/clip.png`,
     startsWithCl: true,
-  },
+   audio: "/audio/lecciones/cl/clip.mp3" },
   {
     id: 'camion',
     name: 'camión',
@@ -204,7 +204,7 @@ export const clWordRecognition = [
     id: 'claridad',
     word: 'claridad',
     containsCl: true,
-  },
+   audio: "/audio/lecciones/cl/claridad.mp3" },
 
   {
     id: 'huevo',
@@ -239,7 +239,7 @@ export const clWordBuilding = [
     word: 'clima',
     syllables: ['ma', 'cli'],
     correctOrder: ['cli', 'ma'],
-  },
+   audio: "/audio/lecciones/cl/clima.mp3" },
   {
     id: 'clase',
     word: 'clase',

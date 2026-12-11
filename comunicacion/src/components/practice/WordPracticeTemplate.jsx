@@ -49,6 +49,7 @@ function WordPracticeTemplate({ groups, title, unitLabel, intro, practiceId, int
   const finished = progress.stepIndex === WORD_PRACTICE_STEPS.length
   const allCompleted = allPracticeGroupsCompleted(groups.map((item) => item.lessonId), completedIds)
   const unitId = getLessonUnit(practiceId)
+  const hideMissingWordAudio = unitId === 2 || unitId === 3
   const unitRoute = `/lecciones/unidad/${unitId}`
   const themeClass = getLessonThemeClass(practiceId)
   const nextGroup = [...groups.slice(groups.indexOf(group) + 1), ...groups.slice(0, groups.indexOf(group) + 1)]
@@ -264,10 +265,10 @@ function WordPracticeTemplate({ groups, title, unitLabel, intro, practiceId, int
                   <Button
                     key={word.id}
                     variant="secondary"
-                    icon={Volume2}
+                    icon={word.audio || !hideMissingWordAudio ? Volume2 : undefined}
                     className={`word-practice-word${progress.readWordIds.includes(word.id) ? ' word-practice-word--read' : ''}`}
-                    aria-label={word.audio ? `Escuchar ${word.word}` : `Leer ${word.word}. Audio pendiente`}
-                    title={!word.audio ? 'Audio pendiente. Puedes leer la palabra en voz alta.' : undefined}
+                    aria-label={word.audio ? `Escuchar ${word.word}` : hideMissingWordAudio ? `Leer ${word.word}` : `Leer ${word.word}. Audio pendiente`}
+                    title={!word.audio ? (hideMissingWordAudio ? 'Lee la palabra en voz alta.' : 'Audio pendiente. Puedes leer la palabra en voz alta.') : undefined}
                     aria-pressed={progress.readWordIds.includes(word.id)}
                     data-audio-src={word.audio ?? undefined}
                     onClick={() => readWord(word)}
@@ -281,9 +282,9 @@ function WordPracticeTemplate({ groups, title, unitLabel, intro, practiceId, int
               </p>
             </> : <>
               {step === 'silabas' && <div className="word-practice-syllable-word">
-                <LessonAudioButton audio={recording(syllableAudio)} className="btn--audio-round word-practice-audio-only" aria-label={`Escuchar ${group.syllables.word}`}>
+                {(!hideMissingWordAudio || syllableAudio) && <LessonAudioButton audio={recording(syllableAudio)} className="btn--audio-round word-practice-audio-only" aria-label={`Escuchar ${group.syllables.word}`}>
                   Escuchar palabra
-                </LessonAudioButton>
+                </LessonAudioButton>}
                 <span>{group.syllables.word}</span>
               </div>}
 

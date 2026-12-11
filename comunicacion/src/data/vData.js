@@ -223,10 +223,10 @@ export const vWordSyllableInstructionAudio =
 export const vWordSyllableExample = { word: 'vela', answer: 've' }
 
 export const vWordSyllableExercises = [
-  { id: 'vocal', word: 'vocal', answer: 'vo' },
-  { id: 'vacuna', word: 'vacuna', answer: 'va' },
-  { id: 'vida', word: 'vida', answer: 'vi' },
-  { id: 'vuelto', word: 'vuelto', answer: 'vu' },
+  { id: 'vocal', word: 'vocal', answer: 'vo' , audio: "/audio/lecciones/v/vocal.mp3" },
+  { id: 'vacuna', word: 'vacuna', answer: 'va' , audio: "/audio/lecciones/v/vacuna.mp3" },
+  { id: 'vida', word: 'vida', answer: 'vi' , audio: "/audio/lecciones/v/vida.mp3" },
+  { id: 'vuelto', word: 'vuelto', answer: 'vu' , audio: "/audio/lecciones/v/vuelto.mp3" },
   { id: 'vena', word: 'vena', answer: 've' },
 ]
 

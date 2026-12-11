@@ -117,7 +117,7 @@ export const gSyllableAudio = {
 }
 
 // Parte 2 (página 179): leer palabras con la sílaba resaltada
-export const gReadWordsInstructionAudio = null // TODO
+export const gReadWordsInstructionAudio = "/audio/lecciones/g/g-read-words-instruction-audio.mp3" // TODO
 
 export const gReadWords = [
   { id: 'guitarra', word: 'guitarra', highlighted: 'gui', rest: 'tarra', image: '/images/lecciones/g/guitarra.png', syllableAudio: gSyllableAudio.gui, wordAudio: '/audio/lecciones/g/guitarra.mp3' },
@@ -271,14 +271,14 @@ export const gFinalActivity = {
     { id: 'golosinas-1', word: 'golosinas' },
   ],
   sentences: [
-    { id: 'og1', sentence: 'El domingo salió Gabriel con su ___.', audio: null, acceptedAnswers: [['gato']] },
-    { id: 'og2', sentence: 'Se fueron a pasear al ___.', audio: null, acceptedAnswers: [['lago']] },
-    { id: 'og3', sentence: 'El gato tomó ___ en el ___.', audio: null, acceptedAnswers: [['agua', 'lago']] },
-    { id: 'og4', sentence: 'Gabriel y su ___ jugaron ___ tiempo.', audio: null, acceptedAnswers: [['gato', 'largo']] },
+    { id: 'og1', sentence: 'El domingo salió Gabriel con su ___.', audio: "/audio/lecciones/g/g-final-activity-sentences-0-audio.mp3", acceptedAnswers: [['gato']] },
+    { id: 'og2', sentence: 'Se fueron a pasear al ___.', audio: "/audio/lecciones/g/g-final-activity-sentences-1-audio.mp3", acceptedAnswers: [['lago']] },
+    { id: 'og3', sentence: 'El gato tomó ___ en el ___.', audio: "/audio/lecciones/g/g-final-activity-sentences-2-audio.mp3", acceptedAnswers: [['agua', 'lago']] },
+    { id: 'og4', sentence: 'Gabriel y su ___ jugaron ___ tiempo.', audio: "/audio/lecciones/g/g-final-activity-sentences-3-audio.mp3", acceptedAnswers: [['gato', 'largo']] },
     {
       id: 'og5',
       sentence: 'Al volver, ___ y su ___ comieron ___ y ___.',
-      audio: null,
+      audio: "/audio/lecciones/g/g-final-activity-sentences-4-audio.mp3",
       acceptedAnswers: [
         ['Gabriel', 'gato', 'aguacate', 'golosinas'],
         ['Gabriel', 'gato', 'golosinas', 'aguacate'],

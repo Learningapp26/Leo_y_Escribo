@@ -250,20 +250,20 @@ export const trPositionExamples = [
 ]
 
 export const trPositionWords = [
-  { id: 'atraso', word: 'atraso', answer: 'despues' },
+  { id: 'atraso', word: 'atraso', answer: 'despues' , audio: "/audio/lecciones/tr/atraso.mp3" },
   { id: 'entre', word: 'entre', answer: 'despues' , audio: "/audio/lecciones/tr/entre.mp3" },
   { id: 'trabajo', word: 'trabajo', answer: 'inicio' },
-  { id: 'lustre', word: 'lustre', answer: 'despues' },
+  { id: 'lustre', word: 'lustre', answer: 'despues' , audio: "/audio/lecciones/tr/lustre.mp3" },
   { id: 'truco', word: 'truco', answer: 'inicio' , audio: "/audio/lecciones/tr/truco.mp3" },
-  { id: 'triple', word: 'triple', answer: 'inicio' },
+  { id: 'triple', word: 'triple', answer: 'inicio' , audio: "/audio/lecciones/tr/triple.mp3" },
   { id: 'tripa', word: 'tripa', answer: 'inicio' },
-  { id: 'trato', word: 'trato', answer: 'inicio' },
-  { id: 'trineo', word: 'trineo', answer: 'inicio' },
-  { id: 'trucha', word: 'trucha', answer: 'inicio' },
-  { id: 'estruja', word: 'estruja', answer: 'despues' },
+  { id: 'trato', word: 'trato', answer: 'inicio' , audio: "/audio/lecciones/tr/trato.mp3" },
+  { id: 'trineo', word: 'trineo', answer: 'inicio' , audio: "/audio/lecciones/tr/trineo.mp3" },
+  { id: 'trucha', word: 'trucha', answer: 'inicio' , audio: "/audio/lecciones/tr/trucha.mp3" },
+  { id: 'estruja', word: 'estruja', answer: 'despues' , audio: "/audio/lecciones/tr/estruja.mp3" },
   { id: 'trono', word: 'trono', answer: 'inicio' , audio: "/audio/lecciones/tr/trono.mp3" },
-  { id: 'traba', word: 'traba', answer: 'inicio' },
-  { id: 'patrones', word: 'patrones', answer: 'despues' },
+  { id: 'traba', word: 'traba', answer: 'inicio' , audio: "/audio/lecciones/tr/traba.mp3" },
+  { id: 'patrones', word: 'patrones', answer: 'despues' , audio: "/audio/lecciones/tr/patrones.mp3" },
 ]
 
 // ============================================================

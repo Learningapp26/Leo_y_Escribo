@@ -1,7 +1,7 @@
 export const DOMINO_PALABRAS_ID = 'domino-palabras'
 
 export const DOMINO_PALABRAS_TILES = [
-  { id: 'jarra-chancho', imageId: 'jarra', image: '/images/lecciones/j/jarra.png', imageAlt: 'Una jarra', word: 'chancho' },
+  { id: 'jarra-chancho', imageId: 'jarra', image: '/images/lecciones/j/jarra.png', imageAlt: 'Una jarra', word: 'chancho' , audio: "/audio/lecciones/domino-palabras/chancho.mp3" },
   { id: 'chancho-conejo', imageId: 'chancho', image: '/images/lecciones/domino-palabras/chancho.svg', imageAlt: 'Un chancho rosado', word: 'conejo' , audio: "/audio/lecciones/domino-palabras/conejo.mp3" },
   { id: 'conejo-jalea', imageId: 'conejo', image: '/images/lecciones/j/conejo.png', imageAlt: 'Un conejo', word: 'jalea' },
   { id: 'jalea-banano', imageId: 'jalea', image: '/images/lecciones/j/jalea.png', imageAlt: 'Un frasco de jalea', word: 'banano' },

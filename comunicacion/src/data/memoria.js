@@ -47,12 +47,12 @@ export const tarjetas = {
       id: 'carreta',
       name: 'carreta',
       image: '/images/lecciones/memoria_juego/carreta.png',
-    },
+     audio: "/audio/lecciones/juego-memoria/carreta.mp3" },
     {
       id: 'pinata',
       name: 'piñata',
       image: '/images/lecciones/memoria_juego/pinata.png',
-    },
+     audio: "/audio/lecciones/juego-memoria/pinata.mp3" },
     {
       id: 'muneca',
       name: 'muñeca',
