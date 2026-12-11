@@ -59,7 +59,7 @@ test('audio paths have exactly one transcript, preserve full stories and use the
   function walk(value) {
     if (!value || typeof value !== 'object') return
     if (value.src) {
-      assert.match(value.src, /^\/audio\/(lecciones\/[^/]+\/[^/]+|instrucciones\/INS-\d+)\.mp3$/)
+      assert.match(value.src, /^\/audio\/(lecciones\/[^/]+\/[^/]+|silabas-inversas\/[lsn]\/[^/]+|instrucciones\/INS-\d+)\.mp3$/)
       assert.ok(value.text)
       if (audios.has(value.src)) assert.equal(audios.get(value.src), value.text, value.src)
       audios.set(value.src, value.text)

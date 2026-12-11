@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { writingMpMbLesson as lesson } from '../src/data/writingMpMbData.js'
 
-test('mp-mb connects all 35 supplied MP3 files and leaves only the two missing combinations disabled', () => {
+test('mp-mb connects all 37 supplied MP3 files including both combinations', () => {
   const folder = new URL('../public/audio/lecciones/escritura-mp-mb/', import.meta.url)
   const filenames = readdirSync(folder)
   const tracks = new Map()
@@ -14,12 +14,9 @@ test('mp-mb connects all 35 supplied MP3 files and leaves only the two missing c
   }
   visit(lesson)
   const enabled = [...tracks.values()].filter(track => track.available)
-  assert.equal(enabled.length, 35)
+  assert.equal(enabled.length, 37)
   assert.equal(filenames.length, enabled.length)
-  assert.deepEqual([...tracks.values()].filter(track => !track.available).map(track => track.src).sort(), [
-    '/audio/lecciones/escritura-mp-mb/silaba-mb.mp3',
-    '/audio/lecciones/escritura-mp-mb/silaba-mp.mp3',
-  ])
+  assert.deepEqual([...tracks.values()].filter(track => !track.available).map(track => track.src).sort(), [])
   for (const track of enabled) {
     const filename = track.src.split('/').pop()
     assert.ok(filenames.includes(filename), track.src)

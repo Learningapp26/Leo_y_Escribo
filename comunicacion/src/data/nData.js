@@ -41,7 +41,7 @@ export const nActivitiesInstructionAudio = null // TODO: "Elige una actividad"
 // Parte 1: escuchar el sonido /n/ y la palabra nariz
 export const nSoundIntro = {
   instructionAudio: null, // TODO
-  soundAudio: null, // TODO: sonido /n/
+  soundAudio: '/audio/lecciones/n/sonido-n.mp3', // TODO: sonido /n/
   mainWord: {
     name: 'nariz',
     image: nImage('nariz'),
@@ -103,7 +103,7 @@ export const nFinalPairMatching = {
 // Parte 1: conocer la N y tocar cada combinación
 export const nLetterPresentation = {
   instructionAudio: null, // TODO
-  soundAudio: null, // TODO
+  soundAudio: '/audio/lecciones/n/sonido-n.mp3', // TODO
   combinations: [
     { syllable: 'na', audio: "/audio/lecciones/escritura-je-ji-ge-gi/Silaba-na.mp3" },
     { syllable: 'ne', audio: "/audio/lecciones/escritura-vocales-juntas/Silaba-ne.mp3" },

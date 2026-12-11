@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { drLesson } from '../src/data/drData.js'
 import { getLessonById, isLessonUnlocked, isUnitUnlocked } from '../src/data/units.js'
 import { getLessonThemeClass } from '../src/data/lessonColors.js'
@@ -56,8 +57,9 @@ test('every Dr audio has an unambiguous recording transcript', () => {
   function walk(value) {
     if (!value || typeof value !== 'object') return
     if (value.src) {
-      assert.match(value.src, /^\/audio\/lecciones\/dr\/[a-z0-9-]+\.mp3$/)
+      assert.match(value.src, /^\/audio\/(lecciones\/[^/]+\/[^/]+|silabas-inversas\/[lsn]\/[^/]+|instrucciones\/INS-\d+)\.mp3$/)
       assert.ok(value.text)
+      if (value.available) assert.ok(existsSync(new URL(`../public${value.src}`, import.meta.url)), value.src)
       if (tracks.has(value.src)) assert.equal(tracks.get(value.src), value.text)
       tracks.set(value.src, value.text)
     }

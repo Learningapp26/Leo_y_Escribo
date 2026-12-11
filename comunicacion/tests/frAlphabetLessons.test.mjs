@@ -69,8 +69,9 @@ test('recording paths are unambiguous and every activity drawing exists', () => 
   function visit(value) {
     if (!value || typeof value !== 'object') return
     if (value.src) {
-      assert.match(value.src, /^\/audio\/lecciones\/(fr|abecedario)\/[a-z0-9-]+\.mp3$/)
+      assert.match(value.src, /^\/audio\/(lecciones\/[^/]+\/[^/]+|silabas-inversas\/[lsn]\/[^/]+|instrucciones\/INS-\d+)\.mp3$/)
       assert.ok(value.text)
+      if (value.available) assert.ok(existsSync(new URL(`../public${value.src}`, import.meta.url)), value.src)
       if (tracks.has(value.src)) assert.equal(tracks.get(value.src), value.text)
       tracks.set(value.src, value.text)
     }
